@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil — TravelIndo</title>
+    <meta name="description" content="Halaman profil pengguna TravelIndo. Admin dan User memiliki tampilan fitur yang berbeda.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════
+           BASE RESET & TOKENS
+        ═══════════════════════════════════════════════ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --accent:   #ff6b35;
+            --accent2:  #f7c59f;
+            --blue:     #3b82f6;
+            --green:    #10b981;
+            --purple:   #8b5cf6;
+            --yellow:   #f59e0b;
+            --red:      #ef4444;
+            --bg:       #f8faff;
+            --surface:  #ffffff;
+            --surface2: #f1f5f9;
+            --border:   rgba(0,0,0,.07);
+            --text:     #1e293b;
+            --text2:    #64748b;
+            --shadow:   0 4px 24px rgba(0,0,0,.07);
+            --radius:   14px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ═══════════════════════════════════════════════
+           NAVBAR
+        ═══════════════════════════════════════════════ */
+        .navbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+            box-shadow: 0 1px 12px rgba(0,0,0,.04);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.2rem; font-weight: 800; color: var(--accent);
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: white;
+        }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-btn {
+            padding: 7px 18px; border-radius: 8px;
+            font-size: .84rem; font-weight: 600;
+            text-decoration: none; transition: all .2s;
+            cursor: pointer; border: none; font-family: inherit;
+        }
+        .nav-btn-outline {
+            border: 1.5px solid var(--border);
+            background: transparent; color: var(--text2);
+        }
+        .nav-btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .nav-btn-primary {
+            background: linear-gradient(135deg, var(--accent), #ff8c5a);
+            color: white;
+        }
+        .nav-btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+
+        /* ═══════════════════════════════════════════════
+           PAGE LAYOUT
+        ═══════════════════════════════════════════════ */
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 24px 60px;
+        }
+
+        /* Loading skeleton */
+        .loading-screen {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            min-height: 60vh; gap: 16px;
+        }
+        .spinner {
+            width: 48px; height: 48px;
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text { color: var(--text2); font-size: .9rem; }
+
+        /* Not-logged-in state */
+        .not-logged {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .not-logged .big-icon { font-size: 4rem; margin-bottom: 16px; }
+        .not-logged h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; }
+        .not-logged p { color: var(--text2); margin-bottom: 28px; font-size: .95rem; }
+
+        /* Actual content (hidden until loaded) */
+        #profileContent { display: none; }
+
+        /* ═══════════════════════════════════════════════
+           PROFILE HERO CARD
+        ═══════════════════════════════════════════════ */
+        .profile-hero {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 28px;
+        }
+        .hero-banner {
+            height: 130px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931a 50%, #8b5cf6 100%);
+            position: relative;
+        }
+        /* Admin banner berbeda warna */
+        .hero-banner.admin-banner {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        .hero-banner-pattern {
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,.08) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 20%, rgba(255,255,255,.06) 0%, transparent 40%);
+        }
+        .hero-body {
+            background: var(--surface);
+            padding: 0 28px 28px;
+            display: flex; align-items: flex-end; justify-content: space-between;
+            flex-wrap: wrap; gap: 16px;
+        }
+        .hero-left { display: flex; align-items: flex-end; gap: 18px; }
+        .avatar-wrap { position: relative; margin-top: -44px; }
+        .avatar-main {
+            width: 88px; height: 88px; border-radius: 50%;
+            border: 4px solid var(--surface);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: 800; color: white;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            box-shadow: 0 4px 16px rgba(0,0,0,.15);
+        }
+        .avatar-main.admin-av {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+        }
+        .online-dot {
+            position: absolute; bottom: 4px; right: 4px;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: var(--green); border: 3px solid var(--surface);
+        }
+        .hero-info { padding-bottom: 4px; }
+        .hero-name { font-size: 1.3rem; font-weight: 800; }
+        .hero-email { font-size: .84rem; color: var(--text2); margin-top: 2px; }
+        .role-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 12px; border-radius: 20px;
+            font-size: .74rem; font-weight: 700;
+            margin-top: 6px;
+        }
+        .role-badge.admin {
+            background: rgba(255,107,53,.1);
+            border: 1px solid rgba(255,107,53,.3);
+            color: var(--accent);
+        }
+        .role-badge.user {
+            background: rgba(59,130,246,.1);
+            border: 1px solid rgba(59,130,246,.25);
+            color: var(--blue);
+        }
+        .hero-right { padding-bottom: 8px; }
+        .dashboard-btn {
+            padding: 9px 20px; border-radius: 10px;
+            font-size: .85rem; font-weight: 700;
+            text-decoration: none; transition: all .2s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .dashboard-btn.admin {
+            background: linear-gradient(135deg, var(--accent), #ff8c5a);
+            color: white;
+            box-shadow: 0 4px 14px rgba(255,107,53,.3);
+        }
+        .dashboard-btn.admin:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,53,.45); }
+        .dashboard-btn.user {
+            background: linear-gradient(135deg, var(--blue), #60a5fa);
+            color: white;
+            box-shadow: 0 4px 14px rgba(59,130,246,.25);
+        }
+        .dashboard-btn.user:hover { transform: translateY(-2px); }
+        .home-btn {
+            padding: 9px 20px; border-radius: 10px;
+            font-size: .85rem; font-weight: 700;
+            text-decoration: none; transition: all .2s;
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,.9);
+            border: 1.5px solid var(--border);
+            color: var(--text2);
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+        }
+        .home-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+        .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; padding-bottom: 8px; }
+
+        /* ═══════════════════════════════════════════════
+           STATS ROW
+        ═══════════════════════════════════════════════ */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .stat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative; overflow: hidden;
+            transition: transform .2s;
+        }
+        .stat-box:hover { transform: translateY(-2px); }
+        .stat-box::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+        }
+        .stat-box.orange::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+        .stat-box.blue::before   { background: var(--blue);   }
+        .stat-box.green::before  { background: var(--green);  }
+        .stat-box.purple::before { background: var(--purple); }
+        .stat-box.yellow::before { background: var(--yellow); }
+        .stat-box.red::before    { background: var(--red);    }
+        .stat-num   { font-size: 2rem; font-weight: 800; line-height: 1; }
+        .stat-label { font-size: .73rem; color: var(--text2); margin-top: 5px; text-transform: uppercase; letter-spacing: .06em; }
+
+        /* ═══════════════════════════════════════════════
+           TWO-COLUMN GRID
+        ═══════════════════════════════════════════════ */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        /* ═══════════════════════════════════════════════
+           CARDS
+        ═══════════════════════════════════════════════ */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-size: .95rem; font-weight: 700;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* ═══════════════════════════════════════════════
+           FEATURE LIST (perbedaan admin vs user)
+        ═══════════════════════════════════════════════ */
+        .feature-list { list-style: none; }
+        .feature-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: .87rem;
+        }
+        .feature-item:last-child { border-bottom: none; }
+        .feature-icon {
+            width: 32px; height: 32px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .95rem; flex-shrink: 0;
+        }
+        .fi-orange { background: rgba(255,107,53,.1); }
+        .fi-blue   { background: rgba(59,130,246,.1); }
+        .fi-green  { background: rgba(16,185,129,.1); }
+        .fi-purple { background: rgba(139,92,246,.1); }
+        .fi-red    { background: rgba(239,68,68,.1);  }
+        .fi-yellow { background: rgba(245,158,11,.1); }
+        .feature-text .f-title { font-weight: 600; font-size: .85rem; }
+        .feature-text .f-desc  { font-size: .75rem; color: var(--text2); margin-top: 2px; }
+        .feature-check {
+            margin-left: auto; font-size: .9rem;
+            flex-shrink: 0;
+        }
+
+        /* ═══════════════════════════════════════════════
+           PERMISSION COMPARE TABLE
+        ═══════════════════════════════════════════════ */
+        .perm-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+        .perm-table th {
+            background: var(--surface2);
+            padding: 10px 14px;
+            text-align: left;
+            font-size: .72rem; font-weight: 700;
+            color: var(--text2); text-transform: uppercase; letter-spacing: .06em;
+        }
+        .perm-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        .perm-table tr:last-child td { border-bottom: none; }
+        .perm-table tr:hover td { background: rgba(255,107,53,.02); }
+        .check-yes { color: var(--green); font-size: 1rem; font-weight: 700; }
+        .check-no  { color: var(--red);   font-size: 1rem; }
+        /* Highlight current user's column */
+        .perm-table .col-mine { font-weight: 700; }
+
+        /* ═══════════════════════════════════════════════
+           QUICK ACTIONS
+        ═══════════════════════════════════════════════ */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .action-card {
+            display: flex; align-items: center; gap: 12px;
+            padding: 14px 16px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-decoration: none; color: var(--text);
+            transition: all .2s; cursor: pointer;
+        }
+        .action-card:hover {
+            border-color: var(--accent);
+            background: rgba(255,107,53,.04);
+            transform: translateY(-1px);
+        }
+        .action-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; flex-shrink: 0;
+        }
+        .action-text .a-title { font-weight: 600; font-size: .85rem; }
+        .action-text .a-desc  { font-size: .75rem; color: var(--text2); margin-top: 2px; }
+
+        /* ═══════════════════════════════════════════════
+           ADMIN-ONLY SECTION (hidden for users)
+        ═══════════════════════════════════════════════ */
+        .admin-only {
+            display: none; /* ditampilkan via JS jika role=admin */
+        }
+        .user-only {
+            display: none; /* ditampilkan via JS jika role=user */
+        }
+        .admin-section-banner {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            display: flex; align-items: center; gap: 16px;
+            border: 1px solid rgba(255,107,53,.2);
+        }
+        .admin-banner-icon { font-size: 2rem; }
+        .admin-banner-text h3 { color: white; font-size: 1rem; font-weight: 700; }
+        .admin-banner-text p  { color: rgba(255,255,255,.6); font-size: .82rem; margin-top: 3px; }
+
+        /* ═══════════════════════════════════════════════
+           LOGOUT BUTTON
+        ═══════════════════════════════════════════════ */
+        .logout-section {
+            margin-top: 28px; text-align: center;
+        }
+        .logout-btn {
+            padding: 10px 28px;
+            background: rgba(239,68,68,.08);
+            border: 1.5px solid rgba(239,68,68,.2);
+            color: var(--red); border-radius: 10px;
+            font-size: .85rem; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+            transition: all .2s;
+        }
+        .logout-btn:hover { background: var(--red); color: white; }
+
+        @media (max-width: 768px) {
+            .two-col { grid-template-columns: 1fr; }
+            .hero-body { flex-direction: column; align-items: flex-start; }
+            .hero-right { align-self: stretch; }
+            .dashboard-btn { width: 100%; justify-content: center; }
+            .navbar { padding: 0 16px; }
+            .page { padding: 20px 14px 48px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar">
+    <a class="nav-logo" href="index.php">
+        <div class="nav-logo-icon">✈</div>
+        TravelIndo
+    </a>
+    <div class="nav-right">
+        <a href="index.php" class="nav-btn nav-btn-outline">🏠 Home</a>
+        <button id="navLogoutBtn" class="nav-btn nav-btn-outline" style="display:none" onclick="doLogout()">🚪 Logout</button>
+    </div>
+</nav>
+
+<!-- ── Page ── -->
+<div class="page">
+
+    <!-- Loading state -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <p class="loading-text">Memuat profil Anda...</p>
+    </div>
+
+    <!-- Not logged in state -->
+    <div class="not-logged" id="notLogged">
+        <div class="big-icon">🔒</div>
+        <h2>Belum Login</h2>
+        <p>Anda harus masuk terlebih dahulu untuk melihat halaman profil.</p>
+        <a href="login.php" class="nav-btn nav-btn-primary" style="display:inline-block;padding:12px 32px;font-size:.95rem">
+            🔑 Masuk Sekarang
+        </a>
+    </div>
+
+    <!-- Profile Content (ditampilkan setelah cek session) -->
+    <div id="profileContent">
+
+        <!-- ── PROFILE HERO ── -->
+        <div class="profile-hero">
+            <div class="hero-banner" id="heroBanner">
+                <div class="hero-banner-pattern"></div>
+            </div>
+            <div class="hero-body">
+                <div class="hero-left">
+                    <div class="avatar-wrap">
+                        <div class="avatar-main" id="avatarMain">U</div>
+                        <div class="online-dot"></div>
+                    </div>
+                    <div class="hero-info">
+                        <div class="hero-name" id="heroName">Loading...</div>
+                        <div class="hero-email" id="heroEmail">loading@email.com</div>
+                        <div class="role-badge user" id="roleBadge">👤 Pelanggan</div>
+                    </div>
+                </div>
+                <div class="hero-btns">
+                    <a href="user_dashboard.php" id="dashboardBtn" class="dashboard-btn user">
+                        👤 Buka Dashboard Saya
+                    </a>
+                    <a href="index.php" class="home-btn">🏠 Home</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── STATS ROW ── -->
+        <div class="stats-row" id="statsRow">
+            <!-- Isi via JS -->
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             BAGIAN ADMIN ONLY
+        ══════════════════════════════════════════ -->
+        <div class="admin-only" id="adminSection">
+            <div class="admin-section-banner">
+                <div class="admin-banner-icon">⚙️</div>
+                <div class="admin-banner-text">
+                    <h3>Mode Administrator Aktif</h3>
+                    <p>Anda memiliki akses penuh ke sistem TravelIndo. Gunakan dengan bijak.</p>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <!-- Fitur eksklusif admin -->
+                <div class="card">
+                    <div class="card-title">⚙️ Fitur Khusus Admin</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <div class="feature-icon fi-orange">👥</div>
+                            <div class="feature-text">
+                                <div class="f-title">Kelola Semua User</div>
+                                <div class="f-desc">Lihat, ubah role, dan hapus akun</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-blue">📋</div>
+                            <div class="feature-text">
+                                <div class="f-title">Kelola Semua Booking</div>
+                                <div class="f-desc">Update status, konfirmasi, hapus</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-green">💳</div>
+                            <div class="feature-text">
+                                <div class="f-title">Lihat Semua Transaksi</div>
+                                <div class="f-desc">Monitoring pembayaran seluruh user</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-purple">🔐</div>
+                            <div class="feature-text">
+                                <div class="f-title">Ubah Role User</div>
+                                <div class="f-desc">Promosi user → admin atau sebaliknya</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-yellow">📊</div>
+                            <div class="feature-text">
+                                <div class="f-title">Statistik & Laporan</div>
+                                <div class="f-desc">Overview keseluruhan sistem</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-red">🗃️</div>
+                            <div class="feature-text">
+                                <div class="f-title">Database Tools</div>
+                                <div class="f-desc">Akses db_login, db_booking, db_payment</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Aksi cepat admin -->
+                <div class="card">
+                    <div class="card-title">⚡ Aksi Cepat Admin</div>
+                    <div class="actions-grid" style="grid-template-columns:1fr 1fr">
+                        <a class="action-card" href="admin_gate.php">
+                            <div class="action-icon fi-orange">⚙️</div>
+                            <div class="action-text">
+                                <div class="a-title">Admin Dashboard</div>
+                                <div class="a-desc">Panel kontrol penuh</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="admin_gate.php?tab=users">
+                            <div class="action-icon fi-blue">👥</div>
+                            <div class="action-text">
+                                <div class="a-title">Kelola Users</div>
+                                <div class="a-desc">Atur role & hapus</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="admin_gate.php?tab=bookings">
+                            <div class="action-icon fi-green">📋</div>
+                            <div class="action-text">
+                                <div class="a-title">Kelola Booking</div>
+                                <div class="a-desc">Konfirmasi & update</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="db_booking.php" target="_blank">
+                            <div class="action-icon fi-purple">🗃️</div>
+                            <div class="action-text">
+                                <div class="a-title">Database Tools</div>
+                                <div class="a-desc">Akses langsung DB</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             BAGIAN USER ONLY
+        ══════════════════════════════════════════ -->
+        <div class="user-only" id="userSection">
+            <div class="two-col">
+                <!-- Fitur user -->
+                <div class="card">
+                    <div class="card-title">👤 Fitur Saya</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <div class="feature-icon fi-blue">📋</div>
+                            <div class="feature-text">
+                                <div class="f-title">Lihat Booking Saya</div>
+                                <div class="f-desc">Riwayat & status perjalanan</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-green">✈️</div>
+                            <div class="feature-text">
+                                <div class="f-title">Buat Booking Baru</div>
+                                <div class="f-desc">Pesan paket wisata</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-orange">❌</div>
+                            <div class="feature-text">
+                                <div class="f-title">Batalkan Booking</div>
+                                <div class="f-desc">Hanya booking status pending</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-purple">💳</div>
+                            <div class="feature-text">
+                                <div class="f-title">Riwayat Pembayaran</div>
+                                <div class="f-desc">Invoice & status bayar saya</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-red">👥</div>
+                            <div class="feature-text">
+                                <div class="f-title">Kelola User Lain</div>
+                                <div class="f-desc">Hanya admin yang bisa membuka dashboard</div>
+                            </div>
+                            <span class="feature-check" style="color:var(--red)">❌</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-yellow">⚙️</div>
+                            <div class="feature-text">
+                                <div class="f-title">Admin Dashboard</div>
+                                <div class="f-desc">Hanya admin yang bisa membuka dashboard</div>
+                            </div>
+                            <span class="feature-check" style="color:var(--red)">❌</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Aksi cepat user -->
+                <div class="card">
+                    <div class="card-title">⚡ Aksi Cepat</div>
+                    <div class="actions-grid" style="grid-template-columns:1fr 1fr">
+                        <a class="action-card" href="user_dashboard.php">
+                            <div class="action-icon fi-blue">🏠</div>
+                            <div class="action-text">
+                                <div class="a-title">Dashboard Saya</div>
+                                <div class="a-desc">Halaman utama</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="user_dashboard.php?tab=bookings">
+                            <div class="action-icon fi-orange">📋</div>
+                            <div class="action-text">
+                                <div class="a-title">Booking Saya</div>
+                                <div class="a-desc">Lihat semua</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="index.php">
+                            <div class="action-icon fi-green">✈️</div>
+                            <div class="action-text">
+                                <div class="a-title">Booking Baru</div>
+                                <div class="a-desc">Pesan sekarang</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="user_dashboard.php?tab=profil">
+                            <div class="action-icon fi-purple">✏️</div>
+                            <div class="action-text">
+                                <div class="a-title">Edit Profil</div>
+                                <div class="a-desc">Ubah nama & telepon</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════
+             TABEL PERBANDINGAN (tampil untuk semua)
+        ══════════════════════════════════════════ -->
+        <div class="card">
+            <div class="card-title">🔐 Perbandingan Hak Akses</div>
+            <div style="overflow-x:auto">
+                <table class="perm-table">
+                    <thead>
+                        <tr>
+                            <th style="width:55%">Fitur</th>
+                            <th id="colUser" style="text-align:center;width:22.5%">👤 User</th>
+                            <th id="colAdmin" style="text-align:center;width:22.5%">⚙️ Admin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="permTableBody">
+                        <!-- Isi via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Logout -->
+        <div class="logout-section">
+            <button class="logout-btn" onclick="doLogout()">🚪 Logout dari Akun Ini</button>
+        </div>
+
+    </div><!-- /profileContent -->
+</div><!-- /page -->
+
+<script>
+/* ══════════════════════════════════════════════
+   DATA PERBEDAAN FITUR ADMIN vs USER
+══════════════════════════════════════════════ */
+const permissions = [
+    ['Login & Register akun',                          true,  true ],
+    ['Akses website & halaman utama',                  true,  true ],
+    ['Buat / ajukan booking wisata',                   true,  true ],
+    ['Lihat booking & status milik sendiri',           true,  true ],
+    ['Batalkan booking sendiri (pending)',              true,  true ],
+    ['Edit profil (nama, telepon)',                     true,  true ],
+    ['Lihat riwayat pembayaran sendiri',                true,  true ],
+    ['Halaman Profil ini',                             true,  true ],
+    ['Lihat SEMUA booking semua user',                 false, true ],
+    ['Update status booking (confirm/paid/dll)',        false, true ],
+    ['Hapus booking manapun',                          false, true ],
+    ['Lihat semua transaksi pembayaran',               false, true ],
+    ['Kelola daftar user (lihat semua akun)',           false, true ],
+    ['Ubah role user (user ↔ admin)',                   false, true ],
+    ['Hapus akun user lain',                           false, true ],
+    ['Akses Admin Dashboard + Security Gate',          false, true ],
+    ['Akses Database Tools (db_login, dll)',            false, true ],
+    ['Statistik & laporan keseluruhan sistem',         false, true ],
+];
+
+/* ══════════════════════════════════════════════
+   CEK STATUS LOGIN via auth.php
+══════════════════════════════════════════════ */
+fetch('auth.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'action=check'
+})
+.then(r => r.json())
+.then(res => {
+    document.getElementById('loadingScreen').style.display = 'none';
+
+    if (!res || !res.success || !res.logged_in) {
+        // Belum login
+        document.getElementById('notLogged').style.display = 'block';
+        return;
+    }
+
+    // Sudah login — tampilkan profil
+    const user = res.user;
+    const isAdmin = user.role === 'admin';
+
+    showProfile(user, isAdmin);
+})
+.catch(() => {
+    document.getElementById('loadingScreen').style.display = 'none';
+    document.getElementById('notLogged').style.display = 'block';
+});
+
+/* ══════════════════════════════════════════════
+   RENDER PROFIL
+══════════════════════════════════════════════ */
+function showProfile(user, isAdmin) {
+    document.getElementById('profileContent').style.display = 'block';
+    document.getElementById('navLogoutBtn').style.display = 'inline-block';
+
+    const initial = (user.nama || user.email || 'U')[0].toUpperCase();
+
+    // Hero
+    document.getElementById('heroName').textContent  = user.nama  || user.email;
+    document.getElementById('heroEmail').textContent = user.email || '';
+    document.getElementById('avatarMain').textContent = initial;
+
+    const banner = document.getElementById('heroBanner');
+    const avatar = document.getElementById('avatarMain');
+    const badge  = document.getElementById('roleBadge');
+    const dashBtn = document.getElementById('dashboardBtn');
+
+    if (isAdmin) {
+        banner.classList.add('admin-banner');
+        avatar.classList.add('admin-av');
+        badge.className = 'role-badge admin';
+        badge.textContent = '⚙️ Administrator';
+        dashBtn.href = 'admin_gate.php';
+        dashBtn.className = 'dashboard-btn admin';
+        dashBtn.textContent = '⚙️ Buka Admin Dashboard';
+    } else {
+        badge.className = 'role-badge user';
+        badge.textContent = '👤 Pelanggan';
+    }
+
+    // Stats
+    buildStats(isAdmin);
+
+    // Show/hide sections
+    if (isAdmin) {
+        document.getElementById('adminSection').style.display = 'block';
+    } else {
+        document.getElementById('userSection').style.display = 'block';
+    }
+
+    // Highlight current user's column in permission table
+    const colUser  = document.getElementById('colUser');
+    const colAdmin = document.getElementById('colAdmin');
+    if (isAdmin) {
+        colAdmin.style.color = '#ff6b35';
+        colAdmin.style.fontWeight = '700';
+    } else {
+        colUser.style.color = '#3b82f6';
+        colUser.style.fontWeight = '700';
+    }
+
+    // Build permission table
+    buildPermTable(isAdmin);
+}
+
+function buildStats(isAdmin) {
+    const container = document.getElementById('statsRow');
+    const adminStats = [
+        { num: '∞', label: 'Akses Fitur',   cls: 'orange' },
+        { num: '👥', label: 'Kelola Users',   cls: 'blue'  },
+        { num: '📋', label: 'Semua Booking',  cls: 'green' },
+        { num: '💳', label: 'Semua Transaksi',cls: 'purple'},
+        { num: '🗃️', label: 'Database Tools', cls: 'yellow'},
+    ];
+    const userStats = [
+        { num: '✈️', label: 'Booking Saya',   cls: 'orange' },
+        { num: '✅', label: 'Buat Booking',    cls: 'blue'  },
+        { num: '❌', label: 'Batalkan Booking',cls: 'green' },
+        { num: '💳', label: 'Riwayat Bayar',   cls: 'purple'},
+        { num: '✏️', label: 'Edit Profil',      cls: 'yellow'},
+    ];
+
+    const stats = isAdmin ? adminStats : userStats;
+    container.innerHTML = stats.map(s =>
+        `<div class="stat-box ${s.cls}">
+            <div class="stat-num">${s.num}</div>
+            <div class="stat-label">${s.label}</div>
+        </div>`
+    ).join('');
+}
+
+function buildPermTable(isAdmin) {
+    const tbody = document.getElementById('permTableBody');
+    tbody.innerHTML = permissions.map(([feat, user, admin]) => {
+        const userCell  = user  ? '<span class="check-yes">✅</span>' : '<span class="check-no">❌</span>';
+        const adminCell = admin ? '<span class="check-yes">✅</span>' : '<span class="check-no">❌</span>';
+        const highlight = isAdmin
+            ? (admin  ? 'background:rgba(255,107,53,.03)' : '')
+            : (user   ? 'background:rgba(59,130,246,.03)' : 'opacity:.65');
+        return `<tr style="${highlight}">
+            <td>${feat}</td>
+            <td style="text-align:center" class="${!isAdmin?'col-mine':''}">${userCell}</td>
+            <td style="text-align:center" class="${isAdmin?'col-mine':''}">${adminCell}</td>
+        </tr>`;
+    }).join('');
+}
+
+/* ══════════════════════════════════════════════
+   LOGOUT
+══════════════════════════════════════════════ */
+function doLogout() {
+    if (!confirm('Yakin ingin logout?')) return;
+    fetch('auth.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'action=logout'
+    }).finally(() => {
+        window.location.href = 'login.php';
+    });
+}
+</script>
+</body>
+</html>
