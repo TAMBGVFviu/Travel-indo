@@ -22,6 +22,11 @@ if (($_SESSION['user_role'] ?? '') === 'admin') {
 $pdo       = getDB();
 $userId    = (int)$_SESSION['user_id'];
 $userNama  = htmlspecialchars($_SESSION['user_nama'] ?? 'User');
+
+// ── Helper: Format angka ke Rupiah ───────────────────────────
+function formatRupiah(int $angka): string {
+    return 'Rp ' . number_format($angka, 0, ',', '.');
+}
 $userEmail = htmlspecialchars($_SESSION['user_email'] ?? '');
 $userRole  = $_SESSION['user_role'] ?? 'user';
 $pesan     = '';
@@ -94,8 +99,13 @@ try {
 
 $myTransactions = [];
 if ($hasTransactions) {
+    // JOIN ke bookings karena tabel transactions tidak punya kolom email
     $stmtTrx = $pdo->prepare(
-        'SELECT * FROM transactions WHERE email = ? ORDER BY created_at DESC'
+        'SELECT t.*, b.booking_code, b.destinasi, b.paket
+         FROM transactions t
+         INNER JOIN bookings b ON t.booking_id = b.id
+         WHERE b.email = ?
+         ORDER BY t.created_at DESC'
     );
     $stmtTrx->execute([$_SESSION['user_email']]);
     $myTransactions = $stmtTrx->fetchAll();
@@ -440,13 +450,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
 function doLogout(e) {
     e.preventDefault();
     if (!confirm('Yakin ingin logout?')) return;
-    fetch('auth.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'action=logout'
-    }).finally(function() {
-        window.location.href = 'login.php';
-    });
+    window.location.href = 'logout.php';
 }
 </script>
 
@@ -650,25 +654,49 @@ function doLogout(e) {
                             <tr>
                                 <th>#</th>
                                 <th>Kode Booking</th>
+                                <th>Destinasi / Paket</th>
                                 <th>Metode</th>
-                                <th>Jumlah</th>
+                                <th>Total Bayar</th>
                                 <th>Status</th>
-                                <th>Tanggal</th>
+                                <th>Tgl Bayar</th>
                             </tr>
                         </thead>
                         <tbody>
                         <?php foreach ($myTransactions as $i => $t): ?>
+                            <?php
+                                $pmIkon = [
+                                    'transfer_bank' => '🏦',
+                                    'ewallet'       => '📱',
+                                    'credit_card'   => '💳',
+                                    'qris'          => '📲',
+                                    'cash'          => '💵',
+                                ];
+                                $ps = $t['payment_status'] ?? 'unpaid';
+                                $psBadge = match($ps) {
+                                    'fully_paid' => 'badge-paid',
+                                    'dp_paid'    => 'badge-confirmed',
+                                    'refunded'   => 'badge-completed',
+                                    default      => 'badge-pending',
+                                };
+                                $psLabel = match($ps) {
+                                    'fully_paid' => '✅ Lunas',
+                                    'dp_paid'    => '🟡 DP Dibayar',
+                                    'refunded'   => '↩️ Refund',
+                                    default      => '⏳ Belum Bayar',
+                                };
+                            ?>
                             <tr>
                                 <td style="color:var(--text2)"><?= $i+1 ?></td>
-                                <td><b style="color:var(--accent)"><?= htmlspecialchars($t['booking_code'] ?? '-') ?></b></td>
-                                <td><?= htmlspecialchars($t['metode_pembayaran'] ?? $t['metode'] ?? '-') ?></td>
-                                <td style="font-weight:700;color:var(--success)"><?= formatRupiah((int)($t['jumlah'] ?? 0)) ?></td>
-                                <td>
-                                    <?php $ts = $t['status'] ?? '-'; ?>
-                                    <span class="badge <?= $ts==='success'?'badge-paid':'badge-pending' ?>"><?= $ts ?></span>
+                                <td><b style="color:var(--accent);font-family:monospace;font-size:.82rem"><?= htmlspecialchars($t['booking_code'] ?? '-') ?></b></td>
+                                <td style="font-size:.83rem">
+                                    <?= htmlspecialchars($t['destinasi'] ?? '-') ?><br>
+                                    <span style="color:var(--text2);font-size:.75rem"><?= htmlspecialchars($t['paket'] ?? '-') ?></span>
                                 </td>
+                                <td><?= ($pmIkon[$t['payment_method'] ?? ''] ?? '💳') . ' ' . htmlspecialchars(str_replace('_',' ', $t['payment_method'] ?? '-')) ?></td>
+                                <td style="font-weight:700;color:var(--success)"><?= formatRupiah((int)($t['amount'] ?? 0)) ?></td>
+                                <td><span class="badge <?= $psBadge ?>"><?= $psLabel ?></span></td>
                                 <td style="color:var(--text2);font-size:.8rem">
-                                    <?= isset($t['created_at']) ? date('d/m/y H:i', strtotime($t['created_at'])) : '-' ?>
+                                    <?= $t['paid_at'] ? date('d/m/y H:i', strtotime($t['paid_at'])) : '<span style="color:#ccc">—</span>' ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
