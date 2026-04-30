@@ -23,5 +23,5 @@ if (ini_get('session.use_cookies')) {
 }
 
 // Redirect ke halaman login frontend utama
-header('Location: ../resources/views/login.blade.php?logout=1');
+header('Location: login.html?logout=1');
 exit;

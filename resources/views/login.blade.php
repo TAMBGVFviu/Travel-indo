@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -444,6 +444,9 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get('registered') === 'true') {
         showMessage('success', 'Registrasi berhasil. Silakan login dengan akun yang sudah masuk ke tabel db_login.');
+    }
+    if (params.get('logout') === '1') {
+        showMessage('success', 'Anda telah berhasil logout.');
     }
 
     checkSession();

@@ -256,7 +256,7 @@ if (isset($_GET['logout'])) {
         <h2>Portal TravelIndo</h2>
         <p style="font-size:.85rem;color:#888;margin-bottom:12px">
             Masuk atau daftar untuk mengelola booking wisata Anda.<br>
-            <a href="login.php" style="color:#ff6b35;font-weight:700">→ Gunakan halaman login modern</a>
+            <a href="login.html" style="color:#ff6b35;font-weight:700">→ Gunakan halaman login modern</a>
         </p>
         <div class="pesan-box"><?= $pesan ?></div>
         <form method="POST">

@@ -99,7 +99,7 @@ if ($existing) {
          Password: <code><?= htmlspecialchars(ADMIN_PASSWORD) ?></code><br>
         ️ Role: <code>admin</code><br><br>
         <b>Langkah selanjutnya:</b><br>
-        1. Login di <a href="login.php">login.php</a> dengan email + password di atas<br>
+        1. Login di <a href="login.html">login.html</a> dengan email + password di atas<br>
         2. Masukkan kunci rahasia ADMIN_SECRET_KEY dari file <code>.env</code><br>
         3. Atau login via Google dengan akun <code><?= htmlspecialchars(ADMIN_EMAIL) ?></code>
     </div>

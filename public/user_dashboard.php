@@ -9,7 +9,7 @@ require_once __DIR__ . '/db_connect.php';
 
 // -- Proteksi: Wajib login -------------------------------------
 if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
-    header('Location: login.php?redirect=user_dashboard');
+    header('Location: login.html?redirect=user_dashboard');
     exit;
 }
 

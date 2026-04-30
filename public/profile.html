@@ -429,7 +429,7 @@
         <div class="big-icon">🔒</div>
         <h2>Belum Login</h2>
         <p>Anda harus masuk terlebih dahulu untuk melihat halaman profil.</p>
-        <a href="login.php" class="nav-btn nav-btn-primary" style="display:inline-block;padding:12px 32px;font-size:.95rem">
+        <a href="login.html" class="nav-btn nav-btn-primary" style="display:inline-block;padding:12px 32px;font-size:.95rem">
             🔑 Masuk Sekarang
         </a>
     </div>
@@ -862,7 +862,7 @@ function doLogout() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: 'action=logout'
     }).finally(() => {
-        window.location.href = 'login.php';
+        window.location.href = 'login.html?logout=1';
     });
 }
 </script>

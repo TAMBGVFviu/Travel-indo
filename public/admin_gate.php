@@ -54,7 +54,7 @@ if ($adminSecretKey === '') {
 
 // -- Cek 1: Harus sudah login ----------------------------------
 if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
-    header('Location: login.php?redirect=admin_gate');
+    header('Location: login.html?redirect=admin_gate');
     exit;
 }
 
@@ -385,7 +385,7 @@ $adminNama = htmlspecialchars($_SESSION['user_nama'] ?? 'Admin');
 
     <div class="divider">atau</div>
     <a class="back-link" href="user_dashboard.php">← Kembali ke Dashboard User</a>
-    <a class="back-link" href="login.php?logout=1" onclick="return doLogout(event)"> Logout dari akun ini</a>
+    <a class="back-link" href="login.html?logout=1" onclick="return doLogout(event)">🚪 Logout dari akun ini</a>
 </div>
 
 <script>
@@ -409,7 +409,7 @@ function doLogout(e) {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: 'action=logout'
     }).finally(function () {
-        window.location.href = 'login.php';
+        window.location.href = 'login.html?logout=1';
     });
     return false;
 }
