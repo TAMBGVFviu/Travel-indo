@@ -1,6 +1,6 @@
 <?php
 /**
- * TravelIndo — Database Connection Helper
+ * TravelIndo - Database Connection Helper
  * Membaca konfigurasi dari .env (Laravel) dan membuat koneksi PDO ke MySQL
  */
 

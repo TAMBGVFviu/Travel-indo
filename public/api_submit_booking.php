@@ -1,6 +1,6 @@
 <?php
 /**
- * TravelIndo — API Submit Booking
+ * TravelIndo - API Submit Booking
  * Digunakan untuk menyimpan form pendaftaran dan pembayaran dari frontend.
  */
 

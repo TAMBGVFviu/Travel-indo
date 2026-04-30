@@ -4,14 +4,14 @@ ini_set('display_errors', '1');
 
 session_start();
 
-// ── Koneksi Database ──────────────────────────────────────────
+// -- Koneksi Database ------------------------------------------
 $conn = mysqli_connect('127.0.0.1', 'root', '', 'travelindo');
 
 if (!$conn) {
     die("<div style='color:red; text-align:center;'><h3>Koneksi MySQL Gagal!</h3><p>Pesan Error: " . mysqli_connect_error() . '</p></div>');
 }
 
-// ── Buat / Sinkronisasi Tabel bookings ───────────────────────
+// -- Buat / Sinkronisasi Tabel bookings -----------------------
 function syncBookingsTable(mysqli $conn): bool
 {
     $sql = "CREATE TABLE IF NOT EXISTS bookings (
@@ -40,7 +40,7 @@ if (!syncBookingsTable($conn)) {
     die("<div style='color:red; text-align:center;'><h3>Gagal menyiapkan tabel bookings!</h3><p>" . mysqli_error($conn) . '</p></div>');
 }
 
-// ── Helper: Generate kode booking unik ───────────────────────
+// -- Helper: Generate kode booking unik -----------------------
 function generateBookingCode(mysqli $conn): string
 {
     do {
@@ -50,7 +50,7 @@ function generateBookingCode(mysqli $conn): string
     return $code;
 }
 
-// ── Proses Form ───────────────────────────────────────────────
+// -- Proses Form -----------------------------------------------
 $pesan = '';
 
 // Tambah Booking
@@ -133,21 +133,21 @@ if ($statQuery) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Booking — TravelIndo</title>
+    <title>Manajemen Booking - TravelIndo</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; color: #333; }
 
-        /* ── Top Bar ── */
+        /* -- Top Bar -- */
         .topbar { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
         .topbar h1 { font-size: 1.4rem; letter-spacing: .03em; }
         .topbar a { color: #ff6b35; text-decoration: none; font-size: .9rem; font-weight: 600; }
         .topbar a:hover { text-decoration: underline; }
 
-        /* ── Layout ── */
+        /* -- Layout -- */
         .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
 
-        /* ── Stats ── */
+        /* -- Stats -- */
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
         .stat-card { background: #fff; border-radius: 12px; padding: 18px 22px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.07); border-left: 4px solid #e2e8f0; }
         .stat-card.total   { border-color: #4f46e5; }
@@ -158,11 +158,11 @@ if ($statQuery) {
         .stat-card .num    { font-size: 2rem; font-weight: 800; color: #1a1a2e; }
         .stat-card .label  { font-size: .78rem; color: #666; text-transform: uppercase; letter-spacing: .07em; margin-top: 4px; }
 
-        /* ── Cards ── */
+        /* -- Cards -- */
         .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.07); padding: 28px; margin-bottom: 28px; }
         .card h2 { font-size: 1.15rem; margin-bottom: 20px; color: #1a1a2e; border-bottom: 2px solid #f0f4f8; padding-bottom: 12px; }
 
-        /* ── Form Grid ── */
+        /* -- Form Grid -- */
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .form-group { display: flex; flex-direction: column; gap: 6px; }
         .form-group.full { grid-column: 1 / -1; }
@@ -175,7 +175,7 @@ if ($statQuery) {
         input:focus, select:focus, textarea:focus { outline: none; border-color: #ff6b35; box-shadow: 0 0 0 3px rgba(255,107,53,.12); }
         textarea { resize: vertical; min-height: 80px; }
 
-        /* ── Buttons ── */
+        /* -- Buttons -- */
         .btn { padding: 10px 22px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: .9rem; transition: .2s; }
         .btn-primary { background: linear-gradient(135deg, #ff6b35, #ff8c5a); color: #fff; }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,53,.4); }
@@ -183,19 +183,19 @@ if ($statQuery) {
         .btn-danger { background: #fee2e2; color: #dc2626; }
         .btn-danger:hover { background: #dc2626; color: #fff; }
 
-        /* ── Messages ── */
+        /* -- Messages -- */
         .msg { padding: 12px 18px; border-radius: 8px; margin-bottom: 18px; font-size: .9rem; }
         .msg.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
         .msg.error   { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
-        /* ── Table ── */
+        /* -- Table -- */
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: .85rem; }
         th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
         th { background: #f8fafc; font-weight: 700; color: #475569; text-transform: uppercase; font-size: .72rem; letter-spacing: .07em; }
         tr:hover td { background: #fafbff; }
 
-        /* ── Status Badge ── */
+        /* -- Status Badge -- */
         .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
         .badge-pending   { background: #fef3c7; color: #92400e; }
         .badge-confirmed { background: #dbeafe; color: #1e40af; }
@@ -203,12 +203,12 @@ if ($statQuery) {
         .badge-completed { background: #ede9fe; color: #5b21b6; }
         .badge-cancelled { background: #fee2e2; color: #991b1b; }
 
-        /* ── Update Status inline form ── */
+        /* -- Update Status inline form -- */
         .inline-form { display: flex; align-items: center; gap: 6px; }
         .inline-form select { padding: 4px 8px; font-size: .78rem; border-radius: 6px; }
         .btn-update { padding: 4px 10px; background: #4f46e5; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: .78rem; font-weight: 700; }
 
-        /* ── Navigation ── */
+        /* -- Navigation -- */
         .nav-links { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
         .nav-pill { padding: 8px 18px; border-radius: 25px; text-decoration: none; font-size: .85rem; font-weight: 600; transition: .2s; }
         .nav-pill.active, .nav-pill:hover { background: #ff6b35; color: #fff; }
@@ -220,7 +220,7 @@ if ($statQuery) {
 <body>
 
 <div class="topbar">
-    <h1>✈️ TravelIndo · Manajemen Booking</h1>
+    <h1>✈️ TravelIndo   Manajemen Booking</h1>
     <a href="db_login.php">← Kembali ke Login</a>
 </div>
 
@@ -228,9 +228,9 @@ if ($statQuery) {
 
     <!-- Navigasi Antar Database -->
     <div class="nav-links">
-        <a href="db_login.php" class="nav-pill">👤 Database Login</a>
-        <a href="db_booking.php" class="nav-pill active">📋 Database Booking</a>
-        <a href="db_payment.php" class="nav-pill">💳 Database Pembayaran</a>
+        <a href="db_login.php" class="nav-pill"> Database Login</a>
+        <a href="db_booking.php" class="nav-pill active"> Database Booking</a>
+        <a href="db_payment.php" class="nav-pill"> Database Pembayaran</a>
     </div>
 
     <?= $pesan ?>
@@ -348,7 +348,7 @@ if ($statQuery) {
 
     <!-- Tabel Data Booking -->
     <div class="card">
-        <h2>📋 Data Booking (<?= $totalBooking ?> record)</h2>
+        <h2> Data Booking (<?= $totalBooking ?> record)</h2>
         <div class="table-wrap">
             <table>
                 <thead>

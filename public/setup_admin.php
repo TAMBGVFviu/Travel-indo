@@ -1,27 +1,27 @@
 <?php
 /**
- * TravelIndo — Setup Admin Account
- * ─────────────────────────────────────────────────────
+ * TravelIndo - Setup Admin Account
+ * -----------------------------------------------------
  * Script sekali-pakai untuk membuat / memperbarui akun
  * admin resmi di database.
  *
- * ⚠️  HAPUS FILE INI DARI SERVER SETELAH DIJALANKAN!
+ *   HAPUS FILE INI DARI SERVER SETELAH DIJALANKAN!
  */
 
 require_once __DIR__ . '/db_connect.php';
 
-// ── Konfigurasi Admin Resmi ──────────────────────────
+// -- Konfigurasi Admin Resmi --------------------------
 const ADMIN_EMAIL    = 'akbarnice0991@gmail.com';
 const ADMIN_PASSWORD = 'AdminTravelIndo1233';
 const ADMIN_NAME     = 'Akbar Admin';
 
-// ── Keamanan: Hanya boleh diakses dari localhost ─────
+// -- Keamanan: Hanya boleh diakses dari localhost -----
 $clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
 $isLocal  = in_array($clientIp, ['127.0.0.1', '::1', 'localhost'], true);
 if (!$isLocal) {
     http_response_code(403);
     die('<h2 style="font-family:sans-serif;color:#c0392b;text-align:center;margin-top:80px">
-        🚫 Akses ditolak.<br><small>Script ini hanya bisa dijalankan dari localhost.</small>
+         Akses ditolak.<br><small>Script ini hanya bisa dijalankan dari localhost.</small>
     </h2>');
 }
 
@@ -30,7 +30,7 @@ if (!$pdo) {
     die('<p style="font-family:sans-serif;color:red">❌ Gagal koneksi ke database. Pastikan MySQL/Laragon berjalan.</p>');
 }
 
-// ── Pastikan tabel db_login ada ──────────────────────
+// -- Pastikan tabel db_login ada ----------------------
 $pdo->exec("CREATE TABLE IF NOT EXISTS db_login (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     nama VARCHAR(100) DEFAULT NULL,
@@ -44,7 +44,7 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS db_login (
     UNIQUE KEY db_login_email_unique (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
-// ── Cek apakah akun admin sudah ada ─────────────────
+// -- Cek apakah akun admin sudah ada -----------------
 $stmt = $pdo->prepare('SELECT id, role FROM db_login WHERE email = ? LIMIT 1');
 $stmt->execute([ADMIN_EMAIL]);
 $existing = $stmt->fetch();
@@ -71,7 +71,7 @@ if ($existing) {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Setup Admin — TravelIndo</title>
+    <title>Setup Admin - TravelIndo</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background: #0f1117; color: #e2e8f0;
@@ -95,16 +95,16 @@ if ($existing) {
     <div class="ok"><?= $msg ?></div>
     <div class="info">
         <b>Kredensial Admin:</b><br>
-        📧 Email: <code><?= htmlspecialchars(ADMIN_EMAIL) ?></code><br>
-        🔒 Password: <code><?= htmlspecialchars(ADMIN_PASSWORD) ?></code><br>
-        🛡️ Role: <code>admin</code><br><br>
+         Email: <code><?= htmlspecialchars(ADMIN_EMAIL) ?></code><br>
+         Password: <code><?= htmlspecialchars(ADMIN_PASSWORD) ?></code><br>
+        ️ Role: <code>admin</code><br><br>
         <b>Langkah selanjutnya:</b><br>
         1. Login di <a href="login.php">login.php</a> dengan email + password di atas<br>
         2. Masukkan kunci rahasia ADMIN_SECRET_KEY dari file <code>.env</code><br>
         3. Atau login via Google dengan akun <code><?= htmlspecialchars(ADMIN_EMAIL) ?></code>
     </div>
     <div class="warn">
-        ⚠️ <b>PENTING:</b> Segera hapus file <code>setup_admin.php</code> ini dari server setelah setup selesai!
+         <b>PENTING:</b> Segera hapus file <code>setup_admin.php</code> ini dari server setelah setup selesai!
     </div>
 </div>
 </body>

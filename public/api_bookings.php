@@ -1,6 +1,6 @@
 <?php
 /**
- * TravelIndo — API Bookings
+ * TravelIndo - API Bookings
  * Mengembalikan data bookings + transactions dari database dalam format JSON
  */
 

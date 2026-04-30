@@ -1,6 +1,6 @@
 <?php
 /**
- * TravelIndo — Admin Dashboard
+ * TravelIndo - Admin Dashboard
  * Hanya bisa diakses oleh:
  *   1. Pengguna yang sudah login
  *   2. Role = 'admin'
@@ -10,19 +10,19 @@
 session_start();
 require_once __DIR__ . '/db_connect.php';
 
-// ── Proteksi Lapis 1: Wajib login ────────────────────────────
+// -- Proteksi Lapis 1: Wajib login ----------------------------
 if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
     header('Location: login.php?redirect=admin_dashboard');
     exit;
 }
 
-// ── Proteksi Lapis 2: Wajib role admin ───────────────────────
+// -- Proteksi Lapis 2: Wajib role admin -----------------------
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
     header('Location: user_dashboard.php?error=akses_ditolak');
     exit;
 }
 
-// ── Proteksi Lapis 3: Wajib sudah verifikasi Admin Gate ──────
+// -- Proteksi Lapis 3: Wajib sudah verifikasi Admin Gate ------
 // Tanpa gate verification → arahkan ke halaman verifikasi kunci rahasia
 if (!isset($_SESSION['admin_gate_verified']) || $_SESSION['admin_gate_verified'] !== true) {
     header('Location: admin_gate.php');
@@ -34,14 +34,14 @@ $adminNama  = htmlspecialchars($_SESSION['user_nama'] ?? 'Admin');
 $adminEmail = htmlspecialchars($_SESSION['user_email'] ?? '');
 $pesan      = '';
 
-// ── Aksi: Update Role User ────────────────────────────────────
+// -- Aksi: Update Role User ------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_role'])) {
     $uid  = (int)($_POST['user_id'] ?? 0);
     $role = $_POST['role'] ?? '';
     if ($uid > 0 && in_array($role, ['user', 'admin'], true)) {
         // Jangan ubah role diri sendiri
         if ($uid === (int)$_SESSION['user_id']) {
-            $pesan = '<div class="alert alert-warn">⚠️ Anda tidak dapat mengubah role akun Anda sendiri.</div>';
+            $pesan = '<div class="alert alert-warn"> Anda tidak dapat mengubah role akun Anda sendiri.</div>';
         } else {
             $stmt = $pdo->prepare('UPDATE db_login SET role = ? WHERE id = ?');
             $stmt->execute([$role, $uid]);
@@ -50,18 +50,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_role'])) {
     }
 }
 
-// ── Aksi: Hapus User ──────────────────────────────────────────
+// -- Aksi: Hapus User ------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_user'])) {
     $uid = (int)($_POST['user_id'] ?? 0);
     if ($uid > 0 && $uid !== (int)$_SESSION['user_id']) {
         $pdo->prepare('DELETE FROM db_login WHERE id = ?')->execute([$uid]);
-        $pesan = "<div class=\"alert alert-success\">🗑️ User ID #{$uid} berhasil dihapus.</div>";
+        $pesan = "<div class=\"alert alert-success\">️ User ID #{$uid} berhasil dihapus.</div>";
     } else {
-        $pesan = '<div class="alert alert-warn">⚠️ Tidak dapat menghapus akun sendiri.</div>';
+        $pesan = '<div class="alert alert-warn"> Tidak dapat menghapus akun sendiri.</div>';
     }
 }
 
-// ── Aksi: Update Status Booking ───────────────────────────────
+// -- Aksi: Update Status Booking -------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status_booking'])) {
     $bid    = (int)($_POST['booking_id'] ?? 0);
     $status = $_POST['status'] ?? '';
@@ -72,16 +72,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status_booking
     }
 }
 
-// ── Aksi: Hapus Booking ───────────────────────────────────────
+// -- Aksi: Hapus Booking ---------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_booking'])) {
     $bid = (int)($_POST['booking_id'] ?? 0);
     if ($bid > 0) {
         $pdo->prepare('DELETE FROM bookings WHERE id = ?')->execute([$bid]);
-        $pesan = "<div class=\"alert alert-success\">🗑️ Booking #{$bid} berhasil dihapus.</div>";
+        $pesan = "<div class=\"alert alert-success\">️ Booking #{$bid} berhasil dihapus.</div>";
     }
 }
 
-// ── Ambil Statistik ───────────────────────────────────────────
+// -- Ambil Statistik -------------------------------------------
 $statUsers    = (int)$pdo->query('SELECT COUNT(*) FROM db_login WHERE role = "user"')->fetchColumn();
 $statAdmins   = (int)$pdo->query('SELECT COUNT(*) FROM db_login WHERE role = "admin"')->fetchColumn();
 $statBookings = (int)$pdo->query('SELECT COUNT(*) FROM bookings')->fetchColumn();
@@ -113,18 +113,18 @@ if ($hasTransactions) {
             $statRevenue = (int)($rev ?? 0);
         }
     } catch (Exception $e) {
-        // Tabel transactions ada tapi struktur berbeda — abaikan
+        // Tabel transactions ada tapi struktur berbeda - abaikan
         $hasTransactions = false;
     }
 }
 
-// ── Ambil Data Users ──────────────────────────────────────────
+// -- Ambil Data Users ------------------------------------------
 $users = $pdo->query('SELECT id, nama, email, telepon, role, last_login, created_at FROM db_login ORDER BY created_at DESC')->fetchAll();
 
-// ── Ambil Data Bookings ───────────────────────────────────────
+// -- Ambil Data Bookings ---------------------------------------
 $bookings = $pdo->query('SELECT * FROM bookings ORDER BY created_at DESC LIMIT 100')->fetchAll();
 
-// ── Ambil Data Transactions ───────────────────────────────────
+// -- Ambil Data Transactions -----------------------------------
 $transactions = [];
 if ($hasTransactions) {
     try {
@@ -142,7 +142,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard — TravelIndo</title>
+    <title>Admin Dashboard - TravelIndo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -173,7 +173,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             display: flex;
         }
 
-        /* ── Sidebar ── */
+        /* -- Sidebar -- */
         .sidebar {
             width: var(--sidebar-w);
             background: var(--surface);
@@ -266,14 +266,14 @@ $tab = $_GET['tab'] ?? 'dashboard';
         }
         .logout-btn:hover { background: rgba(239,68,68,.25); }
 
-        /* ── Main Content ── */
+        /* -- Main Content -- */
         .main {
             margin-left: var(--sidebar-w);
             flex: 1; display: flex; flex-direction: column;
             min-height: 100vh;
         }
 
-        /* ── Top Bar ── */
+        /* -- Top Bar -- */
         .topbar {
             padding: 16px 28px; background: var(--surface);
             border-bottom: 1px solid var(--border);
@@ -292,12 +292,12 @@ $tab = $_GET['tab'] ?? 'dashboard';
         }
         .view-site-btn:hover { opacity: .85; }
 
-        /* ── Page Content ── */
+        /* -- Page Content -- */
         .content { padding: 28px; flex: 1; }
         .tab-section { display: none; }
         .tab-section.active { display: block; }
 
-        /* ── Alerts ── */
+        /* -- Alerts -- */
         .alert {
             padding: 12px 18px; border-radius: 10px;
             margin-bottom: 20px; font-size: .9rem; font-weight: 500;
@@ -306,7 +306,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .alert-warn    { background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3); color: #fcd34d; }
         .alert-danger  { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.3); color: #fca5a5; }
 
-        /* ── Stats Grid ── */
+        /* -- Stats Grid -- */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -337,7 +337,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .stat-label{ font-size: .78rem; color: var(--text2); margin-top: 6px; text-transform: uppercase; letter-spacing: .07em; }
         .stat-sub  { font-size: .75rem; color: var(--text2); margin-top: 4px; }
 
-        /* ── Section Header ── */
+        /* -- Section Header -- */
         .section-header {
             display: flex; align-items: center; justify-content: space-between;
             margin-bottom: 20px;
@@ -345,7 +345,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .section-title { font-size: 1.05rem; font-weight: 700; }
         .section-sub   { font-size: .8rem; color: var(--text2); margin-top: 2px; }
 
-        /* ── Cards ── */
+        /* -- Cards -- */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -353,7 +353,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             padding: 24px; margin-bottom: 24px;
         }
 
-        /* ── Tables ── */
+        /* -- Tables -- */
         .table-wrap { overflow-x: auto; border-radius: 10px; }
         table { width: 100%; border-collapse: collapse; font-size: .85rem; }
         thead th {
@@ -372,7 +372,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         tbody tr:hover td { background: rgba(255,255,255,.02); }
         tbody tr:last-child td { border-bottom: none; }
 
-        /* ── Badges ── */
+        /* -- Badges -- */
         .badge {
             display: inline-block; padding: 3px 10px;
             border-radius: 20px; font-size: .7rem; font-weight: 700;
@@ -387,7 +387,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .badge-cancelled { background: rgba(239,68,68,.1); color: #fca5a5; border: 1px solid rgba(239,68,68,.2); }
         .badge-success   { background: rgba(16,185,129,.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,.25); }
 
-        /* ── Buttons ── */
+        /* -- Buttons -- */
         .btn {
             padding: 7px 16px; border: none; border-radius: 8px;
             cursor: pointer; font-weight: 600; font-size: .82rem;
@@ -403,7 +403,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .btn-update { padding: 5px 10px; background: var(--purple); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: .75rem; font-weight: 700; font-family: inherit; }
         .btn-sm { padding: 4px 10px; font-size: .75rem; }
 
-        /* ── Forms ── */
+        /* -- Forms -- */
         .inline-form { display: flex; align-items: center; gap: 6px; }
         select.sm-select {
             padding: 5px 8px; background: var(--surface2);
@@ -411,7 +411,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             border-radius: 6px; font-size: .78rem; font-family: inherit;
         }
 
-        /* ── Perm List (fitur admin vs user) ── */
+        /* -- Perm List (fitur admin vs user) -- */
         .perm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .perm-card {
             border-radius: 12px; padding: 22px;
@@ -446,7 +446,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .user-card  .dot { background: #93c5fd; }
         .perm-list li .restricted { color: var(--text2); text-decoration: line-through; }
 
-        /* ── Quick Actions ── */
+        /* -- Quick Actions -- */
         .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
         .quick-card {
             background: var(--surface); border: 1px solid var(--border);
@@ -472,7 +472,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .quick-info .label { font-weight: 600; font-size: .88rem; }
         .quick-info .sub   { font-size: .75rem; color: var(--text2); margin-top: 2px; }
 
-        /* ── Recent Activity ── */
+        /* -- Recent Activity -- */
         .activity-list { list-style: none; }
         .activity-item {
             display: flex; align-items: center; gap: 12px;
@@ -496,7 +496,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
 </head>
 <body>
 
-<!-- ── Sidebar ── -->
+<!-- -- Sidebar -- -->
 <aside class="sidebar">
     <div class="sidebar-logo">
         <div class="logo-badge">
@@ -509,38 +509,38 @@ $tab = $_GET['tab'] ?? 'dashboard';
     <nav class="sidebar-nav">
         <div class="nav-section-label">Menu Utama</div>
         <a class="nav-item <?= $tab==='dashboard'?'active':'' ?>" href="?tab=dashboard">
-            <span class="icon">📊</span> Dashboard
+            <span class="icon"></span> Dashboard
         </a>
 
         <div class="nav-section-label">Manajemen</div>
         <a class="nav-item <?= $tab==='users'?'active':'' ?>" href="?tab=users">
-            <span class="icon">👥</span> Kelola Users
+            <span class="icon"></span> Kelola Users
             <span class="badge-count"><?= $statUsers + $statAdmins ?></span>
         </a>
         <a class="nav-item <?= $tab==='bookings'?'active':'' ?>" href="?tab=bookings">
-            <span class="icon">📋</span> Kelola Booking
+            <span class="icon"></span> Kelola Booking
             <span class="badge-count"><?= $statBookings ?></span>
         </a>
         <?php if ($hasTransactions): ?>
         <a class="nav-item <?= $tab==='payments'?'active':'' ?>" href="?tab=payments">
-            <span class="icon">💳</span> Data Pembayaran
+            <span class="icon"></span> Data Pembayaran
         </a>
         <?php endif; ?>
 
         <div class="nav-section-label">Informasi</div>
         <a class="nav-item <?= $tab==='permissions'?'active':'' ?>" href="?tab=permissions">
-            <span class="icon">🔐</span> Hak Akses
+            <span class="icon"></span> Hak Akses
         </a>
 
         <div class="nav-section-label">Database Tools</div>
         <a class="nav-item" href="db_login.php" target="_blank">
-            <span class="icon">🗃️</span> DB Login
+            <span class="icon">️</span> DB Login
         </a>
         <a class="nav-item" href="db_booking.php" target="_blank">
-            <span class="icon">🗃️</span> DB Booking
+            <span class="icon">️</span> DB Booking
         </a>
         <a class="nav-item" href="db_payment.php" target="_blank">
-            <span class="icon">🗃️</span> DB Payment
+            <span class="icon">️</span> DB Payment
         </a>
     </nav>
 
@@ -553,11 +553,11 @@ $tab = $_GET['tab'] ?? 'dashboard';
             </div>
         </div>
         <a class="logout-btn" href="admin_logout.php"
-           onclick="return confirm('Yakin ingin logout?')">🚪 Logout</a>
+           onclick="return confirm('Yakin ingin logout?')"> Logout</a>
     </div>
 </aside>
 
-<!-- ── Main ── -->
+<!-- -- Main -- -->
 <main class="main">
     <!-- Top Bar -->
     <div class="topbar">
@@ -565,20 +565,20 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <div class="topbar-title">
                 <?php
                 $tabTitles = [
-                    'dashboard'   => '📊 Dashboard Admin',
-                    'users'       => '👥 Manajemen Users',
-                    'bookings'    => '📋 Manajemen Booking',
-                    'payments'    => '💳 Data Pembayaran',
-                    'permissions' => '🔐 Hak Akses',
+                    'dashboard'   => ' Dashboard Admin',
+                    'users'       => ' Manajemen Users',
+                    'bookings'    => ' Manajemen Booking',
+                    'payments'    => ' Data Pembayaran',
+                    'permissions' => ' Hak Akses',
                 ];
                 echo $tabTitles[$tab] ?? 'Dashboard';
                 ?>
             </div>
-            <div class="topbar-sub">Selamat datang, <?= $adminNama ?> · <?= date('l, d F Y') ?></div>
+            <div class="topbar-sub">Selamat datang, <?= $adminNama ?>   <?= date('l, d F Y') ?></div>
         </div>
         <div class="topbar-right">
             <span class="current-time" id="clock"></span>
-            <a class="view-site-btn" href="index.php" target="_blank">🌐 Lihat Website</a>
+            <a class="view-site-btn" href="index.php" target="_blank"> Lihat Website</a>
         </div>
     </div>
 
@@ -592,13 +592,13 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <!-- Stats -->
             <div class="stats-grid">
                 <div class="stat-card orange">
-                    <div class="stat-icon">👥</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-num"><?= $statUsers ?></div>
                     <div class="stat-label">Total Users</div>
                     <div class="stat-sub"><?= $statAdmins ?> administrator</div>
                 </div>
                 <div class="stat-card blue">
-                    <div class="stat-icon">📋</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-num"><?= $statBookings ?></div>
                     <div class="stat-label">Total Booking</div>
                     <div class="stat-sub"><?= $statPending ?> menunggu konfirmasi</div>
@@ -617,7 +617,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
                 </div>
                 <?php if ($hasTransactions): ?>
                 <div class="stat-card purple">
-                    <div class="stat-icon">💰</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-num" style="font-size:1.4rem"><?= formatRupiah($statRevenue) ?></div>
                     <div class="stat-label">Total Pendapatan</div>
                     <div class="stat-sub">Transaksi berhasil</div>
@@ -629,28 +629,28 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <h3 style="margin-bottom:14px; font-size:.95rem; color:var(--text2); text-transform:uppercase; letter-spacing:.07em;">⚡ Akses Cepat</h3>
             <div class="quick-grid">
                 <a class="quick-card" href="?tab=users">
-                    <div class="quick-icon qi-orange">👤</div>
+                    <div class="quick-icon qi-orange"></div>
                     <div class="quick-info">
                         <div class="label">Kelola Users</div>
                         <div class="sub">Atur role & hapus akun</div>
                     </div>
                 </a>
                 <a class="quick-card" href="?tab=bookings">
-                    <div class="quick-icon qi-blue">📋</div>
+                    <div class="quick-icon qi-blue"></div>
                     <div class="quick-info">
                         <div class="label">Update Booking</div>
                         <div class="sub">Konfirmasi & ubah status</div>
                     </div>
                 </a>
                 <a class="quick-card" href="?tab=permissions">
-                    <div class="quick-icon qi-green">🔐</div>
+                    <div class="quick-icon qi-green"></div>
                     <div class="quick-info">
                         <div class="label">Hak Akses</div>
                         <div class="sub">Lihat pembagian fitur</div>
                     </div>
                 </a>
                 <a class="quick-card" href="db_booking.php" target="_blank">
-                    <div class="quick-icon qi-purple">🗃️</div>
+                    <div class="quick-icon qi-purple">️</div>
                     <div class="quick-info">
                         <div class="label">Database Tools</div>
                         <div class="sub">Akses phpMyAdmin tools</div>
@@ -662,7 +662,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">📋 Booking Terbaru</div>
+                        <div class="section-title"> Booking Terbaru</div>
                         <div class="section-sub">5 booking terakhir masuk</div>
                     </div>
                     <a class="btn btn-info btn-sm" href="?tab=bookings">Lihat Semua →</a>
@@ -705,7 +705,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">👥 Daftar Semua Pengguna</div>
+                        <div class="section-title"> Daftar Semua Pengguna</div>
                         <div class="section-sub">Kelola role, lihat aktivitas, hapus akun</div>
                     </div>
                 </div>
@@ -759,17 +759,17 @@ $tab = $_GET['tab'] ?? 'dashboard';
                                         <button type="submit" name="update_role" class="btn-update">✔</button>
                                     </form>
                                     <?php else: ?>
-                                        <span style="font-size:.78rem;color:var(--text2)">—</span>
+                                        <span style="font-size:.78rem;color:var(--text2)">-</span>
                                     <?php endif; ?>
                                 </td>
                                 <td>
                                     <?php if ((int)$u['id'] !== (int)$_SESSION['user_id']): ?>
                                     <form method="POST" onsubmit="return confirm('Hapus user <?= htmlspecialchars(addslashes($u['email'])) ?>?')">
                                         <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
-                                        <button type="submit" name="hapus_user" class="btn btn-danger btn-sm">🗑️ Hapus</button>
+                                        <button type="submit" name="hapus_user" class="btn btn-danger btn-sm">️ Hapus</button>
                                     </form>
                                     <?php else: ?>
-                                        <span style="font-size:.78rem;color:var(--text2)">—</span>
+                                        <span style="font-size:.78rem;color:var(--text2)">-</span>
                                     <?php endif; ?>
                                 </td>
                             </tr>
@@ -787,7 +787,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">📋 Manajemen Semua Booking</div>
+                        <div class="section-title"> Manajemen Semua Booking</div>
                         <div class="section-sub">Update status, hapus, konfirmasi booking</div>
                     </div>
                 </div>
@@ -834,7 +834,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
                                 <td>
                                     <form method="POST" onsubmit="return confirm('Hapus booking <?= htmlspecialchars($b['booking_code']) ?>?')">
                                         <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
-                                        <button type="submit" name="hapus_booking" class="btn btn-danger btn-sm">🗑️</button>
+                                        <button type="submit" name="hapus_booking" class="btn btn-danger btn-sm">️</button>
                                     </form>
                                 </td>
                             </tr>
@@ -853,7 +853,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">💳 Data Semua Transaksi Pembayaran</div>
+                        <div class="section-title"> Data Semua Transaksi Pembayaran</div>
                         <div class="section-sub">Monitoring pembayaran seluruh pelanggan</div>
                     </div>
                 </div>
@@ -900,7 +900,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         <!-- ═══════════════════ PERMISSIONS TAB ═══════════════════ -->
         <div class="tab-section <?= $tab==='permissions'?'active':'' ?>">
             <div class="card" style="margin-bottom:24px">
-                <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:6px">🔐 Pembagian Hak Akses Fitur</h2>
+                <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:6px"> Pembagian Hak Akses Fitur</h2>
                 <p style="color:var(--text2);font-size:.85rem;margin-bottom:22px">
                     Tabel ini menjelaskan perbedaan kemampuan antara role <b style="color:var(--accent)">Admin</b> dan <b style="color:#93c5fd">User</b> di sistem TravelIndo.
                 </p>
@@ -925,7 +925,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
 
                     <!-- USER -->
                     <div class="perm-card user-card">
-                        <h3>👤 Pelanggan <span class="chip">USER</span></h3>
+                        <h3> Pelanggan <span class="chip">USER</span></h3>
                         <p style="font-size:.8rem;color:var(--text2)">Akses terbatas ke data pribadi</p>
                         <ul class="perm-list">
                             <li><span class="dot"></span> Lihat booking milik sendiri</li>
@@ -945,13 +945,13 @@ $tab = $_GET['tab'] ?? 'dashboard';
 
             <!-- Tabel perbandingan detail -->
             <div class="card">
-                <h3 style="font-size:1rem;font-weight:700;margin-bottom:18px">📊 Tabel Perbandingan Fitur</h3>
+                <h3 style="font-size:1rem;font-weight:700;margin-bottom:18px"> Tabel Perbandingan Fitur</h3>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
                                 <th style="width:50%">Fitur</th>
-                                <th style="text-align:center;width:25%">👤 User</th>
+                                <th style="text-align:center;width:25%"> User</th>
                                 <th style="text-align:center;width:25%">⚙️ Admin</th>
                             </tr>
                         </thead>

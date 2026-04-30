@@ -13,12 +13,12 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
-// ── Konfigurasi ────────────────────────────────────────────────
+// -- Konfigurasi ------------------------------------------------
 define('RECIPIENT_EMAIL', 'hello@travelindo.id');
 define('SITE_NAME',       'TravelIndo');
 define('LOG_DIR',         __DIR__);
 
-// ── Utility Functions ──────────────────────────────────────────
+// -- Utility Functions ------------------------------------------
 /* Fungsi sanitize() berguna untuk membersihkan inputan dari user (keamanan).
    Mencegah XSS (Cross-Site Scripting) dengan cara mengubah tag HTML menjadi teks biasa
    (misal: "<script>" akan diubah menjadi "&lt;script&gt;") */
@@ -47,7 +47,7 @@ function sendMail(string $to, string $subject, string $body, string $fromName = 
     return mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }
 
-// ── Email HTML Template ────────────────────────────────────────
+// -- Email HTML Template ----------------------------------------
 function emailTemplate(string $title, string $content): string {
     return "<!DOCTYPE html><html><head><meta charset='UTF-8'>
     <style>body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:0}
@@ -65,7 +65,7 @@ function emailTemplate(string $title, string $content): string {
     <div class='footer'><p>&copy; " . date('Y') . " " . SITE_NAME . " &mdash; Jl. Sudirman No.1, Jakarta</p></div></div></body></html>";
 }
 
-// ── Handle Request ─────────────────────────────────────────────
+// -- Handle Request ---------------------------------------------
 /* Superglobal $_SERVER['REQUEST_METHOD'] 
    Mengecek apakah pengirim data menggunakan metode POST.
    Jika ada yang iseng buka travel.php via URL (GET), langsung tolak. */
@@ -113,20 +113,20 @@ if ($form_type === 'contact') {
         <div class='field'><strong>Pesan</strong><span>$pesan</span></div>
         <a href='mailto:$email' class='btn'>Balas Email</a>
     ");
-    sendMail(RECIPIENT_EMAIL, "Pesan Kontak: $nama – $destinasi", $adminBody);
+    sendMail(RECIPIENT_EMAIL, "Pesan Kontak: $nama - $destinasi", $adminBody);
 
     // Auto-reply ke pengirim
     $userBody = emailTemplate("Terima Kasih, $nama!", "
         <p>Halo <strong>$nama</strong>,</p>
-        <p>Terima kasih telah menghubungi <strong>" . SITE_NAME . "</strong>! Pesan Anda telah kami terima dan tim kami akan merespons dalam <strong>1×24 jam</strong> kerja.</p>
+        <p>Terima kasih telah menghubungi <strong>" . SITE_NAME . "</strong>! Pesan Anda telah kami terima dan tim kami akan merespons dalam <strong>1x24 jam</strong> kerja.</p>
         <div class='field'><strong>Destinasi yang diminati</strong><span>$destinasi</span></div>
         " . ($tanggal ? "<div class='field'><strong>Tanggal</strong><span>$tanggal</span></div>" : "") . "
         <a href='https://travelindo.id/booking.html' class='btn'>Lihat Paket Wisata</a>
         <p style='margin-top:20px;font-size:13px;color:#888'>Jika Anda memiliki pertanyaan mendesak, hubungi kami di WhatsApp: <strong>+62 812-3456-7890</strong></p>
     ");
-    sendMail($email, 'Pesan Anda Diterima — ' . SITE_NAME, $userBody);
+    sendMail($email, 'Pesan Anda Diterima - ' . SITE_NAME, $userBody);
 
-    respond('success', 'Pesan Anda berhasil dikirim! Tim kami akan menghubungi Anda dalam 1×24 jam.');
+    respond('success', 'Pesan Anda berhasil dikirim! Tim kami akan menghubungi Anda dalam 1x24 jam.');
 }
 
 // ══════════════════════════════════════════════
@@ -165,7 +165,7 @@ if ($form_type === 'booking') {
     logEntry('booking_log.txt', $log);
 
     // Email notifikasi ke admin
-    $adminBody = emailTemplate('🎉 Booking Baru Masuk!', "
+    $adminBody = emailTemplate(' Booking Baru Masuk!', "
         <p>Ada permintaan booking baru! Segera hubungi customer.</p>
         <div class='field'><strong>Kode Booking</strong><span style='font-size:18px;font-weight:bold;color:#ff6b35'>$bookingCode</span></div>
         <div class='field'><strong>Nama</strong><span>$nama</span></div>
@@ -181,19 +181,19 @@ if ($form_type === 'booking') {
         <div class='field'><strong>Permintaan Khusus</strong><span>$pesan</span></div>
         <a href='https://wa.me/" . preg_replace('/[^0-9]/', '', $telepon) . "' class='btn'>WhatsApp Customer</a>
     ");
-    sendMail(RECIPIENT_EMAIL, "🎉 Booking Baru: $bookingCode – $nama ($destinasi)", $adminBody);
+    sendMail(RECIPIENT_EMAIL, " Booking Baru: $bookingCode - $nama ($destinasi)", $adminBody);
 
     // Konfirmasi ke customer
-    $userBody = emailTemplate("Booking Diterima, $nama! 🎉", "
+    $userBody = emailTemplate("Booking Diterima, $nama! ", "
         <p>Halo <strong>$nama</strong>, terima kasih telah mempercayakan perjalanan Anda kepada <strong>" . SITE_NAME . "</strong>!</p>
-        <p>Permintaan booking Anda telah kami terima. Tim kami akan menghubungi Anda dalam <strong>1×24 jam</strong> untuk konfirmasi detail dan informasi pembayaran DP.</p>
+        <p>Permintaan booking Anda telah kami terima. Tim kami akan menghubungi Anda dalam <strong>1x24 jam</strong> untuk konfirmasi detail dan informasi pembayaran DP.</p>
         <div class='field'><strong>Kode Booking Anda</strong><span style='font-size:18px;font-weight:bold;color:#ff6b35'>$bookingCode</span></div>
         <div class='field'><strong>Paket</strong><span>$paket</span></div>
         <div class='field'><strong>Destinasi</strong><span>$destinasi</span></div>
         <div class='field'><strong>Tanggal Keberangkatan</strong><span>$tanggal</span></div>
         <div class='field'><strong>Jumlah Peserta</strong><span>$orang orang</span></div>
         " . ($durasi ? "<div class='field'><strong>Durasi</strong><span>$durasi</span></div>" : "") . "
-        <p style='background:#fff3e0;border-radius:8px;padding:12px;font-size:13px'><strong>📋 Langkah Selanjutnya:</strong><br>
+        <p style='background:#fff3e0;border-radius:8px;padding:12px;font-size:13px'><strong> Langkah Selanjutnya:</strong><br>
         1. Tim kami menghubungi Anda maksimal 24 jam<br>
         2. Diskusi & finalisasi itinerary<br>
         3. Pembayaran DP 30% untuk konfirmasi booking<br>
@@ -201,7 +201,7 @@ if ($form_type === 'booking') {
         <a href='https://travelindo.id/services.html' class='btn'>Lihat Paket Lainnya</a>
         <p style='margin-top:20px;font-size:13px;color:#888'>Pertanyaan? Hub kami: <strong>+62 812-3456-7890</strong> (WhatsApp)</p>
     ");
-    sendMail($email, "✅ Konfirmasi Booking $bookingCode — " . SITE_NAME, $userBody);
+    sendMail($email, "✅ Konfirmasi Booking $bookingCode - " . SITE_NAME, $userBody);
 
     respond('success', "Booking berhasil! Kode Anda: <strong>$bookingCode</strong>. Tim kami akan menghubungi Anda dalam 24 jam. Cek email untuk konfirmasi.", ['booking_code' => $bookingCode]);
 }
@@ -210,7 +210,7 @@ if ($form_type === 'booking') {
 respond('error', 'Tipe formulir tidak dikenali.');
 
 /* ==============================================================
-   travel.php  –  TravelIndo Backend Handler
+   travel.php  -  TravelIndo Backend Handler
    ==============================================================
    Menangani:
    1. Form kontak / booking (POST request dari travel.html)
@@ -222,12 +222,12 @@ respond('error', 'Tipe formulir tidak dikenali.');
    - Lalu buka http://localhost:8000/travel.html
    ============================================================== */
 
-// ── Konfigurasi ──────────────────────────────────────────────
+// -- Konfigurasi ----------------------------------------------
 define('RECIPIENT_EMAIL', 'hello@travelindo.id');   // Ganti dengan email penerima
 define('SITE_NAME',       'TravelIndo');
 define('LOG_FILE',        __DIR__ . '/contact_log.txt'); // Log pesan masuk
 
-// ── Helper: kirim response JSON ──────────────────────────────
+// -- Helper: kirim response JSON ------------------------------
 function jsonResponse(string $status, string $message, array $extra = []): void
 {
     header('Content-Type: application/json; charset=utf-8');
@@ -236,14 +236,14 @@ function jsonResponse(string $status, string $message, array $extra = []): void
     exit;
 }
 
-// ── Hanya terima POST ─────────────────────────────────────────
+// -- Hanya terima POST -----------------------------------------
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     // Jika diakses langsung via browser, redirect ke halaman utama
     header('Location: travel.html');
     exit;
 }
 
-// ── Ambil & sanitasi data form ────────────────────────────────
+// -- Ambil & sanitasi data form --------------------------------
 $form_type  = filter_input(INPUT_POST, 'form_type',  FILTER_SANITIZE_SPECIAL_CHARS) ?? '';
 $nama       = trim(filter_input(INPUT_POST, 'nama',      FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
 $email      = trim(filter_input(INPUT_POST, 'email',     FILTER_SANITIZE_EMAIL)         ?? '');
@@ -252,7 +252,7 @@ $destinasi  = trim(filter_input(INPUT_POST, 'destinasi', FILTER_SANITIZE_SPECIAL
 $tanggal    = trim(filter_input(INPUT_POST, 'tanggal',   FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
 $pesan      = trim(filter_input(INPUT_POST, 'pesan',     FILTER_SANITIZE_SPECIAL_CHARS) ?? '');
 
-// ── Validasi server-side ──────────────────────────────────────
+// -- Validasi server-side --------------------------------------
 $errors = [];
 
 if (empty($nama)) {
@@ -286,7 +286,7 @@ if (!empty($errors)) {
     jsonResponse('error', implode(' ', $errors));
 }
 
-// ── Catat ke log file ─────────────────────────────────────────
+// -- Catat ke log file -----------------------------------------
 $timestamp   = date('Y-m-d H:i:s');
 $tanggalFmt  = !empty($tanggal) ? date('d F Y', strtotime($tanggal)) : 'Belum ditentukan';
 $logEntry    = <<<LOG
@@ -304,11 +304,11 @@ LOG;
 
 file_put_contents(LOG_FILE, $logEntry, FILE_APPEND | LOCK_EX);
 
-// ── Kirim email notifikasi (opsional, butuh mail server) ──────
+// -- Kirim email notifikasi (opsional, butuh mail server) ------
 $emailSent = false;
 
 if (function_exists('mail')) {
-    $subject  = "[" . SITE_NAME . "] Pesan Baru dari {$nama} – Destinasi: {$destinasi}";
+    $subject  = "[" . SITE_NAME . "] Pesan Baru dari {$nama} - Destinasi: {$destinasi}";
     $body     = <<<BODY
 Halo Tim TravelIndo,
 
@@ -336,13 +336,13 @@ BODY;
     $emailSent = mail(RECIPIENT_EMAIL, $subject, $body, $headers);
 }
 
-// ── Kirim email balasan otomatis ke pengirim ──────────────────
+// -- Kirim email balasan otomatis ke pengirim ------------------
 if ($emailSent && function_exists('mail')) {
     $replySubject = "Terima kasih, {$nama}! Pesan Anda Sudah Kami Terima";
     $replyBody    = <<<REPLY
 Halo {$nama},
 
-Terima kasih telah menghubungi TravelIndo! 🌴
+Terima kasih telah menghubungi TravelIndo! 
 
 Kami telah menerima pesan Anda mengenai rencana perjalanan ke **{$destinasi}**.
 Tim kami akan segera menghubungi Anda dalam 1-2 hari kerja.
@@ -353,8 +353,8 @@ Detail pesan Anda:
 - Telepon    : {$telepon}
 
 Jika ada pertanyaan mendesak, hubungi kami di:
-📞 +62 812-3456-7890
-📧 hello@travelindo.id
+ +62 812-3456-7890
+ hello@travelindo.id
 
 Salam hangat,
 Tim TravelIndo
@@ -369,7 +369,7 @@ REPLY;
     mail($email, $replySubject, $replyBody, $replyHeaders);
 }
 
-// ── Response sukses ───────────────────────────────────────────
+// -- Response sukses -------------------------------------------
 jsonResponse('success', "Terima kasih, {$nama}! Pesan Anda sudah kami terima. Tim kami akan menghubungi Anda segera melalui email {$email}.", [
     'logged' => true,
     'email_sent' => $emailSent,

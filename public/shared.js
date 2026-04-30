@@ -1,11 +1,11 @@
 /* =====================================================
-   shared.js – TravelIndo Shared JavaScript
+   shared.js - TravelIndo Shared JavaScript
    Dipakai oleh semua halaman inner (about, services, dll)
    ===================================================== */
 
 $(document).ready(function () {
 
-    // ── 1. Hamburger Menu ────────────────────────────────
+    // -- 1. Hamburger Menu --------------------------------
     const $hamburger = $("#hamburger");
     const $navLinks  = $("#navLinks");
 
@@ -19,7 +19,7 @@ $(document).ready(function () {
         $navLinks.removeClass("open");
     });
 
-    // ── 2. Navbar Scroll Glass Effect ───────────────────
+    // -- 2. Navbar Scroll Glass Effect -------------------
     const $navbar = $("#navbar");
 
     function handleNavScroll() {
@@ -28,7 +28,7 @@ $(document).ready(function () {
     $(window).on("scroll", handleNavScroll);
     handleNavScroll();
 
-    // ── 3. Back-to-Top ───────────────────────────────────
+    // -- 3. Back-to-Top -----------------------------------
     const $backToTop = $("#backToTop");
     $(window).on("scroll", function () {
         $backToTop.toggleClass("visible", $(this).scrollTop() > 400);
@@ -38,7 +38,7 @@ $(document).ready(function () {
         $("html, body").animate({ scrollTop: 0 }, 500);
     });
 
-    // ── 4. Scroll Reveal ─────────────────────────────────
+    // -- 4. Scroll Reveal ---------------------------------
     const revealObs = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -56,7 +56,7 @@ $(document).ready(function () {
         revealObs.observe(el);
     });
 
-    // ── 5. Active Navbar Link by Current URL ─────────────
+    // -- 5. Active Navbar Link by Current URL -------------
     const currentFile = window.location.pathname.split("/").pop() || "travel.html";
     $navLinks.find("a").each(function () {
         const href = $(this).attr("href");
@@ -65,7 +65,7 @@ $(document).ready(function () {
         }
     });
 
-    // ── 6. Responsive Resize ─────────────────────────────
+    // -- 6. Responsive Resize -----------------------------
     $(window).on("resize", function () {
         if ($(window).width() > 991) {
             $navLinks.removeClass("open");
@@ -73,7 +73,7 @@ $(document).ready(function () {
         }
     });
 
-    // ── 7. FAQ Accordion (jika ada) ───────────────────────
+    // -- 7. FAQ Accordion (jika ada) -----------------------
     $(".faq-question").on("click", function () {
         const $item = $(this).closest(".faq-item");
         const isOpen = $item.hasClass("open");
@@ -85,7 +85,7 @@ $(document).ready(function () {
         }
     });
 
-    // ── 8. Contact/Booking Form Handler ──────────────────
+    // -- 8. Contact/Booking Form Handler ------------------
     const $form = $("#mainForm");
     const $msg  = $("#formMsg");
     const $btn  = $("#submitBtn");
@@ -115,7 +115,7 @@ $(document).ready(function () {
             }
 
             if (!valid) {
-                showFormMsg("⚠️ Harap lengkapi semua kolom yang wajib diisi.", "error");
+                showFormMsg(" Harap lengkapi semua kolom yang wajib diisi.", "error");
                 return;
             }
 
@@ -158,7 +158,7 @@ $(document).ready(function () {
         }
     }
 
-    // ── 9. Gallery Filter (jika ada) ──────────────────────
+    // -- 9. Gallery Filter (jika ada) ----------------------
     $(".filter-btn").on("click", function () {
         $(".filter-btn").removeClass("active");
         $(this).addClass("active");
@@ -174,7 +174,7 @@ $(document).ready(function () {
         });
     });
 
-    // ── 10. Lightbox Galeri (jika ada) ────────────────────
+    // -- 10. Lightbox Galeri (jika ada) --------------------
     $(document).on("click", ".gallery-filterable img, .gallery-item img", function () {
         const src  = $(this).attr("src");
         const alt  = $(this).attr("alt") || "Foto";
@@ -205,7 +205,7 @@ $(document).ready(function () {
         $("#lightbox").fadeOut(200);
     });
 
-    // ── 11. Blog Search Filter (jika ada) ─────────────────
+    // -- 11. Blog Search Filter (jika ada) -----------------
     $("#blogSearch").on("input", function () {
         const q = $(this).val().toLowerCase();
         $(".blog-card").each(function () {

@@ -228,8 +228,13 @@
         }
         .dest-mini-card:hover { background:rgba(255,255,255,.10); }
         .dest-mini-img { width:50px; height:40px; border-radius:6px; object-fit:cover; flex-shrink:0; }
-        .dest-mini-name { font-size:.82rem; font-weight:600; color:var(--white); }
         .dest-mini-price { font-size:.75rem; color:var(--primary); }
+
+        /* Promo UI */
+        .promo-card:hover { border-color:var(--primary); background:rgba(255,107,53,.03); box-shadow:0 4px 12px rgba(255,107,53,.1); }
+        .promo-msg { font-size:.85rem; font-weight:600; margin-top:.5rem; display:none; }
+        .promo-msg.success { color:#10b981; display:block; }
+        .promo-msg.error { color:#ef4444; display:block; }
 
         @media(max-width:991px) { .payment-layout { grid-template-columns:1fr; } .order-summary { position:static; } }
         @media(max-width:600px) {
@@ -488,6 +493,17 @@
                         </div>
                     </div>
 
+                    <!-- Promo Code -->
+                    <p class="form-section-title" style="margin-top:2rem">Kode Promo</p>
+                    <div style="display:flex; gap:.5rem;">
+                        <input type="text" id="promoInput" placeholder="Masukkan kode promo..." style="flex:1; padding:.8rem 1rem; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font-body); font-size:.92rem; outline:none; transition:border-color .3s,box-shadow .3s; background:var(--bg-light);">
+                        <button type="button" id="applyPromoBtn" style="background:var(--primary); color:#fff; border:none; padding:0 1.5rem; border-radius:var(--radius-sm); font-weight:600; cursor:pointer; transition:background .3s;">Gunakan</button>
+                    </div>
+                    <div id="promoMessage" class="promo-msg"></div>
+                    <div style="margin-top: .75rem; margin-bottom: 1.5rem;">
+                        <button type="button" id="showPromosBtn" style="background:none; border:none; color:var(--primary); font-size:.85rem; font-weight:600; cursor:pointer; padding:0; text-decoration:underline;">Lihat Promo Tersedia</button>
+                    </div>
+
                     <!-- Payment Type: DP or Full -->
                     <p class="form-section-title" style="margin-top:2rem">Jenis Pembayaran</p>
                     <div class="payment-methods" id="paymentType" style="margin-bottom:.5rem">
@@ -535,7 +551,7 @@
                             <li><span>Paket Wisata</span><span id="basePrice">Rp 7.500.000</span></li>
                             <li><span>Jumlah Peserta</span><span id="paxCount">×2</span></li>
                             <li><span class="label-muted">Subtotal</span><span id="subtotal">Rp 15.000.000</span></li>
-                            <li><span>Diskon Flash Sale</span><span style="color:#10b981" id="discount">-Rp 2.500.000</span></li>
+                            <li id="discountRow"><span id="discountLabel">Diskon Flash Sale</span><span style="color:#10b981" id="discount">-Rp 2.500.000</span></li>
                             <li><span>Pajak & Biaya Admin</span><span id="tax">Rp 625.000</span></li>
                             <li class="total"><span>Total Bayar</span><span id="totalPrice">Rp 13.125.000</span></li>
                         </ul>
@@ -605,6 +621,33 @@
         </div>
     </div>
 
+    <!-- PROMO MODAL -->
+    <div class="success-modal" id="promoModal">
+        <div class="success-content" style="text-align:left; max-width:400px; padding: 2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:0;">Promo Tersedia</h3>
+                <i class="fas fa-times" id="closePromoModal" style="cursor:pointer; font-size:1.2rem; color:var(--text-muted);"></i>
+            </div>
+            
+            <div style="display:flex; flex-direction:column; gap:1rem;">
+                <div class="promo-card" data-code="TRAVEL10" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; cursor:pointer; transition:all .3s;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;">
+                        <strong style="color:var(--primary);">TRAVEL10</strong>
+                        <span style="font-size:.8rem; background:rgba(16,185,129,.1); color:#10b981; padding:.2rem .5rem; border-radius:4px; font-weight:600;">Diskon 10%</span>
+                    </div>
+                    <p style="font-size:.85rem; color:var(--text-muted); margin:0;">Diskon 10% untuk semua paket wisata tanpa minimum transaksi.</p>
+                </div>
+                <div class="promo-card" data-code="HEMAT500" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; cursor:pointer; transition:all .3s;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;">
+                        <strong style="color:var(--primary);">HEMAT500</strong>
+                        <span style="font-size:.8rem; background:rgba(16,185,129,.1); color:#10b981; padding:.2rem .5rem; border-radius:4px; font-weight:600;">Diskon Rp 500K</span>
+                    </div>
+                    <p style="font-size:.85rem; color:var(--text-muted); margin:0;">Potongan langsung Rp 500.000 untuk paket liburan Anda.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <div class="footer-top"><div class="container"><div class="footer-grid">
             <div class="footer-brand"><a href="travel.html" class="logo-link"><i class="fas fa-paper-plane logo-icon"></i><span class="logo-text">Travel<span class="logo-accent">Indo</span></span></a><p>Mewujudkan impian perjalanan Anda ke berbagai destinasi indah di Indonesia.</p><div class="social-links"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
@@ -650,36 +693,110 @@
 
         const basePrice = prices[paket] || 7500000;
         const subtotal = basePrice * pax;
-        const discount = Math.round(subtotal * 0.15);
-        const tax = Math.round((subtotal - discount) * 0.05);
-        const total = subtotal - discount + tax;
-        const dp = Math.round(total * 0.3);
+        let appliedPromo = 'FLASHSALE'; // Default promo
+        let currentTotal = 0;
+        let currentDp = 0;
+
+        const availablePromos = {
+            'TRAVEL10': { type: 'percent', value: 0.10, desc: 'Diskon 10%' },
+            'HEMAT500': { type: 'fixed', value: 500000, desc: 'Diskon Rp 500.000' },
+            'FLASHSALE': { type: 'percent', value: 0.15, desc: 'Flash Sale 15%' }
+        };
 
         function formatRp(num) {
             return 'Rp ' + num.toLocaleString('id-ID');
         }
 
-        // Update order summary
-        $('#orderDest').text(dest + ' — ' + paket);
-        $('#orderDate').html('<i class="fas fa-calendar"></i> ' + tanggal);
-        $('#orderPax').html('<i class="fas fa-users"></i> ' + pax + ' Orang');
-        $('#basePrice').text(formatRp(basePrice));
-        $('#paxCount').text('×' + pax);
-        $('#subtotal').text(formatRp(subtotal));
-        $('#discount').text('-' + formatRp(discount));
-        $('#tax').text(formatRp(tax));
-        $('#totalPrice').text(formatRp(total));
-        $('#dpAmount').text(formatRp(dp));
-        $('#fullAmount').text(formatRp(total));
+        function calculateTotal() {
+            let discountAmount = 0;
+            
+            if (appliedPromo && availablePromos[appliedPromo]) {
+                const promo = availablePromos[appliedPromo];
+                if (promo.type === 'percent') {
+                    discountAmount = Math.round(subtotal * promo.value);
+                } else if (promo.type === 'fixed') {
+                    discountAmount = promo.value;
+                }
+            }
+            
+            if (discountAmount > subtotal) discountAmount = subtotal;
 
-        if (destImages[dest]) {
-            $('#orderThumb').attr('src', destImages[dest]);
+            const tax = Math.round((subtotal - discountAmount) * 0.05);
+            currentTotal = subtotal - discountAmount + tax;
+            currentDp = Math.round(currentTotal * 0.3);
+
+            // Update order summary
+            $('#orderDest').text(dest + ' — ' + paket);
+            $('#orderDate').html('<i class="fas fa-calendar"></i> ' + tanggal);
+            $('#orderPax').html('<i class="fas fa-users"></i> ' + pax + ' Orang');
+            $('#basePrice').text(formatRp(basePrice));
+            $('#paxCount').text('×' + pax);
+            $('#subtotal').text(formatRp(subtotal));
+            
+            if (discountAmount > 0) {
+                $('#discountRow').show();
+                let promoLabel = appliedPromo === 'FLASHSALE' ? 'Diskon Flash Sale' : `Diskon (${appliedPromo})`;
+                $('#discountLabel').text(promoLabel);
+                $('#discount').text('-' + formatRp(discountAmount));
+            } else {
+                $('#discountRow').hide();
+            }
+            
+            $('#tax').text(formatRp(tax));
+            $('#totalPrice').text(formatRp(currentTotal));
+            $('#dpAmount').text(formatRp(currentDp));
+            $('#fullAmount').text(formatRp(currentTotal));
+
+            // Cicilan amounts
+            $('#cicilan3').text(formatRp(Math.round(currentTotal / 3)) + ' /bulan');
+            $('#cicilan6').text(formatRp(Math.round(currentTotal / 6)) + ' /bulan');
+            $('#cicilan12').text(formatRp(Math.round(currentTotal / 12)) + ' /bulan');
+            
+            if (destImages[dest]) {
+                $('#orderThumb').attr('src', destImages[dest]);
+            }
         }
+        
+        calculateTotal();
 
-        // Cicilan amounts
-        $('#cicilan3').text(formatRp(Math.round(total / 3)) + ' /bulan');
-        $('#cicilan6').text(formatRp(Math.round(total / 6)) + ' /bulan');
-        $('#cicilan12').text(formatRp(Math.round(total / 12)) + ' /bulan');
+        // Promo events
+        $('#applyPromoBtn').on('click', function() {
+            const code = $('#promoInput').val().trim().toUpperCase();
+            if (!code) return;
+            
+            if (availablePromos[code]) {
+                appliedPromo = code;
+                calculateTotal();
+                $('#promoMessage').removeClass('error').addClass('success').text('✅ Kode promo ' + code + ' berhasil diterapkan!').show();
+            } else {
+                $('#promoMessage').removeClass('success').addClass('error').text('❌ Kode promo tidak valid.').show();
+            }
+        });
+
+        $('#showPromosBtn').on('click', function() {
+            $('#promoModal').addClass('show');
+            $('body').css('overflow', 'hidden');
+        });
+
+        $('#closePromoModal').on('click', function() {
+            $('#promoModal').removeClass('show');
+            $('body').css('overflow', '');
+        });
+
+        $('#promoModal').on('click', function(e) {
+            if (e.target === this) {
+                $(this).removeClass('show');
+                $('body').css('overflow', '');
+            }
+        });
+
+        $('.promo-card').on('click', function() {
+            const code = $(this).data('code');
+            $('#promoInput').val(code);
+            $('#promoModal').removeClass('show');
+            $('body').css('overflow', '');
+            $('#applyPromoBtn').click();
+        });
 
         // Payment method selection
         $('#paymentMethods .payment-method').on('click', function() {
@@ -801,8 +918,8 @@
                 durasi: params.get('durasi') || '-',
                 budget: params.get('budget') || '-',
                 catatan: params.get('catatan') || '',
-                amount: total,
-                dp_amount: paymentType === 'dp' ? dp : total,
+                amount: currentTotal,
+                dp_amount: paymentType === 'dp' ? currentDp : currentTotal,
                 payment_method: method,
                 payment_status: paymentType === 'dp' ? 'dp_paid' : 'fully_paid',
                 notes: 'Pembayaran berhasil dikonfirmasi via web oleh klien.'

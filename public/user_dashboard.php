@@ -1,13 +1,13 @@
 <?php
 /**
- * TravelIndo — User Dashboard
+ * TravelIndo - User Dashboard
  * Hanya bisa diakses oleh pengguna yang sudah login (role: user / admin)
  */
 
 session_start();
 require_once __DIR__ . '/db_connect.php';
 
-// ── Proteksi: Wajib login ─────────────────────────────────────
+// -- Proteksi: Wajib login -------------------------------------
 if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
     header('Location: login.php?redirect=user_dashboard');
     exit;
@@ -23,7 +23,7 @@ $pdo       = getDB();
 $userId    = (int)$_SESSION['user_id'];
 $userNama  = htmlspecialchars($_SESSION['user_nama'] ?? 'User');
 
-// ── Helper: Format angka ke Rupiah ───────────────────────────
+// -- Helper: Format angka ke Rupiah ---------------------------
 function formatRupiah(int $angka): string {
     return 'Rp ' . number_format($angka, 0, ',', '.');
 }
@@ -31,13 +31,13 @@ $userEmail = htmlspecialchars($_SESSION['user_email'] ?? '');
 $userRole  = $_SESSION['user_role'] ?? 'user';
 $pesan     = '';
 
-// ── Pesan dari redirect ───────────────────────────────────────
+// -- Pesan dari redirect ---------------------------------------
 $errorMsg = $_GET['error'] ?? '';
 if ($errorMsg === 'akses_ditolak') {
-    $pesan = '<div class="alert alert-danger">🚫 Hanya admin yang bisa membuka dashboard.</div>';
+    $pesan = '<div class="alert alert-danger"> Hanya admin yang bisa membuka dashboard.</div>';
 }
 
-// ── Aksi: Batalkan Booking ────────────────────────────────────
+// -- Aksi: Batalkan Booking ------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['batalkan_booking'])) {
     $bid = (int)($_POST['booking_id'] ?? 0);
     if ($bid > 0) {
@@ -50,14 +50,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['batalkan_booking'])) 
             $pdo->prepare('UPDATE bookings SET status = "cancelled" WHERE id = ?')->execute([$bid]);
             $pesan = "<div class=\"alert alert-success\">✅ Booking #{$bid} berhasil dibatalkan.</div>";
         } elseif ($bdata && $bdata['status'] !== 'pending') {
-            $pesan = "<div class=\"alert alert-warn\">⚠️ Booking ini tidak bisa dibatalkan karena status sudah <b>{$bdata['status']}</b>.</div>";
+            $pesan = "<div class=\"alert alert-warn\"> Booking ini tidak bisa dibatalkan karena status sudah <b>{$bdata['status']}</b>.</div>";
         } else {
             $pesan = '<div class="alert alert-danger">❌ Pembatalan gagal: booking tidak ditemukan atau bukan milik Anda.</div>';
         }
     }
 }
 
-// ── Aksi: Update Profil ───────────────────────────────────────
+// -- Aksi: Update Profil ---------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profil'])) {
     $namaBaru   = trim($_POST['nama'] ?? '');
     $teleponBaru = trim($_POST['telepon'] ?? '');
@@ -68,16 +68,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profil'])) {
         $userNama = htmlspecialchars($namaBaru);
         $pesan = '<div class="alert alert-success">✅ Profil berhasil diperbarui.</div>';
     } else {
-        $pesan = '<div class="alert alert-warn">⚠️ Nama tidak boleh kosong.</div>';
+        $pesan = '<div class="alert alert-warn"> Nama tidak boleh kosong.</div>';
     }
 }
 
-// ── Ambil data user ───────────────────────────────────────────
+// -- Ambil data user -------------------------------------------
 $userData = $pdo->prepare('SELECT * FROM db_login WHERE id = ? LIMIT 1');
 $userData->execute([$userId]);
 $user = $userData->fetch();
 
-// ── Ambil booking milik user ini ──────────────────────────────
+// -- Ambil booking milik user ini ------------------------------
 $stmtBooking = $pdo->prepare(
     'SELECT * FROM bookings WHERE email = ? ORDER BY created_at DESC'
 );
@@ -90,7 +90,7 @@ $myPaid            = count(array_filter($myBookings, fn($b) => $b['status'] === 
 $myCompleted       = count(array_filter($myBookings, fn($b) => $b['status'] === 'completed'));
 $myCancelled       = count(array_filter($myBookings, fn($b) => $b['status'] === 'cancelled'));
 
-// ── Cek tabel transactions ────────────────────────────────────
+// -- Cek tabel transactions ------------------------------------
 $hasTransactions = false;
 try {
     $pdo->query('SELECT 1 FROM transactions LIMIT 1');
@@ -118,7 +118,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard — TravelIndo</title>
+    <title>Dashboard - TravelIndo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -148,7 +148,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
             display: flex;
         }
 
-        /* ── Sidebar ── */
+        /* -- Sidebar -- */
         .sidebar {
             width: var(--sidebar-w);
             background: var(--surface);
@@ -229,10 +229,10 @@ $tab = $_GET['tab'] ?? 'dashboard';
         }
         .logout-btn:hover { background: rgba(239,68,68,.15); }
 
-        /* ── Main ── */
+        /* -- Main -- */
         .main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; }
 
-        /* ── Top Bar ── */
+        /* -- Top Bar -- */
         .topbar {
             padding: 14px 28px; background: var(--surface);
             border-bottom: 1px solid var(--border);
@@ -251,12 +251,12 @@ $tab = $_GET['tab'] ?? 'dashboard';
         }
         .new-booking-btn:hover { opacity: .88; transform: translateY(-1px); }
 
-        /* ── Content ── */
+        /* -- Content -- */
         .content { padding: 26px; flex: 1; }
         .tab-section { display: none; }
         .tab-section.active { display: block; }
 
-        /* ── Alerts ── */
+        /* -- Alerts -- */
         .alert {
             padding: 12px 18px; border-radius: 10px;
             margin-bottom: 18px; font-size: .88rem; font-weight: 500;
@@ -265,7 +265,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .alert-warn    { background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.25); color: #92400e; }
         .alert-danger  { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.2); color: #991b1b; }
 
-        /* ── Stats ── */
+        /* -- Stats -- */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -290,7 +290,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .stat-num   { font-size: 2rem; font-weight: 800; color: var(--text); line-height: 1; }
         .stat-label { font-size: .75rem; color: var(--text2); margin-top: 5px; text-transform: uppercase; letter-spacing: .06em; }
 
-        /* ── Card ── */
+        /* -- Card -- */
         .card {
             background: var(--surface); border: 1px solid var(--border);
             border-radius: var(--radius); padding: 22px; margin-bottom: 22px;
@@ -299,7 +299,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .section-title  { font-size: 1rem; font-weight: 700; }
         .section-sub    { font-size: .78rem; color: var(--text2); margin-top: 2px; }
 
-        /* ── Table ── */
+        /* -- Table -- */
         .table-wrap { overflow-x: auto; border-radius: 10px; }
         table { width: 100%; border-collapse: collapse; font-size: .84rem; }
         thead th {
@@ -315,7 +315,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         tbody tr:hover td { background: rgba(255,107,53,.02); }
         tbody tr:last-child td { border-bottom: none; }
 
-        /* ── Badges ── */
+        /* -- Badges -- */
         .badge {
             display: inline-block; padding: 3px 10px;
             border-radius: 20px; font-size: .69rem; font-weight: 700;
@@ -327,7 +327,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .badge-completed { background: #ede9fe; color: #5b21b6; }
         .badge-cancelled { background: #fee2e2; color: #991b1b; }
 
-        /* ── Buttons ── */
+        /* -- Buttons -- */
         .btn {
             padding: 7px 14px; border: none; border-radius: 8px;
             cursor: pointer; font-weight: 600; font-size: .8rem;
@@ -344,7 +344,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         }
         .btn-primary:hover { opacity: .88; }
 
-        /* ── Profile Form ── */
+        /* -- Profile Form -- */
         .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .form-group   { display: flex; flex-direction: column; gap: 6px; }
         .form-group.full { grid-column: 1/-1; }
@@ -357,7 +357,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         }
         input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,53,.1); }
 
-        /* ── Access Info Box ── */
+        /* -- Access Info Box -- */
         .access-info {
             background: var(--surface2); border-radius: 12px;
             padding: 20px; margin-bottom: 20px;
@@ -373,7 +373,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
         .check-yes { color: var(--success); font-weight: 700; }
         .check-no  { color: var(--danger); }
 
-        /* ── Empty State ── */
+        /* -- Empty State -- */
         .empty-state {
             text-align: center; padding: 48px 20px; color: var(--text2);
         }
@@ -389,32 +389,32 @@ $tab = $_GET['tab'] ?? 'dashboard';
 </head>
 <body>
 
-<!-- ── Sidebar ── -->
+<!-- -- Sidebar -- -->
 <aside class="sidebar">
     <div class="sidebar-logo">
         <div class="logo-badge">
             <div class="logo-icon">✈</div>
             TravelIndo
         </div>
-        <div><span class="user-badge">👤 Pelanggan</span></div>
+        <div><span class="user-badge"> Pelanggan</span></div>
     </div>
 
     <nav class="sidebar-nav">
         <div class="nav-section-label">Menu</div>
         <a class="nav-item <?= $tab==='dashboard'?'active':'' ?>" href="?tab=dashboard">
-            <span class="icon">🏠</span> Beranda Saya
+            <span class="icon"></span> Beranda Saya
         </a>
 
         <div class="nav-section-label">Perjalanan Saya</div>
         <a class="nav-item <?= $tab==='bookings'?'active':'' ?>" href="?tab=bookings">
-            <span class="icon">📋</span> Booking Saya
+            <span class="icon"></span> Booking Saya
             <?php if ($myPending > 0): ?>
             <span class="badge-count"><?= $myPending ?></span>
             <?php endif; ?>
         </a>
         <?php if ($hasTransactions && $myTransactions): ?>
         <a class="nav-item <?= $tab==='payments'?'active':'' ?>" href="?tab=payments">
-            <span class="icon">💳</span> Pembayaran
+            <span class="icon"></span> Pembayaran
         </a>
         <?php endif; ?>
 
@@ -423,12 +423,12 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <span class="icon">⚙️</span> Edit Profil
         </a>
         <a class="nav-item <?= $tab==='akses'?'active':'' ?>" href="?tab=akses">
-            <span class="icon">🔐</span> Info Hak Akses
+            <span class="icon"></span> Info Hak Akses
         </a>
 
         <div class="nav-section-label">Halaman</div>
         <a class="nav-item" href="index.php">
-            <span class="icon">🌐</span> Kembali ke Website
+            <span class="icon"></span> Kembali ke Website
         </a>
     </nav>
 
@@ -437,11 +437,11 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <div class="avatar"><?= strtoupper(mb_substr($userNama, 0, 1)) ?></div>
             <div class="user-info-text">
                 <div class="name"><?= $userNama ?></div>
-                <div class="role-chip">👤 Pelanggan</div>
+                <div class="role-chip"> Pelanggan</div>
             </div>
         </div>
         <a class="logout-btn" href="#" onclick="doLogout(event)">
-            🚪 Logout
+             Logout
         </a>
     </div>
 </aside>
@@ -454,24 +454,24 @@ function doLogout(e) {
 }
 </script>
 
-<!-- ── Main ── -->
+<!-- -- Main -- -->
 <main class="main">
     <div class="topbar">
         <div>
             <div class="topbar-title">
                 <?php
                 $tabTitles = [
-                    'dashboard' => '🏠 Dashboard Saya',
-                    'bookings'  => '📋 Booking Saya',
-                    'payments'  => '💳 Pembayaran Saya',
+                    'dashboard' => ' Dashboard Saya',
+                    'bookings'  => ' Booking Saya',
+                    'payments'  => ' Pembayaran Saya',
                     'profil'    => '⚙️ Edit Profil',
-                    'akses'     => '🔐 Info Hak Akses',
+                    'akses'     => ' Info Hak Akses',
                 ];
                 echo $tabTitles[$tab] ?? 'Dashboard';
                 ?>
             </div>
             <div class="topbar-sub">
-                Halo <?= $userNama ?> · <?= date('d F Y') ?>
+                Halo <?= $userNama ?>   <?= date('d F Y') ?>
             </div>
         </div>
         <div class="topbar-right">
@@ -488,7 +488,7 @@ function doLogout(e) {
             <!-- Stats -->
             <div class="stats-grid">
                 <div class="stat-card orange">
-                    <div class="stat-icon">📋</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-num"><?= $totalMyBooking ?></div>
                     <div class="stat-label">Total Booking</div>
                 </div>
@@ -503,7 +503,7 @@ function doLogout(e) {
                     <div class="stat-label">Lunas</div>
                 </div>
                 <div class="stat-card purple">
-                    <div class="stat-icon">🏆</div>
+                    <div class="stat-icon"></div>
                     <div class="stat-num"><?= $myCompleted ?></div>
                     <div class="stat-label">Selesai</div>
                 </div>
@@ -534,7 +534,7 @@ function doLogout(e) {
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">📋 Booking Terbaru Saya</div>
+                        <div class="section-title"> Booking Terbaru Saya</div>
                         <div class="section-sub">3 booking terakhir Anda</div>
                     </div>
                     <a href="?tab=bookings" style="font-size:.82rem;color:var(--accent);font-weight:600;text-decoration:none">Lihat semua →</a>
@@ -580,7 +580,7 @@ function doLogout(e) {
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">📋 Semua Booking Saya</div>
+                        <div class="section-title"> Semua Booking Saya</div>
                         <div class="section-sub">Hanya menampilkan booking atas nama akun Anda</div>
                     </div>
                 </div>
@@ -630,7 +630,7 @@ function doLogout(e) {
                 </div>
                 <?php else: ?>
                 <div class="empty-state">
-                    <div class="emoji">📋</div>
+                    <div class="emoji"></div>
                     <p>Anda belum memiliki booking.</p>
                     <a href="index.php" class="btn btn-primary">✈ Booking Sekarang</a>
                 </div>
@@ -643,7 +643,7 @@ function doLogout(e) {
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title">💳 Riwayat Pembayaran Saya</div>
+                        <div class="section-title"> Riwayat Pembayaran Saya</div>
                         <div class="section-sub">Hanya menampilkan transaksi atas nama akun Anda</div>
                     </div>
                 </div>
@@ -665,11 +665,11 @@ function doLogout(e) {
                         <?php foreach ($myTransactions as $i => $t): ?>
                             <?php
                                 $pmIkon = [
-                                    'transfer_bank' => '🏦',
-                                    'ewallet'       => '📱',
-                                    'credit_card'   => '💳',
-                                    'qris'          => '📲',
-                                    'cash'          => '💵',
+                                    'transfer_bank' => '',
+                                    'ewallet'       => '',
+                                    'credit_card'   => '',
+                                    'qris'          => '',
+                                    'cash'          => '',
                                 ];
                                 $ps = $t['payment_status'] ?? 'unpaid';
                                 $psBadge = match($ps) {
@@ -680,7 +680,7 @@ function doLogout(e) {
                                 };
                                 $psLabel = match($ps) {
                                     'fully_paid' => '✅ Lunas',
-                                    'dp_paid'    => '🟡 DP Dibayar',
+                                    'dp_paid'    => ' DP Dibayar',
                                     'refunded'   => '↩️ Refund',
                                     default      => '⏳ Belum Bayar',
                                 };
@@ -692,11 +692,11 @@ function doLogout(e) {
                                     <?= htmlspecialchars($t['destinasi'] ?? '-') ?><br>
                                     <span style="color:var(--text2);font-size:.75rem"><?= htmlspecialchars($t['paket'] ?? '-') ?></span>
                                 </td>
-                                <td><?= ($pmIkon[$t['payment_method'] ?? ''] ?? '💳') . ' ' . htmlspecialchars(str_replace('_',' ', $t['payment_method'] ?? '-')) ?></td>
+                                <td><?= ($pmIkon[$t['payment_method'] ?? ''] ?? '') . ' ' . htmlspecialchars(str_replace('_',' ', $t['payment_method'] ?? '-')) ?></td>
                                 <td style="font-weight:700;color:var(--success)"><?= formatRupiah((int)($t['amount'] ?? 0)) ?></td>
                                 <td><span class="badge <?= $psBadge ?>"><?= $psLabel ?></span></td>
                                 <td style="color:var(--text2);font-size:.8rem">
-                                    <?= $t['paid_at'] ? date('d/m/y H:i', strtotime($t['paid_at'])) : '<span style="color:#ccc">—</span>' ?>
+                                    <?= $t['paid_at'] ? date('d/m/y H:i', strtotime($t['paid_at'])) : '<span style="color:#ccc">-</span>' ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -705,7 +705,7 @@ function doLogout(e) {
                 </div>
                 <?php else: ?>
                 <div class="empty-state">
-                    <div class="emoji">💳</div>
+                    <div class="emoji"></div>
                     <p>Belum ada riwayat pembayaran.</p>
                 </div>
                 <?php endif; ?>
@@ -723,7 +723,7 @@ function doLogout(e) {
                         <div style="font-size:1.1rem;font-weight:700"><?= $userNama ?></div>
                         <div style="font-size:.83rem;color:var(--text2)"><?= $userEmail ?></div>
                         <span class="badge" style="background:rgba(59,130,246,.1);color:#3b82f6;border:1px solid rgba(59,130,246,.25);margin-top:6px">
-                            👤 Pelanggan
+                             Pelanggan
                         </span>
                     </div>
                 </div>
@@ -756,14 +756,14 @@ function doLogout(e) {
                     </div>
                     <br>
                     <button type="submit" name="update_profil" class="btn btn-primary">
-                        💾 Simpan Perubahan
+                         Simpan Perubahan
                     </button>
                 </form>
             </div>
 
             <!-- Info tambahan -->
             <div class="card" style="background:linear-gradient(135deg,rgba(245,158,11,.04),rgba(245,158,11,.01))">
-                <h4 style="font-size:.88rem;font-weight:700;margin-bottom:12px;color:var(--warn)">⚠️ Catatan Keamanan</h4>
+                <h4 style="font-size:.88rem;font-weight:700;margin-bottom:12px;color:var(--warn)"> Catatan Keamanan</h4>
                 <p style="font-size:.83rem;color:var(--text2);line-height:1.7">
                     Email Anda tidak dapat diubah sendiri. Jika perlu mengganti email, silakan hubungi admin.
                     Password hanya bisa diatur ulang oleh Admin. Untuk keamanan, jangan bagikan akun Anda ke orang lain.
@@ -774,7 +774,7 @@ function doLogout(e) {
         <!-- ═══════════════════ INFO AKSES ═══════════════════ -->
         <div class="tab-section <?= $tab==='akses'?'active':'' ?>">
             <div class="card">
-                <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">🔐 Hak Akses Anda sebagai <span style="color:#3b82f6">User / Pelanggan</span></h3>
+                <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px"> Hak Akses Anda sebagai <span style="color:#3b82f6">User / Pelanggan</span></h3>
                 <p style="font-size:.83rem;color:var(--text2);margin-bottom:20px">
                     Berikut adalah daftar fitur yang bisa dan tidak bisa Anda akses.
                 </p>
@@ -800,7 +800,7 @@ function doLogout(e) {
                 </div>
 
                 <div class="access-info" style="background:rgb(254,242,242);border:1px solid rgba(239,68,68,.15)">
-                    <h4 style="color:var(--danger)">🚫 Yang Tidak Bisa Anda Lakukan</h4>
+                    <h4 style="color:var(--danger)"> Yang Tidak Bisa Anda Lakukan</h4>
                     <?php
                     $cantDo = [
                         'Melihat data booking milik user lain',
@@ -823,7 +823,7 @@ function doLogout(e) {
                 </div>
 
                 <div style="margin-top:4px;padding:16px;background:rgba(59,130,246,.06);border-radius:10px;font-size:.83rem;color:var(--text2);border:1px solid rgba(59,130,246,.15)">
-                    💡 <b>Ingin lebih banyak akses?</b> Hubungi administrator untuk mengubah role akun Anda menjadi Admin.
+                     <b>Ingin lebih banyak akses?</b> Hubungi administrator untuk mengubah role akun Anda menjadi Admin.
                 </div>
             </div>
         </div>

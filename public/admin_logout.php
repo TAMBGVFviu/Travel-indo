@@ -1,6 +1,6 @@
 <?php
 /**
- * TravelIndo — Admin Logout
+ * TravelIndo - Admin Logout
  * Menghapus SEMUA session termasuk flag admin_gate_verified,
  * sehingga login berikutnya wajib melewati gate lagi.
  */

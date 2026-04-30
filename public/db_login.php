@@ -226,9 +226,9 @@ if (isset($_GET['logout'])) {
 
 <!-- Navigasi Antar Database -->
 <div class="db-nav">
-    <a href="db_login.php" class="active">👤 Database Login</a>
-    <a href="db_booking.php">📋 Database Booking</a>
-    <a href="db_payment.php">💳 Database Pembayaran</a>
+    <a href="db_login.php" class="active"> Database Login</a>
+    <a href="db_booking.php"> Database Booking</a>
+    <a href="db_payment.php"> Database Pembayaran</a>
 </div>
 
 <div class="card">
@@ -241,17 +241,17 @@ if (isset($_GET['logout'])) {
             <?php $role = $_SESSION['user_role'] ?? 'user'; ?>
             <span style="display:inline-block;margin-top:8px;padding:3px 12px;border-radius:20px;font-size:.75rem;font-weight:700;
                 <?= $role === 'admin' ? 'background:#fff3eb;color:#ff6b35;border:1px solid #ffd0b5' : 'background:#ebf4ff;color:#1877f2;border:1px solid #bee3f8' ?>">
-                <?= $role === 'admin' ? '⚙️ Administrator' : '👤 Pelanggan (User)' ?>
+                <?= $role === 'admin' ? '⚙️ Administrator' : ' Pelanggan (User)' ?>
             </span>
         </div>
         <?php $dashUrl = ($role === 'admin') ? 'admin_gate.php' : 'user_dashboard.php'; ?>
         <a href="<?= $dashUrl ?>">
             <button class="btn-blue" style="margin-bottom:10px">
-                <?= $role === 'admin' ? '⚙️ Buka Admin Dashboard' : '👤 Buka User Dashboard' ?>
+                <?= $role === 'admin' ? '⚙️ Buka Admin Dashboard' : ' Buka User Dashboard' ?>
             </button>
         </a>
-        <a href="index.php"><button style="background:#10b981;color:white;width:100%;padding:12px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;margin-bottom:10px">🏠 Home</button></a>
-        <a href="?logout=1"><button class="btn-red">🚪 KELUAR (LOGOUT)</button></a>
+        <a href="index.php"><button style="background:#10b981;color:white;width:100%;padding:12px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;margin-bottom:10px"> Home</button></a>
+        <a href="?logout=1"><button class="btn-red"> KELUAR (LOGOUT)</button></a>
     <?php else : ?>
         <h2>Portal TravelIndo</h2>
         <p style="font-size:.85rem;color:#888;margin-bottom:12px">
@@ -271,8 +271,8 @@ if (isset($_GET['logout'])) {
     <?php endif; ?>
 </div>
 <div class="card" style="max-width: 800px;">
-    <h2>🗃️ Data Semua Pengguna</h2>
-    <p style="font-size:13px; color:#666; margin-top:-5px;">Isi langsung dari tabel <b>db_login</b> — menampilkan role setiap akun</p>
+    <h2>️ Data Semua Pengguna</h2>
+    <p style="font-size:13px; color:#666; margin-top:-5px;">Isi langsung dari tabel <b>db_login</b> - menampilkan role setiap akun</p>
     <table>
         <tr>
             <th style="width:6%">ID</th>
@@ -289,7 +289,7 @@ if (isset($_GET['logout'])) {
                 $roleStyle = $isAdmin
                     ? "background:#fff3eb;color:#ff6b35;border:1px solid #ffd0b5"
                     : "background:#ebf4ff;color:#1877f2;border:1px solid #bee3f8";
-                $roleLabel = $isAdmin ? '⚙️ admin' : '👤 user';
+                $roleLabel = $isAdmin ? '⚙️ admin' : ' user';
                 echo "<tr" . ($isAdmin ? " style='background:#fffaf7'" : '') . ">";
                 echo '<td>' . htmlspecialchars((string)$row['id']) . '</td>';
                 echo '<td><b>' . htmlspecialchars($row['nama'] ?: '-') . '</b></td>';

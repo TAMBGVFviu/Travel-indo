@@ -408,7 +408,7 @@ function handleGoogleLogin(): void
         $nama = strstr($email, '@', true) ?: $email;
     }
 
-    // ── Email Admin yang diizinkan mendapat role admin secara otomatis ──
+    // -- Email Admin yang diizinkan mendapat role admin secara otomatis --
     $ADMIN_EMAILS = ['akbarnice0991@gmail.com'];
     $assignedRole = in_array($email, $ADMIN_EMAILS, true) ? 'admin' : 'user';
 
@@ -496,6 +496,20 @@ function handleLogout(): void
 {
     $_SESSION = [];
     session_destroy();
+
+    // Hapus cookie session agar benar-benar bersih (mendukung ganti akun)
+    if (ini_get('session.use_cookies')) {
+        $params = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params['path'] ?? '/',
+            $params['domain'] ?? '',
+            (bool)($params['secure'] ?? false),
+            (bool)($params['httponly'] ?? true)
+        );
+    }
 
     echo json_encode(['success' => true, 'message' => 'Anda telah logout.']);
 }

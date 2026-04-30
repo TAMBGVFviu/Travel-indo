@@ -1,7 +1,7 @@
 <?php
 /**
- * TravelIndo — Admin Security Gate
- * ─────────────────────────────────────────────────────────────
+ * TravelIndo - Admin Security Gate
+ * -------------------------------------------------------------
  * Lapisan keamanan EKSTRA sebelum masuk ke Admin Dashboard.
  *
  * Alur keamanan:
@@ -15,7 +15,7 @@
 
 session_start();
 
-// ── Helper: Baca nilai dari .env ─────────────────────────────
+// -- Helper: Baca nilai dari .env -----------------------------
 function readEnv(string $key): string
 {
     // Coba dari environment system dulu
@@ -40,38 +40,38 @@ function readEnv(string $key): string
     return '';
 }
 
-// ── Ambil secret key dari .env ───────────────────────────────
+// -- Ambil secret key dari .env -------------------------------
 $adminSecretKey = readEnv('ADMIN_SECRET_KEY');
 
 // Jika .env tidak memiliki ADMIN_SECRET_KEY → tolak akses total
 if ($adminSecretKey === '') {
     http_response_code(503);
     die('<h2 style="font-family:sans-serif;text-align:center;margin-top:60px;color:#c0392b">
-        🔒 Admin tidak dapat diakses.<br>
+         Admin tidak dapat diakses.<br>
         <small style="font-size:.6em;color:#888">ADMIN_SECRET_KEY belum dikonfigurasi di .env</small>
     </h2>');
 }
 
-// ── Cek 1: Harus sudah login ──────────────────────────────────
+// -- Cek 1: Harus sudah login ----------------------------------
 if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
     header('Location: login.php?redirect=admin_gate');
     exit;
 }
 
-// ── Cek 2: Harus role admin ───────────────────────────────────
+// -- Cek 2: Harus role admin -----------------------------------
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
     // User biasa yang mencoba akses → redirect ke dashboard user
     header('Location: user_dashboard.php?error=akses_ditolak');
     exit;
 }
 
-// ── Cek 3: Sudah verifikasi secret key sesi ini? ─────────────
+// -- Cek 3: Sudah verifikasi secret key sesi ini? -------------
 if (isset($_SESSION['admin_gate_verified']) && $_SESSION['admin_gate_verified'] === true) {
     header('Location: admin_dashboard.php');
     exit;
 }
 
-// ── Proses submit kunci ───────────────────────────────────────
+// -- Proses submit kunci ---------------------------------------
 $error    = '';
 $attempts = (int)($_SESSION['gate_attempts'] ?? 0);
 $locked   = isset($_SESSION['gate_locked_until']) && time() < $_SESSION['gate_locked_until'];
@@ -105,7 +105,7 @@ if (!$locked && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['secret_ke
 
         if ($attempts >= 5) {
             $_SESSION['gate_locked_until'] = time() + (3 * 60); // kunci 3 menit
-            $error = '🔒 Terlalu banyak percobaan gagal. Akses dikunci <b>3 menit</b>.';
+            $error = ' Terlalu banyak percobaan gagal. Akses dikunci <b>3 menit</b>.';
         } else {
             $error = "❌ Kunci rahasia salah. Sisa percobaan: <b>{$remaining}</b>";
         }
@@ -120,7 +120,7 @@ $adminNama = htmlspecialchars($_SESSION['user_nama'] ?? 'Admin');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verifikasi Admin — TravelIndo</title>
+    <title>Verifikasi Admin - TravelIndo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -329,7 +329,7 @@ $adminNama = htmlspecialchars($_SESSION['user_nama'] ?? 'Admin');
 
 <div class="gate-card">
 
-    <div class="lock-icon"><?= $locked ? '🔒' : '🛡️' ?></div>
+    <div class="lock-icon"><?= $locked ? '' : '️' ?></div>
 
     <h1>Verifikasi Admin</h1>
     <p class="subtitle">
@@ -354,9 +354,9 @@ $adminNama = htmlspecialchars($_SESSION['user_nama'] ?? 'Admin');
 
     <!-- Form kunci -->
     <form method="POST" autocomplete="off">
-        <label for="secret_key">🔑 Kunci Rahasia Admin</label>
+        <label for="secret_key"> Kunci Rahasia Admin</label>
         <div class="input-wrap">
-            <span class="ico">🔑</span>
+            <span class="ico"></span>
             <input
                 type="password"
                 id="secret_key"
@@ -367,11 +367,11 @@ $adminNama = htmlspecialchars($_SESSION['user_nama'] ?? 'Admin');
                 <?= $locked ? 'disabled' : '' ?>
                 autocomplete="off"
             >
-            <span class="toggle-pw" onclick="togglePw()">👁</span>
+            <span class="toggle-pw" onclick="togglePw()"></span>
         </div>
 
         <button type="submit" class="btn-verify" <?= $locked ? 'disabled' : '' ?>>
-            <?= $locked ? '🔒 Akses Dikunci Sementara' : '🛡️ Verifikasi & Masuk Dashboard' ?>
+            <?= $locked ? ' Akses Dikunci Sementara' : '️ Verifikasi & Masuk Dashboard' ?>
         </button>
     </form>
 
@@ -385,7 +385,7 @@ $adminNama = htmlspecialchars($_SESSION['user_nama'] ?? 'Admin');
 
     <div class="divider">atau</div>
     <a class="back-link" href="user_dashboard.php">← Kembali ke Dashboard User</a>
-    <a class="back-link" href="login.php?logout=1" onclick="return doLogout(event)">🚪 Logout dari akun ini</a>
+    <a class="back-link" href="login.php?logout=1" onclick="return doLogout(event)"> Logout dari akun ini</a>
 </div>
 
 <script>
@@ -394,10 +394,10 @@ function togglePw() {
     var icon = document.querySelector('.toggle-pw');
     if (inp.type === 'password') {
         inp.type = 'text';
-        icon.textContent = '🙈';
+        icon.textContent = '';
     } else {
         inp.type = 'password';
-        icon.textContent = '👁';
+        icon.textContent = '';
     }
 }
 
@@ -427,7 +427,7 @@ function doLogout(e) {
         } else {
             var m = Math.floor(remaining / 60);
             var s = remaining % 60;
-            btn.textContent = '🔒 Coba lagi dalam ' + m + ':' + String(s).padStart(2,'0');
+            btn.textContent = ' Coba lagi dalam ' + m + ':' + String(s).padStart(2,'0');
         }
     }, 1000);
 })();
