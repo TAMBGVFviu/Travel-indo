@@ -680,7 +680,7 @@ header .overlay {
    ================================================================ */
 .quote-section {
     position: relative;
-    background: url(background-bromo.jpg) center/cover no-repeat fixed;
+    background: url(../images/background-../images/bromo.jpg) center/cover no-repeat fixed;
     padding: 8rem 0;
     overflow: hidden;
 }
@@ -689,7 +689,7 @@ header .overlay {
     position: absolute;
     inset: 0;
     /* --- BAGIAN YANG MERUBAH WARNA FOTO (BACKGROUND BROMO) ---
-       Ini mengubah warna dasar foto background "background-bromo.jpg" dengan tumpukan warna.
+       Ini mengubah warna dasar foto background "../images/background-../images/bromo.jpg" dengan tumpukan warna.
        Campuran warna biru gelap dan oranye transparan. */
     background: linear-gradient(135deg, rgba(10,10,30,0.80), rgba(255,107,53,0.30));
 }

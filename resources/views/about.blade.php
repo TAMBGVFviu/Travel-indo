@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         /* ── Page Styles ── */
         .page-hero {
@@ -201,7 +201,7 @@
                     <a href="booking.html" class="btn-primary" style="margin-top:.5rem">Mulai Perjalanan Anda <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="story-img-wrap reveal">
-                    <img src="foto1.jpg" alt="Tim TravelIndo">
+                    <img src="assets/images/foto1.jpg" alt="Tim TravelIndo">
                     <div class="story-badge">
                         <span class="b-num">10+</span>
                         <span class="b-txt">Tahun Melayani</span>
@@ -385,6 +385,6 @@
     </a>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
 </body>
 </html>

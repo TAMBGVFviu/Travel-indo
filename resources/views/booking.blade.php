@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         /* ── Page Hero ── */
         .page-hero { background:linear-gradient(135deg,#0f0f1a 0%,#16213e 60%,#1a1a3e 100%); padding:calc(var(--nav-h) + 4rem) 0 5rem; text-align:center; position:relative; overflow:hidden; }
@@ -445,7 +445,7 @@
                     <div class="testi-stars">★★★★★</div>
                     <p>"Pengalaman ke Bromo bersama TravelIndo luar biasa! Pemandunya sangat profesional dan ramah. Akan booking lagi untuk Raja Ampat!"</p>
                     <div class="testi-author">
-                        <img src="tim1.jpg" alt="Rani" class="testi-img">
+                        <img src="assets/images/tim1.jpg" alt="Rani" class="testi-img">
                         <div><strong>Rani Kusuma</strong><span>Jakarta · Paket Premium</span></div>
                     </div>
                 </div>
@@ -453,7 +453,7 @@
                     <div class="testi-stars">★★★★★</div>
                     <p>"Paket grup untuk keluarga 15 orang berjalan sangat lancar. Semua sudah diurus, kami tinggal menikmati. Terima kasih TravelIndo!"</p>
                     <div class="testi-author">
-                        <img src="tim2.jpg" alt="Hendra" class="testi-img">
+                        <img src="assets/images/tim2.jpg" alt="Hendra" class="testi-img">
                         <div><strong>Hendra Wijaya</strong><span>Surabaya · Paket Grup</span></div>
                     </div>
                 </div>
@@ -461,7 +461,7 @@
                     <div class="testi-stars">★★★★★</div>
                     <p>"Honeymoon di Bali dengan paket Luxury — benar-benar romantis dan tak terlupakan. Setiap detail diperhatikan. Highly recommended!"</p>
                     <div class="testi-author">
-                        <img src="tim3.jpg" alt="Maya" class="testi-img">
+                        <img src="assets/images/tim3.jpg" alt="Maya" class="testi-img">
                         <div><strong>Maya & Dito</strong><span>Bandung · Paket Luxury</span></div>
                     </div>
                 </div>
@@ -492,7 +492,7 @@
     </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
     <script>
         // ── URL pre-select ──
         const urlParams = new URLSearchParams(window.location.search);

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         /* ── Dark Mode Variables ── */
         [data-theme="dark"] {
@@ -729,7 +729,7 @@
                             <h3><i class="fas fa-history"></i> Riwayat Booking</h3>
                         </div>
                         <div class="history-item">
-                            <img src="dest-bali.png" alt="Bali" class="history-thumb">
+                            <img src="assets/images/dest-bali.png" alt="Bali" class="history-thumb">
                             <div class="history-info">
                                 <h5>Bali — Paket Premium</h5>
                                 <span><i class="fas fa-calendar"></i> 15 Apr 2026 · 5D4N · 2 Orang</span>
@@ -738,7 +738,7 @@
                             <span class="history-status status-confirmed">Dikonfirmasi</span>
                         </div>
                         <div class="history-item">
-                            <img src="dest-jogja.png" alt="Yogyakarta" class="history-thumb">
+                            <img src="assets/images/dest-jogja.png" alt="Yogyakarta" class="history-thumb">
                             <div class="history-info">
                                 <h5>Yogyakarta — Paket Standar</h5>
                                 <span><i class="fas fa-calendar"></i> 20 Mei 2026 · 4D3N · 3 Orang</span>
@@ -747,7 +747,7 @@
                             <span class="history-status status-pending">Menunggu DP</span>
                         </div>
                         <div class="history-item">
-                            <img src="foto1.jpg" alt="Bromo" class="history-thumb">
+                            <img src="assets/images/foto1.jpg" alt="Bromo" class="history-thumb">
                             <div class="history-info">
                                 <h5>Gunung Bromo — Paket Hemat</h5>
                                 <span><i class="fas fa-calendar"></i> 10 Jan 2026 · 3D2N · 1 Orang</span>
@@ -842,7 +842,7 @@
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
     <script>
     // ══════ TRANSLATION SYSTEM ══════
     var LANG = {

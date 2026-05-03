@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         .page-hero { background:linear-gradient(135deg,#0f0f1a 0%,#16213e 60%,#1a1a3e 100%); padding:calc(var(--nav-h) + 4rem) 0 5rem; text-align:center; position:relative; overflow:hidden; }
         .page-hero::before { content:''; position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,53,.15) 0%,transparent 70%); top:-100px; left:50%; transform:translateX(-50%); }
@@ -35,7 +35,7 @@
 
         /* Featured */
         .featured-article { display:grid; grid-template-columns:1.2fr 1fr; gap:0; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-xl); margin-bottom:3.5rem; }
-        .feat-img { background:url(bromo.jpg) center/cover no-repeat; min-height:380px; position:relative; }
+        .feat-img { background:url(assets/images/bromo.jpg) center/cover no-repeat; min-height:380px; position:relative; }
         .feat-body { background:var(--white); padding:2.5rem; display:flex; flex-direction:column; justify-content:center; }
         .feat-badge { display:inline-block; background:var(--gradient); color:var(--white); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:.3rem .8rem; border-radius:var(--radius-full); margin-bottom:1.2rem; }
         .feat-body h2 { font-family:var(--font-display); font-size:clamp(1.4rem,2.5vw,2rem); line-height:1.3; margin-bottom:1rem; }
@@ -122,7 +122,7 @@
             <!-- ARTICLE GRID -->
             <div class="blog-full-grid">
                 <article class="blog-card reveal" data-blogcat="budaya">
-                    <div class="blog-img" style="background-image:url(prambanan.jpg)">
+                    <div class="blog-img" style="background-image:url(assets/images/prambanan.jpg)">
                         <span class="blog-cat">Budaya</span>
                     </div>
                     <div class="blog-body">
@@ -136,7 +136,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="wisata">
-                    <div class="blog-img" style="background-image:url(foto8.jpg)">
+                    <div class="blog-img" style="background-image:url(assets/images/foto8.jpg)">
                         <span class="blog-cat">Wisata</span>
                     </div>
                     <div class="blog-body">
@@ -150,7 +150,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="tips">
-                    <div class="blog-img" style="background-image:url(tas.png)">
+                    <div class="blog-img" style="background-image:url(assets/images/tas.png)">
                         <span class="blog-cat">Tips</span>
                     </div>
                     <div class="blog-body">
@@ -164,7 +164,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="kuliner">
-                    <div class="blog-img" style="background-image:url(nasigoreng.jpg)">
+                    <div class="blog-img" style="background-image:url(assets/images/nasigoreng.jpg)">
                         <span class="blog-cat">Kuliner</span>
                     </div>
                     <div class="blog-body">
@@ -178,7 +178,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="alam">
-                    <div class="blog-img" style="background-image:url(foto5.jpg)">
+                    <div class="blog-img" style="background-image:url(assets/images/foto5.jpg)">
                         <span class="blog-cat">Alam</span>
                     </div>
                     <div class="blog-body">
@@ -192,7 +192,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="wisata">
-                    <div class="blog-img" style="background-image:url(dest-labuanbajo.png)">
+                    <div class="blog-img" style="background-image:url(assets/images/dest-labuanbajo.png)">
                         <span class="blog-cat">Wisata</span>
                     </div>
                     <div class="blog-body">
@@ -224,7 +224,7 @@
     </footer>
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
     <script>
         // Category filter for blog
         $(".cat-tab").on("click", function () {

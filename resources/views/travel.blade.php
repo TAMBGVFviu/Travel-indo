@@ -19,7 +19,7 @@
      - Back to Top: Tombol kembali ke atas
      - Floating WhatsApp: Tombol chat WhatsApp melayang
      
-     DEPENDENSI: travel.css (styling), travel.js (interaktivitas), jQuery
+     DEPENDENSI: assets/css/travel.css (styling), assets/js/travel.js (interaktivitas), jQuery
 ========================================================================================== -->
 <html lang="en">
 <head>
@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
     <!-- Menghubungkan file ini dengan styling eksternal CSS kita -->
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
     <div id="welcomePopup" class="popup-overlay">
         <div class="popup-content popup-welcome">
             <button class="popup-close" id="welcomeClose">&times;</button>
-            <div class="popup-img" style="background-image:url(foto1.jpg)"></div>
+            <div class="popup-img" style="background-image:url(assets/images/foto1.jpg)"></div>
             <div class="popup-body">
                 <span class="popup-badge">🌴 Selamat Datang!</span>
                 <h2>Siap Menjelajahi <span class="gradient-text">Indonesia?</span></h2>
@@ -143,7 +143,7 @@
 
     <!-- ===== HERO / HEADER =====
          Fungsi: Banner utama halaman dengan video background Indonesia
-         - Video autoplay dari file video-indonesia.mp4 sebagai background
+         - Video autoplay dari file assets/videos/video-indonesia.mp4 sebagai background
          - Overlay gelap semi-transparan agar teks terlihat jelas
          - Floating decorations: ikon pesawat, bintang, gunung, pantai melayang
          - Judul besar "Discover The Magic of Indonesia"
@@ -152,7 +152,7 @@
          - Scroll indicator (animasi mouse scroll) di bagian bawah
     -->
     <header id="home">
-        <!-- Overlay transparan untuk menggelapkan video, penjelasan ada di travel.css -->
+        <!-- Overlay transparan untuk menggelapkan video, penjelasan ada di assets/css/travel.css -->
         <div class="overlay"></div> 
         
         <!-- Video Background. 
@@ -161,7 +161,7 @@
              loop = diulang terus menerus
              playsinline = menjaga video tetap jalan di tempat di HP (iOS/iPhone) tidak layar penuh -->
         <video autoplay muted loop playsinline>
-            <source src="video-indonesia.mp4" type="video/mp4">
+            <source src="assets/videos/video-indonesia.mp4" type="video/mp4">
         </video>
         
         <!-- Floating Decorations: Ikon-ikon dekorasi yang akan dibuat bergerak parallax saat disekrol -->
@@ -224,10 +224,10 @@
                     </div>
                 </div>
                 <div class="about-image-grid reveal-right">
-                    <div class="about-img-card" style="background-image: url(foto1.jpg)"></div>
-                    <div class="about-img-card tall" style="background-image: url(foto2.jpg)"></div>
-                    <div class="about-img-card" style="background-image: url(foto3.jpg)"></div>
-                    <div class="about-img-card" style="background-image: url(foto4.jpg)"></div>
+                    <div class="about-img-card" style="background-image: url(assets/images/foto1.jpg)"></div>
+                    <div class="about-img-card tall" style="background-image: url(assets/images/foto2.jpg)"></div>
+                    <div class="about-img-card" style="background-image: url(assets/images/foto3.jpg)"></div>
+                    <div class="about-img-card" style="background-image: url(assets/images/foto4.jpg)"></div>
                 </div>
             </div>
         </div>
@@ -252,7 +252,7 @@
             <div class="services-grid">
                 <div class="service-card reveal-left tilt-card">
                     <div class="service-icon-wrap">
-                        <img src="matahari.png" alt="Di Setiap Keadaan" class="service-icon-img">
+                        <img src="assets/images/matahari.png" alt="Di Setiap Keadaan" class="service-icon-img">
                     </div>
                     <h3>Di Setiap Keadaan</h3>
                     <p>Kami selalu siap mendampingi perjalanan Anda dalam segala cuaca dan kondisi, memastikan keamanan dan kenyamanan Anda.</p>
@@ -260,7 +260,7 @@
                 </div>
                 <div class="service-card reveal-scale featured tilt-card">
                     <div class="service-icon-wrap">
-                        <img src="tas.png" alt="Profesional Kelompok" class="service-icon-img">
+                        <img src="assets/images/tas.png" alt="Profesional Kelompok" class="service-icon-img">
                     </div>
                     <h3>Profesional Kelompok</h3>
                     <p>Tim kami terdiri dari para profesional berpengalaman yang siap memandu Anda ke destinasi impian dengan pelayanan terbaik.</p>
@@ -268,7 +268,7 @@
                 </div>
                 <div class="service-card reveal-right tilt-card">
                     <div class="service-icon-wrap">
-                        <img src="kompas.png" alt="Menentukan Arah" class="service-icon-img">
+                        <img src="assets/images/kompas.png" alt="Menentukan Arah" class="service-icon-img">
                     </div>
                     <h3>Menentukan Arah</h3>
                     <p>Dengan panduan navigasi akurat dan peta interaktif, kami membantu Anda menemukan rute terbaik ke setiap destinasi.</p>
@@ -280,7 +280,7 @@
 
     <!-- ===== GALLERY =====
          Fungsi: Grid foto-foto destinasi wisata Indonesia
-         - 8 foto (foto1.jpg - foto8.jpg) ditampilkan dalam layout masonry
+         - 8 foto (assets/images/foto1.jpg - assets/images/foto8.jpg) ditampilkan dalam layout masonry
          - Beberapa item memiliki class "tall" (2 baris) atau "wide" (2 kolom)
          - Saat dihover, foto di-zoom dan muncul overlay dengan teks "Explore"
          - Klik foto membuka lightbox modal untuk melihat foto ukuran besar
@@ -295,20 +295,20 @@
             </div>
         </div>
         <div class="gallery-masonry reveal">
-            <div class="gallery-item"><img src="foto1.jpg" alt="Destinasi 1" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item tall"><img src="foto2.jpg" alt="Destinasi 2" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="foto3.jpg" alt="Destinasi 3" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="foto4.jpg" alt="Destinasi 4" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item wide"><img src="foto5.jpg" alt="Destinasi 5" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="foto6.jpg" alt="Destinasi 6" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="foto7.jpg" alt="Destinasi 7" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="foto8.jpg" alt="Destinasi 8" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="assets/images/foto1.jpg" alt="Destinasi 1" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item tall"><img src="assets/images/foto2.jpg" alt="Destinasi 2" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="assets/images/foto3.jpg" alt="Destinasi 3" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="assets/images/foto4.jpg" alt="Destinasi 4" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item wide"><img src="assets/images/foto5.jpg" alt="Destinasi 5" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="assets/images/foto6.jpg" alt="Destinasi 6" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="assets/images/foto7.jpg" alt="Destinasi 7" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="assets/images/foto8.jpg" alt="Destinasi 8" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
         </div>
     </section>
 
     <!-- ===== QUOTE / PARALLAX =====
          Fungsi: Bagian kutipan inspiratif dengan efek parallax (background fixed)
-         - Background menggunakan foto Bromo (background-bromo.jpg) yang tetap saat di-scroll
+         - Background menggunakan foto Bromo (assets/images/background-assets/images/bromo.jpg) yang tetap saat di-scroll
          - Overlay gradient gelap agar teks kutipan terlihat jelas
          - Ikon kutipan dan teks quote tentang Jogja
     -->
@@ -340,7 +340,7 @@
             <div class="team-grid">
                 <div class="team-card reveal">
                     <div class="team-img-wrap">
-                        <img src="team1.png" alt="John Doe">
+                        <img src="assets/images/team1.png" alt="John Doe">
                         <div class="team-socials">
                             <a href="#"><i class="fab fa-instagram"></i></a>
                             <a href="#"><i class="fab fa-linkedin"></i></a>
@@ -354,7 +354,7 @@
                 </div>
                 <div class="team-card reveal">
                     <div class="team-img-wrap">
-                        <img src="team2.png" alt="John Brown">
+                        <img src="assets/images/team2.png" alt="John Brown">
                         <div class="team-socials">
                             <a href="#"><i class="fab fa-instagram"></i></a>
                             <a href="#"><i class="fab fa-linkedin"></i></a>
@@ -368,7 +368,7 @@
                 </div>
                 <div class="team-card reveal">
                     <div class="team-img-wrap">
-                        <img src="team3.png" alt="Michaell">
+                        <img src="assets/images/team3.png" alt="Michaell">
                         <div class="team-socials">
                             <a href="#"><i class="fab fa-instagram"></i></a>
                             <a href="#"><i class="fab fa-linkedin"></i></a>
@@ -404,7 +404,7 @@
                         <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                         <p class="testi-text">"Pengalaman luar biasa! TravelIndo membantu kami merencanakan trip ke Raja Ampat dengan sempurna. Pemandu sangat ramah dan profesional."</p>
                         <div class="testi-author">
-                            <img src="team1.png" alt="Andi Prasetyo">
+                            <img src="assets/images/team1.png" alt="Andi Prasetyo">
                             <div><strong>Andi Prasetyo</strong><span>Jakarta, Indonesia</span></div>
                         </div>
                     </div>
@@ -412,7 +412,7 @@
                         <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                         <p class="testi-text">"Sudah 3 kali pakai TravelIndo dan selalu puas! Trip ke Bromo kemarin benar-benar tak terlupakan. Highly recommended!"</p>
                         <div class="testi-author">
-                            <img src="team2.png" alt="Sarah Chen">
+                            <img src="assets/images/team2.png" alt="Sarah Chen">
                             <div><strong>Sarah Chen</strong><span>Singapore</span></div>
                         </div>
                     </div>
@@ -420,7 +420,7 @@
                         <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
                         <p class="testi-text">"Yogyakarta trip was magical! The cultural experiences and friendly guides made our family vacation truly special. Thank you TravelIndo!"</p>
                         <div class="testi-author">
-                            <img src="team3.png" alt="Michael Torres">
+                            <img src="assets/images/team3.png" alt="Michael Torres">
                             <div><strong>Michael Torres</strong><span>Madrid, Spain</span></div>
                         </div>
                     </div>
@@ -428,7 +428,7 @@
                         <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                         <p class="testi-text">"Bali bersama TravelIndo adalah pengalaman terbaik! Snorkeling, temple tour, sunset dinner — semua tertata rapi dan tanpa ribet."</p>
                         <div class="testi-author">
-                            <img src="team4.png" alt="Dewi Lestari">
+                            <img src="assets/images/team4.png" alt="Dewi Lestari">
                             <div><strong>Dewi Lestari</strong><span>Bandung, Indonesia</span></div>
                         </div>
                     </div>
@@ -458,7 +458,7 @@
             </div>
             <div class="blog-grid">
                 <article class="blog-card reveal">
-                    <div class="blog-img" style="background-image: url(blog1.jpg)">
+                    <div class="blog-img" style="background-image: url(assets/images/blog1.jpg)">
                         <span class="blog-cat">Alam</span>
                     </div>
                     <div class="blog-body">
@@ -472,7 +472,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal">
-                    <div class="blog-img" style="background-image: url(blog2.jpg)">
+                    <div class="blog-img" style="background-image: url(assets/images/blog2.jpg)">
                         <span class="blog-cat">Budaya</span>
                     </div>
                     <div class="blog-body">
@@ -486,7 +486,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal">
-                    <div class="blog-img" style="background-image: url(foto5.jpg)">
+                    <div class="blog-img" style="background-image: url(assets/images/foto5.jpg)">
                         <span class="blog-cat">Wisata</span>
                     </div>
                     <div class="blog-body">
@@ -511,7 +511,7 @@
            * Tanggal Keberangkatan, Pesan/Permintaan Khusus (wajib)
          - Form dikirim via AJAX ke travel.php (method POST)
          - Hidden input form_type="contact" untuk membedakan tipe formulir di server
-         - Validasi client-side di travel.js sebelum dikirim
+         - Validasi client-side di assets/js/travel.js sebelum dikirim
     -->
     <section id="contact" class="contact-section">
         <div class="container">
@@ -692,9 +692,9 @@
         <span class="fab-tooltip">Chat Kami!</span>
     </a>
 
-    <!-- SCRIPT: jQuery library (wajib dimuat sebelum travel.js) -->
+    <!-- SCRIPT: jQuery library (wajib dimuat sebelum assets/js/travel.js) -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <!-- SCRIPT: travel.js — File JavaScript utama khusus halaman home (berisi semua interaktivitas) -->
-    <script src="travel.js"></script>
+    <!-- SCRIPT: assets/js/travel.js — File JavaScript utama khusus halaman home (berisi semua interaktivitas) -->
+    <script src="assets/js/travel.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         .article-hero { position:relative; height:500px; overflow:hidden; margin-top:var(--nav-h); }
         .article-hero img { width:100%; height:100%; object-fit:cover; }
@@ -61,7 +61,7 @@
     </nav>
 
     <div class="article-hero">
-        <img src="blog2.jpg" alt="Keraton Yogyakarta">
+        <img src="assets/images/blog2.jpg" alt="Keraton Yogyakarta">
         <div class="article-hero-overlay">
             <div class="article-hero-content">
                 <span class="article-cat">Budaya · 7 menit baca</span>
@@ -91,7 +91,7 @@
                 <h2>Batik: Identitas Jogja yang Mendunia</h2>
                 <p>UNESCO menetapkan batik Indonesia sebagai Warisan Budaya Takbenda pada 2009, dan Jogja adalah salah satu pusat batik terbesar di Indonesia. Motif-motif seperti Parang, Truntum, dan Kawung bukan sekadar corak kain — melainkan filosofi hidup yang penuh makna.</p>
                 <p>Kampung Batik Giriloyo di Imogiri dan Jetis di Bantul adalah tempat terbaik untuk melihat langsung proses membatik tulis yang memerlukan kesabaran dan ketelitian tinggi. Banyak pengrajin yang membuka workshop untuk wisatawan.</p>
-                <img src="foto3.jpg" alt="Proses membatik di Yogyakarta">
+                <img src="assets/images/foto3.jpg" alt="Proses membatik di Yogyakarta">
 
                 <h2>Destinasi Wajib di Yogyakarta</h2>
                 <ul>
@@ -132,9 +132,9 @@
                 <div class="sidebar-card">
                     <h4>Artikel Terkait</h4>
                     <ul class="related-list">
-                        <li><a href="blog-bromo.html"><img src="blog1.jpg" alt="Bromo" class="related-thumb"><div class="related-info"><span>Alam · Februari 2025</span><p>Kondisi Terkini Gunung Bromo</p></div></a></li>
-                        <li><a href="blog-pantai.html"><img src="foto5.jpg" alt="Pantai" class="related-thumb"><div class="related-info"><span>Wisata · Desember 2024</span><p>10 Pantai Tersembunyi di Indonesia</p></div></a></li>
-                        <li><a href="blog.html"><img src="foto6.jpg" alt="Flores" class="related-thumb"><div class="related-info"><span>Wisata · Agustus 2024</span><p>Road Trip Flores: Labuan Bajo–Ende</p></div></a></li>
+                        <li><a href="blog-bromo.html"><img src="assets/images/blog1.jpg" alt="Bromo" class="related-thumb"><div class="related-info"><span>Alam · Februari 2025</span><p>Kondisi Terkini Gunung Bromo</p></div></a></li>
+                        <li><a href="blog-pantai.html"><img src="assets/images/foto5.jpg" alt="Pantai" class="related-thumb"><div class="related-info"><span>Wisata · Desember 2024</span><p>10 Pantai Tersembunyi di Indonesia</p></div></a></li>
+                        <li><a href="blog.html"><img src="assets/images/foto6.jpg" alt="Flores" class="related-thumb"><div class="related-info"><span>Wisata · Agustus 2024</span><p>Road Trip Flores: Labuan Bajo–Ende</p></div></a></li>
                     </ul>
                 </div>
                 <div class="sidebar-cta">
@@ -166,6 +166,6 @@
     </footer>
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
 </body>
 </html>

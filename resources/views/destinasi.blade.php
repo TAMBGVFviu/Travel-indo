@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         .page-hero { background:linear-gradient(135deg,#0f0f1a 0%,#16213e 60%,#1a1a3e 100%); padding:calc(var(--nav-h) + 4rem) 0 5rem; text-align:center; position:relative; overflow:hidden; }
         .page-hero::before { content:''; position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,53,.15) 0%,transparent 70%); top:-100px; left:50%; transform:translateX(-50%); }
@@ -155,6 +155,21 @@
 
         @media(max-width:991px) { .dest-grid { grid-template-columns:1fr 1fr; } .dest-featured { grid-column:span 2; } .stats-grid { grid-template-columns:repeat(3,1fr); } }
         @media(max-width:600px) { .dest-grid { grid-template-columns:1fr; } .dest-featured { grid-column:span 1; } .stats-grid { grid-template-columns:1fr 1fr; } .filter-inner { flex-direction:column; } .pack-grid { grid-template-columns:1fr; } }
+    
+        /* --- BUNGKUSAN TOMBOL KARTU --- */
+        .dest-action-btns { display: flex; gap: 0.5rem; align-items: center; }
+        .dest-map-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: #f8fafc; color: var(--primary, #ff6b35); border: 1px solid var(--primary, #ff6b35); padding: 0.55rem 1rem; border-radius: 50px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .dest-map-btn:hover { background: var(--primary, #ff6b35); color: #fff; box-shadow: 0 4px 12px rgba(255, 107, 53, 0.25); }
+        .maps-modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); z-index: 99999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease-in-out; }
+        .maps-modal-overlay.active { opacity: 1; visibility: visible; }
+        .maps-modal-content { background: #fff; width: 90%; max-width: 700px; border-radius: 12px; padding: 1.5rem; position: relative; transform: scale(0.9); transition: all 0.3s ease-in-out; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .maps-modal-overlay.active .maps-modal-content { transform: scale(1); }
+        .maps-modal-title { margin-top: 0; margin-bottom: 1rem; font-size: 1.3rem; font-weight: 700; color: var(--text-dark, #1a1a1a); }
+        .maps-modal-close { position: absolute; top: 1rem; right: 1.5rem; background: transparent; border: none; font-size: 2rem; line-height: 1; color: #666; cursor: pointer; transition: color 0.3s; }
+        .maps-modal-close:hover { color: #e63946; }
+        .maps-iframe-container { width: 100%; height: 400px; background: #f1f5f9; border-radius: 8px; overflow: hidden; }
+        @media (max-width: 500px) { .maps-iframe-container { height: 300px; } .dest-action-btns { flex-direction: column; width: 100%; } .dest-map-btn, .dest-book-btn { width: 100%; justify-content: center; } }
+
     </style>
 </head>
 <body>
@@ -224,7 +239,7 @@
                 <!-- BALI (Featured) -->
                 <div class="dest-card dest-featured reveal" data-cat="pantai alam budaya" data-dest="Bali">
                     <div class="dest-card-img">
-                        <img src="dest-bali.png" alt="Bali" loading="lazy">
+                        <img src="assets/images/dest-bali.png" alt="Bali" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Bali, Indonesia</span>
                         </div>
@@ -245,7 +260,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 2,5 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Bali" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/BTnkrqu2QtYL97Yn6" data-embed-link="https://www.google.com/maps?q=Bali&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Bali" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -253,7 +273,7 @@
                 <!-- YOGYAKARTA -->
                 <div class="dest-card reveal" data-cat="budaya" data-dest="Yogyakarta">
                     <div class="dest-card-img">
-                        <img src="dest-jogja.png" alt="Yogyakarta" loading="lazy">
+                        <img src="assets/images/dest-jogja.png" alt="Yogyakarta" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Yogyakarta, Jawa Tengah</span>
                         </div>
@@ -273,7 +293,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 2 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Yogyakarta" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/RH9bWksB4pmos97i6" data-embed-link="https://www.google.com/maps?q=Yogyakarta&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Yogyakarta" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -281,7 +306,7 @@
                 <!-- BROMO -->
                 <div class="dest-card reveal" data-cat="gunung alam" data-dest="Bromo">
                     <div class="dest-card-img">
-                        <img src="foto1.jpg" alt="Gunung Bromo" loading="lazy">
+                        <img src="assets/images/foto1.jpg" alt="Gunung Bromo" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Jawa Timur</span>
                         </div>
@@ -301,7 +326,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 2,8 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Bromo" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/TWHTWFN93yAabxRHA" data-embed-link="https://www.google.com/maps?q=Gunung+Bromo&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Bromo" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -309,7 +339,7 @@
                 <!-- RAJA AMPAT -->
                 <div class="dest-card reveal" data-cat="pulau pantai alam" data-dest="Raja Ampat">
                     <div class="dest-card-img">
-                        <img src="foto5.jpg" alt="Raja Ampat" loading="lazy">
+                        <img src="assets/images/foto5.jpg" alt="Raja Ampat" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Papua Barat</span>
                         </div>
@@ -329,7 +359,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 8 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Raja Ampat" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/GVDDD3UH9aufLzUY6" data-embed-link="https://www.google.com/maps?q=Raja+Ampat&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Raja Ampat" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -337,7 +372,7 @@
                 <!-- KOMODO -->
                 <div class="dest-card reveal" data-cat="pulau alam" data-dest="Komodo">
                     <div class="dest-card-img">
-                        <img src="foto3.jpg" alt="Komodo" loading="lazy">
+                        <img src="assets/images/foto3.jpg" alt="Komodo" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Nusa Tenggara Timur</span>
                         </div>
@@ -357,7 +392,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 5 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Komodo" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/7x5JBJp3LCo1AJYV6" data-embed-link="https://www.google.com/maps?q=Pulau+Komodo&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Komodo" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -365,7 +405,7 @@
                 <!-- DANAU TOBA -->
                 <div class="dest-card reveal" data-cat="alam" data-dest="Danau Toba">
                     <div class="dest-card-img">
-                        <img src="dest-toba.png" alt="Danau Toba" loading="lazy">
+                        <img src="assets/images/dest-toba.png" alt="Danau Toba" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Sumatera Utara</span>
                         </div>
@@ -385,7 +425,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 3 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Danau Toba" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/Z9T7MvBDaWVReZ3S7" data-embed-link="https://www.google.com/maps?q=Danau+Toba&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Danau Toba" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -393,7 +438,7 @@
                 <!-- LABUAN BAJO -->
                 <div class="dest-card reveal" data-cat="pulau pantai" data-dest="Labuan Bajo">
                     <div class="dest-card-img">
-                        <img src="dest-labuanbajo.png" alt="Labuan Bajo" loading="lazy">
+                        <img src="assets/images/dest-labuanbajo.png" alt="Labuan Bajo" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Flores, NTT</span>
                         </div>
@@ -413,7 +458,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 4,5 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Labuan Bajo" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/qAVTWBSQw1EVWZkk9" data-embed-link="https://www.google.com/maps?q=Labuan+Bajo&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Labuan Bajo" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -421,7 +471,7 @@
                 <!-- NUSA PENIDA -->
                 <div class="dest-card reveal" data-cat="pantai pulau" data-dest="Nusa Penida">
                     <div class="dest-card-img">
-                        <img src="dest-nusapenida.png" alt="Nusa Penida" loading="lazy">
+                        <img src="assets/images/dest-nusapenida.png" alt="Nusa Penida" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Bali, Indonesia</span>
                         </div>
@@ -441,7 +491,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 2,8 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Nusa Penida" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/2VwDPt5FxixhptLZ7" data-embed-link="https://www.google.com/maps?q=Nusa+Penida&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Nusa Penida" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -449,7 +504,7 @@
                 <!-- LOMBOK -->
                 <div class="dest-card reveal" data-cat="gunung pantai alam" data-dest="Lombok">
                     <div class="dest-card-img">
-                        <img src="foto7.jpg" alt="Lombok" loading="lazy">
+                        <img src="assets/images/foto7.jpg" alt="Lombok" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Nusa Tenggara Barat</span>
                         </div>
@@ -469,7 +524,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 3,5 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Lombok" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/aVVNpLUuuddJsgC87" data-embed-link="https://www.google.com/maps?q=Lombok&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Lombok" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -477,7 +537,7 @@
                 <!-- WAKATOBI -->
                 <div class="dest-card reveal" data-cat="pulau pantai alam" data-dest="Wakatobi">
                     <div class="dest-card-img">
-                        <img src="foto6.jpg" alt="Wakatobi" loading="lazy">
+                        <img src="assets/images/foto6.jpg" alt="Wakatobi" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Sulawesi Tenggara</span>
                         </div>
@@ -496,7 +556,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 6 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Wakatobi" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/8SQhVx6pAWLND1KW7" data-embed-link="https://www.google.com/maps?q=Wakatobi&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Wakatobi" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -504,7 +569,7 @@
                 <!-- DERAWAN -->
                 <div class="dest-card reveal" data-cat="pulau pantai" data-dest="Derawan">
                     <div class="dest-card-img">
-                        <img src="foto4.jpg" alt="Derawan" loading="lazy">
+                        <img src="assets/images/foto4.jpg" alt="Derawan" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Kalimantan Timur</span>
                         </div>
@@ -523,7 +588,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 5,5 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Derawan" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/K6ucmePRoyrQpaLg8" data-embed-link="https://www.google.com/maps?q=Kepulauan+Derawan&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Derawan" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -531,7 +601,7 @@
                 <!-- TORAJA -->
                 <div class="dest-card reveal" data-cat="budaya alam" data-dest="Toraja">
                     <div class="dest-card-img">
-                        <img src="foto8.jpg" alt="Toraja" loading="lazy">
+                        <img src="assets/images/foto8.jpg" alt="Toraja" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Sulawesi Selatan</span>
                         </div>
@@ -551,7 +621,12 @@
                                 <span class="from">Mulai dari</span><br>
                                 <span class="amount">Rp 4 Jt</span> <span class="per">/orang</span>
                             </div>
-                            <a href="booking.html?destinasi=Toraja" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            <div class="dest-action-btns">
+                                <button class="dest-map-btn open-map-modal" data-map-link="https://maps.app.goo.gl/skb5FgXfGx455HiQ9" data-embed-link="https://www.google.com/maps?q=Tana+Toraja&output=embed">
+                                    <i class="fas fa-map-marked-alt"></i> Maps
+                                </button>
+                                <a href="booking.html?destinasi=Toraja" class="dest-book-btn"><i class="fas fa-calendar-check"></i> Booking</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -602,7 +677,7 @@
     </footer>
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
     <script>
     $(document).ready(function() {
         // Filter chips
@@ -638,5 +713,73 @@
         });
     });
     </script>
+
+    <!-- Modal Maps -->
+    <div id="mapsModal" class="maps-modal-overlay">
+        <div class="maps-modal-content">
+            <button id="closeMapsModal" class="maps-modal-close">&times;</button>
+            <h3 class="maps-modal-title">Lokasi Destinasi</h3>
+            <div style="margin-bottom: 12px; text-align: right;">
+                <a id="mapsExternalLink" href="#" target="_blank" style="font-size: 0.9rem; color: var(--primary); text-decoration: none; font-weight: 600;"><i class="fas fa-external-link-alt"></i> Buka di Google Maps</a>
+            </div>
+            <div class="maps-iframe-container">
+                <iframe id="mapsIframe" src="" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const mapsModal = document.getElementById('mapsModal');
+        const closeMapsModal = document.getElementById('closeMapsModal');
+        const mapsIframe = document.getElementById('mapsIframe');
+        const openMapButtons = document.querySelectorAll('.open-map-modal');
+
+        const mapsExternalLink = document.getElementById('mapsExternalLink');
+
+        openMapButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                const shortUrl = button.getAttribute('data-map-link');
+                const embedUrl = button.getAttribute('data-embed-link');
+                
+                if (embedUrl) { 
+                    mapsIframe.src = embedUrl; 
+                } else if (shortUrl) {
+                    mapsIframe.src = shortUrl;
+                } else { 
+                    mapsIframe.src = ''; 
+                }
+                
+                if (shortUrl && mapsExternalLink) {
+                    mapsExternalLink.href = shortUrl;
+                    mapsExternalLink.style.display = 'inline-block';
+                } else if (mapsExternalLink) {
+                    mapsExternalLink.style.display = 'none';
+                }
+                
+                mapsModal.classList.add('active');
+            });
+        });
+
+        const closeModal = () => {
+            mapsModal.classList.remove('active');
+            setTimeout(() => { mapsIframe.src = ''; }, 300);
+        };
+
+        if(closeMapsModal) closeMapsModal.addEventListener('click', closeModal);
+
+        if(mapsModal) {
+            mapsModal.addEventListener('click', (e) => {
+                if (e.target === mapsModal) closeModal();
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mapsModal && mapsModal.classList.contains('active')) closeModal();
+        });
+    });
+    </script>
+
 </body>
 </html>

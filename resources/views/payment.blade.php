@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         .page-hero { background:linear-gradient(135deg,#0f0f1a 0%,#16213e 60%,#1a1a3e 100%); padding:calc(var(--nav-h) + 4rem) 0 5rem; text-align:center; position:relative; overflow:hidden; }
         .page-hero::before { content:''; position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,53,.15) 0%,transparent 70%); top:-100px; left:50%; transform:translateX(-50%); }
@@ -540,7 +540,7 @@
                     <div class="summary-card">
                         <h4><i class="fas fa-receipt" style="color:var(--primary);margin-right:.5rem"></i> Ringkasan Pesanan</h4>
                         <div class="order-item">
-                            <img src="dest-bali.png" alt="Destinasi" class="order-thumb" id="orderThumb">
+                            <img src="assets/images/dest-bali.png" alt="Destinasi" class="order-thumb" id="orderThumb">
                             <div class="order-detail">
                                 <h5 id="orderDest">Bali — Paket Premium</h5>
                                 <span id="orderDate"><i class="fas fa-calendar"></i> 15 April 2026</span>
@@ -569,23 +569,23 @@
                         <h4><i class="fas fa-map-marked-alt" style="color:var(--primary);margin-right:.5rem"></i> Destinasi Wisata</h4>
                         <div class="dest-preview">
                             <div class="dest-mini-card">
-                                <img src="dest-bali.png" alt="Bali" class="dest-mini-img">
+                                <img src="assets/images/dest-bali.png" alt="Bali" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Bali</div><div class="dest-mini-price">Mulai Rp 2,5 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="dest-jogja.png" alt="Yogyakarta" class="dest-mini-img">
+                                <img src="assets/images/dest-jogja.png" alt="Yogyakarta" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Yogyakarta</div><div class="dest-mini-price">Mulai Rp 2 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="dest-toba.png" alt="Danau Toba" class="dest-mini-img">
+                                <img src="assets/images/dest-toba.png" alt="Danau Toba" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Danau Toba</div><div class="dest-mini-price">Mulai Rp 3 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="dest-labuanbajo.png" alt="Labuan Bajo" class="dest-mini-img">
+                                <img src="assets/images/dest-labuanbajo.png" alt="Labuan Bajo" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Labuan Bajo</div><div class="dest-mini-price">Mulai Rp 4,5 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="dest-nusapenida.png" alt="Nusa Penida" class="dest-mini-img">
+                                <img src="assets/images/dest-nusapenida.png" alt="Nusa Penida" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Nusa Penida</div><div class="dest-mini-price">Mulai Rp 2,8 Jt</div></div>
                             </div>
                         </div>
@@ -629,7 +629,28 @@
                 <i class="fas fa-times" id="closePromoModal" style="cursor:pointer; font-size:1.2rem; color:var(--text-muted);"></i>
             </div>
             
-            <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div style="display:flex; flex-direction:column; gap:1rem; max-height: 60vh; overflow-y: auto; padding-right: 10px;">
+                <div class="promo-card" data-code="FLASHSALE" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; cursor:pointer; transition:all .3s;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;">
+                        <strong style="color:var(--primary);">FLASHSALE</strong>
+                        <span style="font-size:.8rem; background:rgba(16,185,129,.1); color:#10b981; padding:.2rem .5rem; border-radius:4px; font-weight:600;">Diskon 15%</span>
+                    </div>
+                    <p style="font-size:.85rem; color:var(--text-muted); margin:0;">Promo Flash Sale khusus hari ini! Diskon 15% tanpa batas maksimum.</p>
+                </div>
+                <div class="promo-card" data-code="MERDEKA45" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; cursor:pointer; transition:all .3s;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;">
+                        <strong style="color:var(--primary);">MERDEKA45</strong>
+                        <span style="font-size:.8rem; background:rgba(16,185,129,.1); color:#10b981; padding:.2rem .5rem; border-radius:4px; font-weight:600;">Diskon 45%</span>
+                    </div>
+                    <p style="font-size:.85rem; color:var(--text-muted); margin:0;">Rayakan kemerdekaan dengan liburan impian. Diskon besar 45%.</p>
+                </div>
+                <div class="promo-card" data-code="WELCOME20" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; cursor:pointer; transition:all .3s;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;">
+                        <strong style="color:var(--primary);">WELCOME20</strong>
+                        <span style="font-size:.8rem; background:rgba(16,185,129,.1); color:#10b981; padding:.2rem .5rem; border-radius:4px; font-weight:600;">Diskon 20%</span>
+                    </div>
+                    <p style="font-size:.85rem; color:var(--text-muted); margin:0;">Khusus untuk Anda yang baru pertama kali pesan di TravelIndo.</p>
+                </div>
                 <div class="promo-card" data-code="TRAVEL10" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; cursor:pointer; transition:all .3s;">
                     <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;">
                         <strong style="color:var(--primary);">TRAVEL10</strong>
@@ -643,6 +664,13 @@
                         <span style="font-size:.8rem; background:rgba(16,185,129,.1); color:#10b981; padding:.2rem .5rem; border-radius:4px; font-weight:600;">Diskon Rp 500K</span>
                     </div>
                     <p style="font-size:.85rem; color:var(--text-muted); margin:0;">Potongan langsung Rp 500.000 untuk paket liburan Anda.</p>
+                </div>
+                <div class="promo-card" data-code="SUPERDEAL" style="border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem; cursor:pointer; transition:all .3s;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:.5rem;">
+                        <strong style="color:var(--primary);">SUPERDEAL</strong>
+                        <span style="font-size:.8rem; background:rgba(16,185,129,.1); color:#10b981; padding:.2rem .5rem; border-radius:4px; font-weight:600;">Diskon 1 Juta</span>
+                    </div>
+                    <p style="font-size:.85rem; color:var(--text-muted); margin:0;">Gunakan kode ini untuk mendapatkan potongan super Rp 1.000.000.</p>
                 </div>
             </div>
         </div>
@@ -659,7 +687,7 @@
     </footer>
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
     <script>
     $(document).ready(function() {
         // Get booking details from URL params
@@ -681,26 +709,29 @@
 
         // Destination images
         const destImages = {
-            'Bali': 'dest-bali.png',
-            'Yogyakarta': 'dest-jogja.png',
-            'Bromo': 'foto1.jpg',
-            'Komodo': 'foto3.jpg',
-            'Raja Ampat': 'foto5.jpg',
-            'Labuan Bajo': 'dest-labuanbajo.png',
-            'Danau Toba': 'dest-toba.png',
-            'Nusa Penida': 'dest-nusapenida.png'
+            'Bali': 'assets/images/dest-bali.png',
+            'Yogyakarta': 'assets/images/dest-jogja.png',
+            'Bromo': 'assets/images/foto1.jpg',
+            'Komodo': 'assets/images/foto3.jpg',
+            'Raja Ampat': 'assets/images/foto5.jpg',
+            'Labuan Bajo': 'assets/images/dest-labuanbajo.png',
+            'Danau Toba': 'assets/images/dest-toba.png',
+            'Nusa Penida': 'assets/images/dest-nusapenida.png'
         };
 
         const basePrice = prices[paket] || 7500000;
         const subtotal = basePrice * pax;
-        let appliedPromo = 'FLASHSALE'; // Default promo
+        let appliedPromo = ''; // No default promo
         let currentTotal = 0;
         let currentDp = 0;
 
         const availablePromos = {
             'TRAVEL10': { type: 'percent', value: 0.10, desc: 'Diskon 10%' },
             'HEMAT500': { type: 'fixed', value: 500000, desc: 'Diskon Rp 500.000' },
-            'FLASHSALE': { type: 'percent', value: 0.15, desc: 'Flash Sale 15%' }
+            'FLASHSALE': { type: 'percent', value: 0.15, desc: 'Flash Sale 15%' },
+            'WELCOME20': { type: 'percent', value: 0.20, desc: 'Pengguna Baru 20%' },
+            'MERDEKA45': { type: 'percent', value: 0.45, desc: 'Promo Merdeka 45%' },
+            'SUPERDEAL': { type: 'fixed', value: 1000000, desc: 'Diskon Spesial 1 Jt' }
         };
 
         function formatRp(num) {

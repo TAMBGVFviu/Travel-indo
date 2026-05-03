@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         .page-hero { background: linear-gradient(135deg,#0f0f1a 0%,#16213e 60%,#1a1a3e 100%); padding: calc(var(--nav-h) + 4rem) 0 5rem; text-align: center; position: relative; overflow: hidden; }
         .page-hero::before { content:''; position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(255,107,53,.15) 0%,transparent 70%); top:-100px; left:50%; transform:translateX(-50%); }
@@ -100,7 +100,7 @@
             <div class="team-full-grid">
                 <div class="team-card-ext reveal">
                     <div class="tc-img">
-                        <img src="team1.png" alt="John Doe">
+                        <img src="assets/images/team1.png" alt="John Doe">
                         <div class="tc-overlay">
                             <p class="tc-bio">Travel expert dengan 10 tahun pengalaman memandu wisatawan ke destinasi terpencil Indonesia.</p>
                             <div class="tc-soc">
@@ -123,7 +123,7 @@
                 </div>
                 <div class="team-card-ext reveal">
                     <div class="tc-img">
-                        <img src="team2.png" alt="John Brown">
+                        <img src="assets/images/team2.png" alt="John Brown">
                         <div class="tc-overlay">
                             <p class="tc-bio">Tour manager berpengalaman yang mengkoordinasikan lebih dari 200 tur sukses per tahun.</p>
                             <div class="tc-soc">
@@ -145,7 +145,7 @@
                 </div>
                 <div class="team-card-ext reveal">
                     <div class="tc-img">
-                        <img src="team3.png" alt="Michaell">
+                        <img src="assets/images/team3.png" alt="Michaell">
                         <div class="tc-overlay">
                             <p class="tc-bio">Cultural specialist yang memahami adat dan tradisi lebih dari 50 suku di Indonesia.</p>
                             <div class="tc-soc">
@@ -167,7 +167,7 @@
                 </div>
                 <div class="team-card-ext reveal">
                     <div class="tc-img">
-                        <img src="team4.png" alt="Sari Dewi">
+                        <img src="assets/images/team4.png" alt="Sari Dewi">
                         <div class="tc-overlay">
                             <p class="tc-bio">Customer success specialist yang memastikan setiap wisatawan mendapat pengalaman terbaik.</p>
                             <div class="tc-soc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div>
@@ -182,7 +182,7 @@
                 </div>
                 <div class="team-card-ext reveal">
                     <div class="tc-img">
-                        <img src="team5.png" alt="Budi Santoso">
+                        <img src="assets/images/team5.png" alt="Budi Santoso">
                         <div class="tc-overlay">
                             <p class="tc-bio">Fotografer profesional yang mengabadikan setiap momen indah perjalanan wisatawan.</p>
                             <div class="tc-soc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div>
@@ -197,7 +197,7 @@
                 </div>
                 <div class="team-card-ext reveal">
                     <div class="tc-img">
-                        <img src="team6.png" alt="Anisa Rahman">
+                        <img src="assets/images/team6.png" alt="Anisa Rahman">
                         <div class="tc-overlay">
                             <p class="tc-bio">Finance & operations manager yang memastikan transparansi dan efisiensi operasional.</p>
                             <div class="tc-soc"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div>
@@ -254,6 +254,6 @@
     </footer>
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
 </body>
 </html>

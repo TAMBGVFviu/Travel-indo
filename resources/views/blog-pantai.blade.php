@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         .article-hero { position:relative; height:500px; overflow:hidden; margin-top:var(--nav-h); }
         .article-hero img { width:100%; height:100%; object-fit:cover; }
@@ -73,7 +73,7 @@
     </nav>
 
     <div class="article-hero">
-        <img src="foto5.jpg" alt="Pantai tersembunyi Indonesia">
+        <img src="assets/images/foto5.jpg" alt="Pantai tersembunyi Indonesia">
         <div class="article-hero-overlay">
             <div class="article-hero-content">
                 <span class="article-cat">Wisata · 6 menit baca</span>
@@ -94,8 +94,8 @@
                 <p>Indonesia memiliki lebih dari 17.000 pulau dengan total garis pantai sepanjang 108.000 km — terpanjang kedua di dunia setelah Kanada. Di balik pantai-pantai populer seperti Kuta dan Senggigi, tersembunyi ratusan surga kecil yang masih perawan dan belum tersentuh wisata massal.</p>
 
                 <div class="pantai-grid">
-                    <div class="pantai-card"><img src="foto2.jpg" alt="Pantai Tanjung Bloam"><div class="pantai-label">🏖️ Tanjung Bloam, Lombok</div></div>
-                    <div class="pantai-card"><img src="foto8.jpg" alt="Pantai Pink Komodo"><div class="pantai-label">🩷 Pink Beach, Komodo</div></div>
+                    <div class="pantai-card"><img src="assets/images/foto2.jpg" alt="Pantai Tanjung Bloam"><div class="pantai-label">🏖️ Tanjung Bloam, Lombok</div></div>
+                    <div class="pantai-card"><img src="assets/images/foto8.jpg" alt="Pantai Pink Komodo"><div class="pantai-label">🩷 Pink Beach, Komodo</div></div>
                 </div>
 
                 <h2>10 Pantai Tersembunyi Terbaik</h2>
@@ -162,7 +162,7 @@
                     </li>
                 </ul>
 
-                <img src="foto5.jpg" alt="Keindahan pantai tersembunyi Indonesia">
+                <img src="assets/images/foto5.jpg" alt="Keindahan pantai tersembunyi Indonesia">
 
                 <div class="tip-box">
                     <strong> Penting:</strong> Banyak pantai tersembunyi ini memerlukan perjalanan ekstra dan kondisi fisik yang baik. Selalu bawa bekal air minum, sunscreen, dan beritahu seseorang rencana perjalanan Anda. Jaga kebersihan — bawa kembali sampah Anda.
@@ -187,9 +187,9 @@
                 <div class="sidebar-card">
                     <h4>Artikel Terkait</h4>
                     <ul class="related-list">
-                        <li><a href="blog-bromo.html"><img src="blog1.jpg" alt="Bromo" class="related-thumb"><div class="related-info"><span>Alam · Februari 2025</span><p>Kondisi Terkini Gunung Bromo</p></div></a></li>
-                        <li><a href="blog-jogja.html"><img src="blog2.jpg" alt="Jogja" class="related-thumb"><div class="related-info"><span>Budaya · Januari 2025</span><p>Pesona Yogyakarta: Kota Budaya</p></div></a></li>
-                        <li><a href="blog.html"><img src="foto4.jpg" alt="Raja Ampat" class="related-thumb"><div class="related-info"><span>Alam · September 2024</span><p>Raja Ampat: Surga Bawah Laut</p></div></a></li>
+                        <li><a href="blog-bromo.html"><img src="assets/images/blog1.jpg" alt="Bromo" class="related-thumb"><div class="related-info"><span>Alam · Februari 2025</span><p>Kondisi Terkini Gunung Bromo</p></div></a></li>
+                        <li><a href="blog-jogja.html"><img src="assets/images/blog2.jpg" alt="Jogja" class="related-thumb"><div class="related-info"><span>Budaya · Januari 2025</span><p>Pesona Yogyakarta: Kota Budaya</p></div></a></li>
+                        <li><a href="blog.html"><img src="assets/images/foto4.jpg" alt="Raja Ampat" class="related-thumb"><div class="related-info"><span>Alam · September 2024</span><p>Raja Ampat: Surga Bawah Laut</p></div></a></li>
                     </ul>
                 </div>
                 <div class="sidebar-cta">
@@ -221,6 +221,6 @@
     </footer>
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
 </body>
 </html>

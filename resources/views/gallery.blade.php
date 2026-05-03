@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         /* ── Page Hero ── */
         .page-hero {
@@ -258,8 +258,8 @@
                      data-best-time="April – Oktober"
                      data-highlight="Lautan Pasir, Kawah, Sunrise"
                      data-altitude="2.329 mdpl"
-                     data-img="bromo.jpg">
-                    <img src="bromo.jpg" alt="Gunung Bromo" loading="lazy">
+                     data-img="assets/images/bromo.jpg">
+                    <img src="assets/images/bromo.jpg" alt="Gunung Bromo" loading="lazy">
                     <div class="gal-label"><i class="fas fa-mountain"></i> Gunung Bromo · Jawa Timur</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -272,8 +272,8 @@
                      data-best-time="Mei – September"
                      data-highlight="Surfing, Sunset, Kuliner Tepi Pantai"
                      data-altitude="0 mdpl (Tepi Laut)"
-                     data-img="foto2.jpg">
-                    <img src="foto2.jpg" alt="Pantai Bali" loading="lazy">
+                     data-img="assets/images/foto2.jpg">
+                    <img src="assets/images/foto2.jpg" alt="Pantai Bali" loading="lazy">
                     <div class="gal-label"><i class="fas fa-umbrella-beach"></i> Pantai Kuta · Bali</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -286,8 +286,8 @@
                      data-best-time="Mei – Oktober"
                      data-highlight="Arsitektur Hindu, Relief Ramayana, Sunset"
                      data-altitude="154 mdpl"
-                     data-img="prambanan.jpg">
-                    <img src="prambanan.jpg" alt="Prambanan" loading="lazy">
+                     data-img="assets/images/prambanan.jpg">
+                    <img src="assets/images/prambanan.jpg" alt="Prambanan" loading="lazy">
                     <div class="gal-label"><i class="fas fa-landmark"></i> Candi Prambanan · Yogyakarta</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -314,8 +314,8 @@
                      data-best-time="Oktober – April"
                      data-highlight="Diving, Snorkeling, Island Hopping"
                      data-altitude="0 mdpl (Kepulauan)"
-                     data-img="foto5.jpg">
-                    <img src="foto5.jpg" alt="Raja Ampat" loading="lazy">
+                     data-img="assets/images/foto5.jpg">
+                    <img src="assets/images/foto5.jpg" alt="Raja Ampat" loading="lazy">
                     <div class="gal-label"><i class="fas fa-water"></i> Raja Ampat · Papua Barat</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -328,8 +328,8 @@
                      data-best-time="Sepanjang Tahun"
                      data-highlight="Seni Pertunjukan, Budaya Hindu-Bali, Sunset"
                      data-altitude="95 mdpl (Tebing Uluwatu)"
-                     data-img="tarikecak.jpeg">
-                    <img src="tarikecak.jpeg" alt="Tari Bali" loading="lazy">
+                     data-img="assets/images/tarikecak.jpeg">
+                    <img src="assets/images/tarikecak.jpeg" alt="Tari Bali" loading="lazy">
                     <div class="gal-label"><i class="fas fa-music"></i> Tari Kecak · Bali</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -342,8 +342,8 @@
                      data-best-time="April – Desember"
                      data-highlight="Komodo Dragon, Pink Beach, Diving"
                      data-altitude="0–735 mdpl"
-                     data-img="foto7.jpg">
-                    <img src="foto7.jpg" alt="Komodo" loading="lazy">
+                     data-img="assets/images/foto7.jpg">
+                    <img src="assets/images/foto7.jpg" alt="Komodo" loading="lazy">
                     <div class="gal-label"><i class="fas fa-dragon"></i> Pulau Komodo · NTT</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -356,8 +356,8 @@
                      data-best-time="Mei – Oktober"
                      data-highlight="Snorkeling, Penyu Laut, Sunset Bar"
                      data-altitude="0 mdpl (Pulau Kecil)"
-                     data-img="foto8.jpg">
-                    <img src="foto8.jpg" alt="Lombok" loading="lazy">
+                     data-img="assets/images/foto8.jpg">
+                    <img src="assets/images/foto8.jpg" alt="Lombok" loading="lazy">
                     <div class="gal-label"><i class="fas fa-umbrella-beach"></i> Gili Air · Lombok</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -370,8 +370,8 @@
                      data-best-time="Tersedia Sepanjang Tahun"
                      data-highlight="Sate Ayam, Sate Kambing, Bumbu Kacang"
                      data-altitude="— (Kuliner Khas)"
-                     data-img="satemadura.jpg">
-                    <img src="satemadura.jpg" alt="Kuliner Lokal" loading="lazy">
+                     data-img="assets/images/satemadura.jpg">
+                    <img src="assets/images/satemadura.jpg" alt="Kuliner Lokal" loading="lazy">
                     <div class="gal-label"><i class="fas fa-utensils"></i> Sate Madura · Jawa Timur</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -384,8 +384,8 @@
                      data-best-time="Sepanjang Tahun"
                      data-highlight="Workshop Batik, Galeri Seni, Kain Tradisional"
                      data-altitude="113 mdpl"
-                     data-img="batik.jpg">
-                    <img src="batik.jpg" alt="Batik Yogyakarta" loading="lazy">
+                     data-img="assets/images/batik.jpg">
+                    <img src="assets/images/batik.jpg" alt="Batik Yogyakarta" loading="lazy">
                     <div class="gal-label"><i class="fas fa-palette"></i> Batik Yogyakarta</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -398,8 +398,8 @@
                      data-best-time="Mei – September"
                      data-highlight="Danau Supervolcano, Pulau Samosir, Budaya Batak"
                      data-altitude="905 mdpl"
-                     data-img="foto4.jpg">
-                    <img src="foto4.jpg" alt="Danau Toba" loading="lazy">
+                     data-img="assets/images/foto4.jpg">
+                    <img src="assets/images/foto4.jpg" alt="Danau Toba" loading="lazy">
                     <div class="gal-label"><i class="fas fa-water"></i> Danau Toba · Sumatera Utara</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -412,8 +412,8 @@
                      data-best-time="Juni – Agustus"
                      data-highlight="Batu Granit, Snorkeling, Wisata Keluarga"
                      data-altitude="0 mdpl (Tepi Laut)"
-                     data-img="foto5.jpg">
-                    <img src="foto5.jpg" alt="Belitung" loading="lazy">
+                     data-img="assets/images/foto5.jpg">
+                    <img src="assets/images/foto5.jpg" alt="Belitung" loading="lazy">
                     <div class="gal-label"><i class="fas fa-sun"></i> Pantai Tanjung Tinggi · Belitung</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -426,8 +426,8 @@
                      data-best-time="Tersedia 24 Jam"
                      data-highlight="Nasi Goreng Kampung, Seafood, Special"
                      data-altitude="— (Kuliner Nasional)"
-                     data-img="nasigoreng.jpg">
-                    <img src="nasigoreng.jpg" alt="Nasi Goreng" loading="lazy">
+                     data-img="assets/images/nasigoreng.jpg">
+                    <img src="assets/images/nasigoreng.jpg" alt="Nasi Goreng" loading="lazy">
                     <div class="gal-label"><i class="fas fa-utensils"></i> Nasi Goreng · Jakarta</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -440,8 +440,8 @@
                      data-best-time="Sepanjang Tahun"
                      data-highlight="Dalang, Gamelan, Filosofi Jawa"
                      data-altitude="98 mdpl"
-                     data-img="wayangkulit.jpg">
-                    <img src="wayangkulit.jpg" alt="Wayang" loading="lazy">
+                     data-img="assets/images/wayangkulit.jpg">
+                    <img src="assets/images/wayangkulit.jpg" alt="Wayang" loading="lazy">
                     <div class="gal-label"><i class="fas fa-theater-masks"></i> Wayang Kulit · Solo</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -454,8 +454,8 @@
                      data-best-time="Sepanjang Tahun"
                      data-highlight="Foto Sunrise, Swing, Trekking Sawah"
                      data-altitude="600 mdpl"
-                     data-img="ubud.jpeg">
-                    <img src="ubud.jpeg" alt="Sawah Ubud" loading="lazy">
+                     data-img="assets/images/ubud.jpeg">
+                    <img src="assets/images/ubud.jpeg" alt="Sawah Ubud" loading="lazy">
                     <div class="gal-label"><i class="fas fa-seedling"></i> Tegalalang · Ubud, Bali</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -468,8 +468,8 @@
                      data-best-time="Tersedia Sepanjang Tahun"
                      data-highlight="Rendang Sapi, Rendang Ayam, Rumah Makan Padang"
                      data-altitude="— (Kuliner Sumatera Barat)"
-                     data-img="rendang.jpg">
-                    <img src="rendang.jpg" alt="Rendang" loading="lazy">
+                     data-img="assets/images/rendang.jpg">
+                    <img src="assets/images/rendang.jpg" alt="Rendang" loading="lazy">
                     <div class="gal-label"><i class="fas fa-fire"></i> Rendang · Padang, Sumatera</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -553,7 +553,7 @@
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
     <script>
     // ── Animate gallery items on scroll ──
     const observer = new IntersectionObserver((entries) => {

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="travel.css">
+    <link rel="stylesheet" href="assets/css/travel.css">
     <style>
         .article-hero { position:relative; height:500px; overflow:hidden; margin-top:var(--nav-h); }
         .article-hero img { width:100%; height:100%; object-fit:cover; }
@@ -66,7 +66,7 @@
     </nav>
 
     <div class="article-hero">
-        <img src="blog1.jpg" alt="Gunung Bromo saat matahari terbit">
+        <img src="assets/images/blog1.jpg" alt="Gunung Bromo saat matahari terbit">
         <div class="article-hero-overlay">
             <div class="article-hero-content">
                 <span class="article-cat">Alam · 5 menit baca</span>
@@ -93,7 +93,7 @@
                 <h2>Mengapa Bromo Tetap Memukau?</h2>
                 <p>Pemandangan matahari terbit dari Penanjakan 1 atau kawasan Bukit Seruni Point sering disebut sebagai salah satu yang terbaik di Asia Tenggara. Saat fajar, langit berubah jingga keemasan dengan latar kawah yang mengepulkan asap tipis — sebuah pemandangan yang sulit dilupakan.</p>
                 <p>Di tahun 2025, infrastruktur wisata Bromo semakin membaik. Akses jalan diperbaiki, area parkir diperluas, dan tersedia jeep sewa resmi dengan standar keamanan yang lebih ketat.</p>
-                <img src="foto4.jpg" alt="Pemandangan Bromo dari Penanjakan">
+                <img src="assets/images/foto4.jpg" alt="Pemandangan Bromo dari Penanjakan">
 
                 <h2>Waktu Terbaik Berkunjung</h2>
                 <p>Musim terbaik mengunjungi Bromo adalah <strong>April–Oktober (musim kemarau)</strong> saat langit cerah dan visibility tinggi. Hindari Desember–Februari karena hujan lebat dapat membuat jalur licin dan pemandangan tertutup kabut tebal.</p>
@@ -139,15 +139,15 @@
                     <h4>Artikel Terkait</h4>
                     <ul class="related-list">
                         <li><a href="blog-jogja.html">
-                            <img src="blog2.jpg" alt="Jogja" class="related-thumb">
+                            <img src="assets/images/blog2.jpg" alt="Jogja" class="related-thumb">
                             <div class="related-info"><span>Budaya · Januari 2025</span><p>Pesona Yogyakarta: Kota Budaya yang Tak Lekang</p></div>
                         </a></li>
                         <li><a href="blog-pantai.html">
-                            <img src="foto5.jpg" alt="Pantai" class="related-thumb">
+                            <img src="assets/images/foto5.jpg" alt="Pantai" class="related-thumb">
                             <div class="related-info"><span>Wisata · Desember 2024</span><p>10 Pantai Tersembunyi di Indonesia</p></div>
                         </a></li>
                         <li><a href="blog.html">
-                            <img src="foto4.jpg" alt="Raja Ampat" class="related-thumb">
+                            <img src="assets/images/foto4.jpg" alt="Raja Ampat" class="related-thumb">
                             <div class="related-info"><span>Alam · September 2024</span><p>Raja Ampat: Surga Bawah Laut</p></div>
                         </a></li>
                     </ul>
@@ -182,6 +182,6 @@
     </footer>
     <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="shared.js"></script>
+    <script src="assets/js/shared.js"></script>
 </body>
 </html>
