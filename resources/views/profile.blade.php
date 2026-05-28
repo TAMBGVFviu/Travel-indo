@@ -729,7 +729,7 @@
                             <h3><i class="fas fa-history"></i> Riwayat Booking</h3>
                         </div>
                         <div class="history-item">
-                            <img src="assets/images/dest-bali.png" alt="Bali" class="history-thumb">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg" alt="Bali" class="history-thumb">
                             <div class="history-info">
                                 <h5>Bali — Paket Premium</h5>
                                 <span><i class="fas fa-calendar"></i> 15 Apr 2026 · 5D4N · 2 Orang</span>
@@ -738,7 +738,7 @@
                             <span class="history-status status-confirmed">Dikonfirmasi</span>
                         </div>
                         <div class="history-item">
-                            <img src="assets/images/dest-jogja.png" alt="Yogyakarta" class="history-thumb">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg" alt="Yogyakarta" class="history-thumb">
                             <div class="history-info">
                                 <h5>Yogyakarta — Paket Standar</h5>
                                 <span><i class="fas fa-calendar"></i> 20 Mei 2026 · 4D3N · 3 Orang</span>
@@ -747,7 +747,7 @@
                             <span class="history-status status-pending">Menunggu DP</span>
                         </div>
                         <div class="history-item">
-                            <img src="assets/images/foto1.jpg" alt="Bromo" class="history-thumb">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Bromo" class="history-thumb">
                             <div class="history-info">
                                 <h5>Gunung Bromo — Paket Hemat</h5>
                                 <span><i class="fas fa-calendar"></i> 10 Jan 2026 · 3D2N · 1 Orang</span>

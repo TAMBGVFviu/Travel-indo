@@ -66,7 +66,7 @@
     </nav>
 
     <div class="article-hero">
-        <img src="assets/images/blog1.jpg" alt="Gunung Bromo saat matahari terbit">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Gunung Bromo saat matahari terbit">
         <div class="article-hero-overlay">
             <div class="article-hero-content">
                 <span class="article-cat">Alam · 5 menit baca</span>
@@ -93,7 +93,7 @@
                 <h2>Mengapa Bromo Tetap Memukau?</h2>
                 <p>Pemandangan matahari terbit dari Penanjakan 1 atau kawasan Bukit Seruni Point sering disebut sebagai salah satu yang terbaik di Asia Tenggara. Saat fajar, langit berubah jingga keemasan dengan latar kawah yang mengepulkan asap tipis — sebuah pemandangan yang sulit dilupakan.</p>
                 <p>Di tahun 2025, infrastruktur wisata Bromo semakin membaik. Akses jalan diperbaiki, area parkir diperluas, dan tersedia jeep sewa resmi dengan standar keamanan yang lebih ketat.</p>
-                <img src="assets/images/foto4.jpg" alt="Pemandangan Bromo dari Penanjakan">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Pemandangan Bromo dari Penanjakan">
 
                 <h2>Waktu Terbaik Berkunjung</h2>
                 <p>Musim terbaik mengunjungi Bromo adalah <strong>April–Oktober (musim kemarau)</strong> saat langit cerah dan visibility tinggi. Hindari Desember–Februari karena hujan lebat dapat membuat jalur licin dan pemandangan tertutup kabut tebal.</p>
@@ -139,15 +139,15 @@
                     <h4>Artikel Terkait</h4>
                     <ul class="related-list">
                         <li><a href="blog-jogja.html">
-                            <img src="assets/images/blog2.jpg" alt="Jogja" class="related-thumb">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg" alt="Jogja" class="related-thumb">
                             <div class="related-info"><span>Budaya · Januari 2025</span><p>Pesona Yogyakarta: Kota Budaya yang Tak Lekang</p></div>
                         </a></li>
                         <li><a href="blog-pantai.html">
-                            <img src="assets/images/foto5.jpg" alt="Pantai" class="related-thumb">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Pantai" class="related-thumb">
                             <div class="related-info"><span>Wisata · Desember 2024</span><p>10 Pantai Tersembunyi di Indonesia</p></div>
                         </a></li>
                         <li><a href="blog.html">
-                            <img src="assets/images/foto4.jpg" alt="Raja Ampat" class="related-thumb">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Raja Ampat" class="related-thumb">
                             <div class="related-info"><span>Alam · September 2024</span><p>Raja Ampat: Surga Bawah Laut</p></div>
                         </a></li>
                     </ul>

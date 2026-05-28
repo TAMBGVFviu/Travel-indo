@@ -201,7 +201,7 @@
                     <a href="booking.html" class="btn-primary" style="margin-top:.5rem">Mulai Perjalanan Anda <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="story-img-wrap reveal">
-                    <img src="assets/images/foto1.jpg" alt="Tim TravelIndo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Tim TravelIndo">
                     <div class="story-badge">
                         <span class="b-num">10+</span>
                         <span class="b-txt">Tahun Melayani</span>

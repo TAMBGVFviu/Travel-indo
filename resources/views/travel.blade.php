@@ -58,7 +58,7 @@
     <div id="welcomePopup" class="popup-overlay">
         <div class="popup-content popup-welcome">
             <button class="popup-close" id="welcomeClose">&times;</button>
-            <div class="popup-img" style="background-image:url(assets/images/foto1.jpg)"></div>
+            <div class="popup-img" style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg)"></div>
             <div class="popup-body">
                 <span class="popup-badge">🌴 Selamat Datang!</span>
                 <h2>Siap Menjelajahi <span class="gradient-text">Indonesia?</span></h2>
@@ -224,10 +224,10 @@
                     </div>
                 </div>
                 <div class="about-image-grid reveal-right">
-                    <div class="about-img-card" style="background-image: url(assets/images/foto1.jpg)"></div>
-                    <div class="about-img-card tall" style="background-image: url(assets/images/foto2.jpg)"></div>
-                    <div class="about-img-card" style="background-image: url(assets/images/foto3.jpg)"></div>
-                    <div class="about-img-card" style="background-image: url(assets/images/foto4.jpg)"></div>
+                    <div class="about-img-card" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg)"></div>
+                    <div class="about-img-card tall" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg)"></div>
+                    <div class="about-img-card" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Komodo_Island_north_aerial.jpg/960px-Komodo_Island_north_aerial.jpg)"></div>
+                    <div class="about-img-card" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg)"></div>
                 </div>
             </div>
         </div>
@@ -295,14 +295,14 @@
             </div>
         </div>
         <div class="gallery-masonry reveal">
-            <div class="gallery-item"><img src="assets/images/foto1.jpg" alt="Destinasi 1" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item tall"><img src="assets/images/foto2.jpg" alt="Destinasi 2" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="assets/images/foto3.jpg" alt="Destinasi 3" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="assets/images/foto4.jpg" alt="Destinasi 4" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item wide"><img src="assets/images/foto5.jpg" alt="Destinasi 5" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="assets/images/foto6.jpg" alt="Destinasi 6" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="assets/images/foto7.jpg" alt="Destinasi 7" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
-            <div class="gallery-item"><img src="assets/images/foto8.jpg" alt="Destinasi 8" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Destinasi 1" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item tall"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg" alt="Destinasi 2" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Komodo_Island_north_aerial.jpg/960px-Komodo_Island_north_aerial.jpg" alt="Destinasi 3" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg" alt="Destinasi 4" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item wide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Destinasi 5" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Wakatobi_beach_2006.jpg/960px-Wakatobi_beach_2006.jpg" alt="Destinasi 6" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Camping_above_the_clouds_at_Rinjani.jpg/960px-Camping_above_the_clouds_at_Rinjani.jpg" alt="Destinasi 7" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
+            <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Destinasi 8" loading="lazy"><div class="gallery-overlay"><span>Explore</span></div></div>
         </div>
     </section>
 
@@ -458,7 +458,7 @@
             </div>
             <div class="blog-grid">
                 <article class="blog-card reveal">
-                    <div class="blog-img" style="background-image: url(assets/images/blog1.jpg)">
+                    <div class="blog-img" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg)">
                         <span class="blog-cat">Alam</span>
                     </div>
                     <div class="blog-body">
@@ -472,7 +472,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal">
-                    <div class="blog-img" style="background-image: url(assets/images/blog2.jpg)">
+                    <div class="blog-img" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg)">
                         <span class="blog-cat">Budaya</span>
                     </div>
                     <div class="blog-body">
@@ -486,7 +486,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal">
-                    <div class="blog-img" style="background-image: url(assets/images/foto5.jpg)">
+                    <div class="blog-img" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg)">
                         <span class="blog-cat">Wisata</span>
                     </div>
                     <div class="blog-body">

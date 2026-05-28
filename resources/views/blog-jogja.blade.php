@@ -61,7 +61,7 @@
     </nav>
 
     <div class="article-hero">
-        <img src="assets/images/blog2.jpg" alt="Keraton Yogyakarta">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg" alt="Keraton Yogyakarta">
         <div class="article-hero-overlay">
             <div class="article-hero-content">
                 <span class="article-cat">Budaya · 7 menit baca</span>
@@ -91,7 +91,7 @@
                 <h2>Batik: Identitas Jogja yang Mendunia</h2>
                 <p>UNESCO menetapkan batik Indonesia sebagai Warisan Budaya Takbenda pada 2009, dan Jogja adalah salah satu pusat batik terbesar di Indonesia. Motif-motif seperti Parang, Truntum, dan Kawung bukan sekadar corak kain — melainkan filosofi hidup yang penuh makna.</p>
                 <p>Kampung Batik Giriloyo di Imogiri dan Jetis di Bantul adalah tempat terbaik untuk melihat langsung proses membatik tulis yang memerlukan kesabaran dan ketelitian tinggi. Banyak pengrajin yang membuka workshop untuk wisatawan.</p>
-                <img src="assets/images/foto3.jpg" alt="Proses membatik di Yogyakarta">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Batik_Trusmi_Cirebon_%2823%29.jpg/960px-Batik_Trusmi_Cirebon_%2823%29.jpg" alt="Proses membatik di Yogyakarta">
 
                 <h2>Destinasi Wajib di Yogyakarta</h2>
                 <ul>
@@ -132,9 +132,9 @@
                 <div class="sidebar-card">
                     <h4>Artikel Terkait</h4>
                     <ul class="related-list">
-                        <li><a href="blog-bromo.html"><img src="assets/images/blog1.jpg" alt="Bromo" class="related-thumb"><div class="related-info"><span>Alam · Februari 2025</span><p>Kondisi Terkini Gunung Bromo</p></div></a></li>
-                        <li><a href="blog-pantai.html"><img src="assets/images/foto5.jpg" alt="Pantai" class="related-thumb"><div class="related-info"><span>Wisata · Desember 2024</span><p>10 Pantai Tersembunyi di Indonesia</p></div></a></li>
-                        <li><a href="blog.html"><img src="assets/images/foto6.jpg" alt="Flores" class="related-thumb"><div class="related-info"><span>Wisata · Agustus 2024</span><p>Road Trip Flores: Labuan Bajo–Ende</p></div></a></li>
+                        <li><a href="blog-bromo.html"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Bromo" class="related-thumb"><div class="related-info"><span>Alam · Februari 2025</span><p>Kondisi Terkini Gunung Bromo</p></div></a></li>
+                        <li><a href="blog-pantai.html"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Pantai" class="related-thumb"><div class="related-info"><span>Wisata · Desember 2024</span><p>10 Pantai Tersembunyi di Indonesia</p></div></a></li>
+                        <li><a href="blog.html"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Wakatobi_beach_2006.jpg/960px-Wakatobi_beach_2006.jpg" alt="Flores" class="related-thumb"><div class="related-info"><span>Wisata · Agustus 2024</span><p>Road Trip Flores: Labuan Bajo–Ende</p></div></a></li>
                     </ul>
                 </div>
                 <div class="sidebar-cta">

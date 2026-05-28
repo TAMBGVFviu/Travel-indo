@@ -259,7 +259,7 @@
                      data-highlight="Lautan Pasir, Kawah, Sunrise"
                      data-altitude="2.329 mdpl"
                      data-img="assets/images/bromo.jpg">
-                    <img src="assets/images/bromo.jpg" alt="Gunung Bromo" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Gunung Bromo" loading="lazy">
                     <div class="gal-label"><i class="fas fa-mountain"></i> Gunung Bromo · Jawa Timur</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -273,7 +273,7 @@
                      data-highlight="Surfing, Sunset, Kuliner Tepi Pantai"
                      data-altitude="0 mdpl (Tepi Laut)"
                      data-img="assets/images/foto2.jpg">
-                    <img src="assets/images/foto2.jpg" alt="Pantai Bali" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Pantai Bali" loading="lazy">
                     <div class="gal-label"><i class="fas fa-umbrella-beach"></i> Pantai Kuta · Bali</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -287,7 +287,7 @@
                      data-highlight="Arsitektur Hindu, Relief Ramayana, Sunset"
                      data-altitude="154 mdpl"
                      data-img="assets/images/prambanan.jpg">
-                    <img src="assets/images/prambanan.jpg" alt="Prambanan" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg" alt="Prambanan" loading="lazy">
                     <div class="gal-label"><i class="fas fa-landmark"></i> Candi Prambanan · Yogyakarta</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -301,7 +301,7 @@
                      data-highlight="Orangutan, Hutan Primer, River Cruise"
                      data-altitude="50–500 mdpl"
                      data-img="hutan.jpeg">
-                    <img src="hutan.jpeg" alt="Alam Indonesia" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Alam Indonesia" loading="lazy">
                     <div class="gal-label"><i class="fas fa-leaf"></i> Hutan Tropis · Kalimantan</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -315,7 +315,7 @@
                      data-highlight="Diving, Snorkeling, Island Hopping"
                      data-altitude="0 mdpl (Kepulauan)"
                      data-img="assets/images/foto5.jpg">
-                    <img src="assets/images/foto5.jpg" alt="Raja Ampat" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Raja Ampat" loading="lazy">
                     <div class="gal-label"><i class="fas fa-water"></i> Raja Ampat · Papua Barat</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -329,7 +329,7 @@
                      data-highlight="Seni Pertunjukan, Budaya Hindu-Bali, Sunset"
                      data-altitude="95 mdpl (Tebing Uluwatu)"
                      data-img="assets/images/tarikecak.jpeg">
-                    <img src="assets/images/tarikecak.jpeg" alt="Tari Bali" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg" alt="Tari Bali" loading="lazy">
                     <div class="gal-label"><i class="fas fa-music"></i> Tari Kecak · Bali</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -343,7 +343,7 @@
                      data-highlight="Komodo Dragon, Pink Beach, Diving"
                      data-altitude="0–735 mdpl"
                      data-img="assets/images/foto7.jpg">
-                    <img src="assets/images/foto7.jpg" alt="Komodo" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Komodo_Island_north_aerial.jpg/960px-Komodo_Island_north_aerial.jpg" alt="Komodo" loading="lazy">
                     <div class="gal-label"><i class="fas fa-dragon"></i> Pulau Komodo · NTT</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -357,7 +357,7 @@
                      data-highlight="Snorkeling, Penyu Laut, Sunset Bar"
                      data-altitude="0 mdpl (Pulau Kecil)"
                      data-img="assets/images/foto8.jpg">
-                    <img src="assets/images/foto8.jpg" alt="Lombok" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Camping_above_the_clouds_at_Rinjani.jpg/960px-Camping_above_the_clouds_at_Rinjani.jpg" alt="Lombok" loading="lazy">
                     <div class="gal-label"><i class="fas fa-umbrella-beach"></i> Gili Air · Lombok</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -385,7 +385,7 @@
                      data-highlight="Workshop Batik, Galeri Seni, Kain Tradisional"
                      data-altitude="113 mdpl"
                      data-img="assets/images/batik.jpg">
-                    <img src="assets/images/batik.jpg" alt="Batik Yogyakarta" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Batik_Trusmi_Cirebon_%2823%29.jpg/960px-Batik_Trusmi_Cirebon_%2823%29.jpg" alt="Batik Yogyakarta" loading="lazy">
                     <div class="gal-label"><i class="fas fa-palette"></i> Batik Yogyakarta</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -399,7 +399,7 @@
                      data-highlight="Danau Supervolcano, Pulau Samosir, Budaya Batak"
                      data-altitude="905 mdpl"
                      data-img="assets/images/foto4.jpg">
-                    <img src="assets/images/foto4.jpg" alt="Danau Toba" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg" alt="Danau Toba" loading="lazy">
                     <div class="gal-label"><i class="fas fa-water"></i> Danau Toba · Sumatera Utara</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -413,7 +413,7 @@
                      data-highlight="Batu Granit, Snorkeling, Wisata Keluarga"
                      data-altitude="0 mdpl (Tepi Laut)"
                      data-img="assets/images/foto5.jpg">
-                    <img src="assets/images/foto5.jpg" alt="Belitung" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Belitung" loading="lazy">
                     <div class="gal-label"><i class="fas fa-sun"></i> Pantai Tanjung Tinggi · Belitung</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -427,7 +427,7 @@
                      data-highlight="Nasi Goreng Kampung, Seafood, Special"
                      data-altitude="— (Kuliner Nasional)"
                      data-img="assets/images/nasigoreng.jpg">
-                    <img src="assets/images/nasigoreng.jpg" alt="Nasi Goreng" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Nasi_Goreng_Kampung_%2811967588375%29.jpg/960px-Nasi_Goreng_Kampung_%2811967588375%29.jpg" alt="Nasi Goreng" loading="lazy">
                     <div class="gal-label"><i class="fas fa-utensils"></i> Nasi Goreng · Jakarta</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -441,7 +441,7 @@
                      data-highlight="Dalang, Gamelan, Filosofi Jawa"
                      data-altitude="98 mdpl"
                      data-img="assets/images/wayangkulit.jpg">
-                    <img src="assets/images/wayangkulit.jpg" alt="Wayang" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Wayang_sejarah.jpg" alt="Wayang" loading="lazy">
                     <div class="gal-label"><i class="fas fa-theater-masks"></i> Wayang Kulit · Solo</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -455,7 +455,7 @@
                      data-highlight="Foto Sunrise, Swing, Trekking Sawah"
                      data-altitude="600 mdpl"
                      data-img="assets/images/ubud.jpeg">
-                    <img src="assets/images/ubud.jpeg" alt="Sawah Ubud" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ubud_%2849818456887%29.jpg/960px-Ubud_%2849818456887%29.jpg" alt="Sawah Ubud" loading="lazy">
                     <div class="gal-label"><i class="fas fa-seedling"></i> Tegalalang · Ubud, Bali</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>
@@ -469,7 +469,7 @@
                      data-highlight="Rendang Sapi, Rendang Ayam, Rumah Makan Padang"
                      data-altitude="— (Kuliner Sumatera Barat)"
                      data-img="assets/images/rendang.jpg">
-                    <img src="assets/images/rendang.jpg" alt="Rendang" loading="lazy">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Rendang_daging_sapi_asli_Padang.JPG/960px-Rendang_daging_sapi_asli_Padang.JPG" alt="Rendang" loading="lazy">
                     <div class="gal-label"><i class="fas fa-fire"></i> Rendang · Padang, Sumatera</div>
                     <div class="gal-badge">LIHAT INFO</div>
                 </div>

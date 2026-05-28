@@ -35,7 +35,7 @@
 
         /* Featured */
         .featured-article { display:grid; grid-template-columns:1.2fr 1fr; gap:0; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-xl); margin-bottom:3.5rem; }
-        .feat-img { background:url(assets/images/bromo.jpg) center/cover no-repeat; min-height:380px; position:relative; }
+        .feat-img { background:url(https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg) center/cover no-repeat; min-height:380px; position:relative; }
         .feat-body { background:var(--white); padding:2.5rem; display:flex; flex-direction:column; justify-content:center; }
         .feat-badge { display:inline-block; background:var(--gradient); color:var(--white); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:.3rem .8rem; border-radius:var(--radius-full); margin-bottom:1.2rem; }
         .feat-body h2 { font-family:var(--font-display); font-size:clamp(1.4rem,2.5vw,2rem); line-height:1.3; margin-bottom:1rem; }
@@ -122,7 +122,7 @@
             <!-- ARTICLE GRID -->
             <div class="blog-full-grid">
                 <article class="blog-card reveal" data-blogcat="budaya">
-                    <div class="blog-img" style="background-image:url(assets/images/prambanan.jpg)">
+                    <div class="blog-img" style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg)">
                         <span class="blog-cat">Budaya</span>
                     </div>
                     <div class="blog-body">
@@ -136,7 +136,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="wisata">
-                    <div class="blog-img" style="background-image:url(assets/images/foto8.jpg)">
+                    <div class="blog-img" style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg)">
                         <span class="blog-cat">Wisata</span>
                     </div>
                     <div class="blog-body">
@@ -164,7 +164,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="kuliner">
-                    <div class="blog-img" style="background-image:url(assets/images/nasigoreng.jpg)">
+                    <div class="blog-img" style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Nasi_Goreng_Kampung_%2811967588375%29.jpg/960px-Nasi_Goreng_Kampung_%2811967588375%29.jpg)">
                         <span class="blog-cat">Kuliner</span>
                     </div>
                     <div class="blog-body">
@@ -178,7 +178,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="alam">
-                    <div class="blog-img" style="background-image:url(assets/images/foto5.jpg)">
+                    <div class="blog-img" style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg)">
                         <span class="blog-cat">Alam</span>
                     </div>
                     <div class="blog-body">
@@ -192,7 +192,7 @@
                     </div>
                 </article>
                 <article class="blog-card reveal" data-blogcat="wisata">
-                    <div class="blog-img" style="background-image:url(assets/images/dest-labuanbajo.png)">
+                    <div class="blog-img" style="background-image:url(https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg)">
                         <span class="blog-cat">Wisata</span>
                     </div>
                     <div class="blog-body">

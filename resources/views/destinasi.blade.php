@@ -239,7 +239,7 @@
                 <!-- BALI (Featured) -->
                 <div class="dest-card dest-featured reveal" data-cat="pantai alam budaya" data-dest="Bali">
                     <div class="dest-card-img">
-                        <img src="assets/images/dest-bali.png" alt="Bali" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg" alt="Bali" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Bali, Indonesia</span>
                         </div>
@@ -273,7 +273,7 @@
                 <!-- YOGYAKARTA -->
                 <div class="dest-card reveal" data-cat="budaya" data-dest="Yogyakarta">
                     <div class="dest-card-img">
-                        <img src="assets/images/dest-jogja.png" alt="Yogyakarta" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg" alt="Yogyakarta" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Yogyakarta, Jawa Tengah</span>
                         </div>
@@ -306,7 +306,7 @@
                 <!-- BROMO -->
                 <div class="dest-card reveal" data-cat="gunung alam" data-dest="Bromo">
                     <div class="dest-card-img">
-                        <img src="assets/images/foto1.jpg" alt="Gunung Bromo" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg" alt="Gunung Bromo" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Jawa Timur</span>
                         </div>
@@ -339,7 +339,7 @@
                 <!-- RAJA AMPAT -->
                 <div class="dest-card reveal" data-cat="pulau pantai alam" data-dest="Raja Ampat">
                     <div class="dest-card-img">
-                        <img src="assets/images/foto5.jpg" alt="Raja Ampat" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg" alt="Raja Ampat" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Papua Barat</span>
                         </div>
@@ -372,7 +372,7 @@
                 <!-- KOMODO -->
                 <div class="dest-card reveal" data-cat="pulau alam" data-dest="Komodo">
                     <div class="dest-card-img">
-                        <img src="assets/images/foto3.jpg" alt="Komodo" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Komodo_Island_north_aerial.jpg/960px-Komodo_Island_north_aerial.jpg" alt="Komodo" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Nusa Tenggara Timur</span>
                         </div>
@@ -405,7 +405,7 @@
                 <!-- DANAU TOBA -->
                 <div class="dest-card reveal" data-cat="alam" data-dest="Danau Toba">
                     <div class="dest-card-img">
-                        <img src="assets/images/dest-toba.png" alt="Danau Toba" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg" alt="Danau Toba" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Sumatera Utara</span>
                         </div>
@@ -438,7 +438,7 @@
                 <!-- LABUAN BAJO -->
                 <div class="dest-card reveal" data-cat="pulau pantai" data-dest="Labuan Bajo">
                     <div class="dest-card-img">
-                        <img src="assets/images/dest-labuanbajo.png" alt="Labuan Bajo" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg" alt="Labuan Bajo" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Flores, NTT</span>
                         </div>
@@ -471,7 +471,7 @@
                 <!-- NUSA PENIDA -->
                 <div class="dest-card reveal" data-cat="pantai pulau" data-dest="Nusa Penida">
                     <div class="dest-card-img">
-                        <img src="assets/images/dest-nusapenida.png" alt="Nusa Penida" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg" alt="Nusa Penida" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Bali, Indonesia</span>
                         </div>
@@ -504,7 +504,7 @@
                 <!-- LOMBOK -->
                 <div class="dest-card reveal" data-cat="gunung pantai alam" data-dest="Lombok">
                     <div class="dest-card-img">
-                        <img src="assets/images/foto7.jpg" alt="Lombok" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Camping_above_the_clouds_at_Rinjani.jpg/960px-Camping_above_the_clouds_at_Rinjani.jpg" alt="Lombok" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Nusa Tenggara Barat</span>
                         </div>
@@ -537,7 +537,7 @@
                 <!-- WAKATOBI -->
                 <div class="dest-card reveal" data-cat="pulau pantai alam" data-dest="Wakatobi">
                     <div class="dest-card-img">
-                        <img src="assets/images/foto6.jpg" alt="Wakatobi" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Wakatobi_beach_2006.jpg/960px-Wakatobi_beach_2006.jpg" alt="Wakatobi" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Sulawesi Tenggara</span>
                         </div>
@@ -569,7 +569,7 @@
                 <!-- DERAWAN -->
                 <div class="dest-card reveal" data-cat="pulau pantai" data-dest="Derawan">
                     <div class="dest-card-img">
-                        <img src="assets/images/foto4.jpg" alt="Derawan" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Derawan_Island_East_Kalimantan.jpg/960px-Derawan_Island_East_Kalimantan.jpg" alt="Derawan" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Kalimantan Timur</span>
                         </div>
@@ -601,7 +601,7 @@
                 <!-- TORAJA -->
                 <div class="dest-card reveal" data-cat="budaya alam" data-dest="Toraja">
                     <div class="dest-card-img">
-                        <img src="assets/images/foto8.jpg" alt="Toraja" loading="lazy">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Ke%27te%27_Kesu%27_1.jpg/960px-Ke%27te%27_Kesu%27_1.jpg" alt="Toraja" loading="lazy">
                         <div class="dest-card-overlay">
                             <span class="dest-location"><i class="fas fa-map-marker-alt"></i> Sulawesi Selatan</span>
                         </div>

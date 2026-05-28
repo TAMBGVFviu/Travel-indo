@@ -540,7 +540,7 @@
                     <div class="summary-card">
                         <h4><i class="fas fa-receipt" style="color:var(--primary);margin-right:.5rem"></i> Ringkasan Pesanan</h4>
                         <div class="order-item">
-                            <img src="assets/images/dest-bali.png" alt="Destinasi" class="order-thumb" id="orderThumb">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg" alt="Destinasi" class="order-thumb" id="orderThumb">
                             <div class="order-detail">
                                 <h5 id="orderDest">Bali — Paket Premium</h5>
                                 <span id="orderDate"><i class="fas fa-calendar"></i> 15 April 2026</span>
@@ -569,23 +569,23 @@
                         <h4><i class="fas fa-map-marked-alt" style="color:var(--primary);margin-right:.5rem"></i> Destinasi Wisata</h4>
                         <div class="dest-preview">
                             <div class="dest-mini-card">
-                                <img src="assets/images/dest-bali.png" alt="Bali" class="dest-mini-img">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg" alt="Bali" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Bali</div><div class="dest-mini-price">Mulai Rp 2,5 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="assets/images/dest-jogja.png" alt="Yogyakarta" class="dest-mini-img">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg" alt="Yogyakarta" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Yogyakarta</div><div class="dest-mini-price">Mulai Rp 2 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="assets/images/dest-toba.png" alt="Danau Toba" class="dest-mini-img">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg" alt="Danau Toba" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Danau Toba</div><div class="dest-mini-price">Mulai Rp 3 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="assets/images/dest-labuanbajo.png" alt="Labuan Bajo" class="dest-mini-img">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg" alt="Labuan Bajo" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Labuan Bajo</div><div class="dest-mini-price">Mulai Rp 4,5 Jt</div></div>
                             </div>
                             <div class="dest-mini-card">
-                                <img src="assets/images/dest-nusapenida.png" alt="Nusa Penida" class="dest-mini-img">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg" alt="Nusa Penida" class="dest-mini-img">
                                 <div><div class="dest-mini-name">Nusa Penida</div><div class="dest-mini-price">Mulai Rp 2,8 Jt</div></div>
                             </div>
                         </div>
@@ -709,14 +709,14 @@
 
         // Destination images
         const destImages = {
-            'Bali': 'assets/images/dest-bali.png',
-            'Yogyakarta': 'assets/images/dest-jogja.png',
-            'Bromo': 'assets/images/foto1.jpg',
-            'Komodo': 'assets/images/foto3.jpg',
-            'Raja Ampat': 'assets/images/foto5.jpg',
-            'Labuan Bajo': 'assets/images/dest-labuanbajo.png',
-            'Danau Toba': 'assets/images/dest-toba.png',
-            'Nusa Penida': 'assets/images/dest-nusapenida.png'
+            'Bali': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pura_Ulun_Danu_Bratan%2C_2022.jpg/960px-Pura_Ulun_Danu_Bratan%2C_2022.jpg',
+            'Yogyakarta': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Prambanan_Temple_Yogyakarta_Indonesia.jpg/960px-Prambanan_Temple_Yogyakarta_Indonesia.jpg',
+            'Bromo': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Bromo-Semeru-Batok-Widodaren.jpg/960px-Bromo-Semeru-Batok-Widodaren.jpg',
+            'Komodo': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Komodo_Island_north_aerial.jpg/960px-Komodo_Island_north_aerial.jpg',
+            'Raja Ampat': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kuta_Beach_%286924448550%29.jpg/960px-Kuta_Beach_%286924448550%29.jpg',
+            'Labuan Bajo': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg/960px-Labuan_Bajo%2C_a_port_in_West_Flores%2C_Nusa_Tenggara%2C_Indonesia%3B_January_2020.jpg',
+            'Danau Toba': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg',
+            'Nusa Penida': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Broken_Bay%2C_Nusa_Penida.jpg/960px-Broken_Bay%2C_Nusa_Penida.jpg'
         };
 
         const basePrice = prices[paket] || 7500000;
