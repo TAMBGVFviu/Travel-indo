@@ -36,11 +36,28 @@ try {
     $budget         = $_POST['budget'] ?? '';
     $catatan        = $_POST['catatan'] ?? '';
 
-    $amount         = $_POST['amount'] ?? 0;
-    $dp_amount      = $_POST['dp_amount'] ?? 0;
+    $amount         = intval($_POST['amount'] ?? 0);
+    $dp_amount      = intval($_POST['dp_amount'] ?? 0);
     $payment_method = $_POST['payment_method'] ?? 'transfer_bank'; // ubah ewallet => ewallet, cc => credit_card, bank => transfer_bank
     $payment_status = $_POST['payment_status'] ?? 'unpaid';
     $notes          = $_POST['notes'] ?? '';
+
+    // Auto-calculate amount if 0 or not provided
+    if ($amount === 0) {
+        $basePrice = 0;
+        if (function_exists('getPackagePrice')) {
+            $basePrice = getPackagePrice($paket);
+        }
+        $pax = 1;
+        if (!empty($jumlah_orang)) {
+            if (preg_match('/(\d+)/', $jumlah_orang, $matches)) {
+                $pax = intval($matches[1]);
+            }
+        }
+        $subtotal = $basePrice * $pax;
+        $tax = round($subtotal * 0.05);
+        $amount = $subtotal + $tax;
+    }
 
     // mapping payment method ke ENUM database
     $mapped_method = 'transfer_bank';

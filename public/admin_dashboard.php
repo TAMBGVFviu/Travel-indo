@@ -509,38 +509,38 @@ $tab = $_GET['tab'] ?? 'dashboard';
     <nav class="sidebar-nav">
         <div class="nav-section-label">Menu Utama</div>
         <a class="nav-item <?= $tab==='dashboard'?'active':'' ?>" href="?tab=dashboard">
-            <span class="icon"></span> Dashboard
+            <span class="icon">📊</span> Dashboard
         </a>
 
         <div class="nav-section-label">Manajemen</div>
         <a class="nav-item <?= $tab==='users'?'active':'' ?>" href="?tab=users">
-            <span class="icon"></span> Kelola Users
+            <span class="icon">👥</span> Kelola Users
             <span class="badge-count"><?= $statUsers + $statAdmins ?></span>
         </a>
         <a class="nav-item <?= $tab==='bookings'?'active':'' ?>" href="?tab=bookings">
-            <span class="icon"></span> Kelola Booking
+            <span class="icon">📋</span> Kelola Booking
             <span class="badge-count"><?= $statBookings ?></span>
         </a>
         <?php if ($hasTransactions): ?>
         <a class="nav-item <?= $tab==='payments'?'active':'' ?>" href="?tab=payments">
-            <span class="icon"></span> Data Pembayaran
+            <span class="icon">💳</span> Kelola Pembayaran
         </a>
         <?php endif; ?>
 
         <div class="nav-section-label">Informasi</div>
         <a class="nav-item <?= $tab==='permissions'?'active':'' ?>" href="?tab=permissions">
-            <span class="icon"></span> Hak Akses
+            <span class="icon">🔐</span> Hak Akses
         </a>
 
         <div class="nav-section-label">Database Tools</div>
         <a class="nav-item" href="db_login.php" target="_blank">
-            <span class="icon">️</span> DB Login
+            <span class="icon">🗃️</span> DB Login
         </a>
         <a class="nav-item" href="db_booking.php" target="_blank">
-            <span class="icon">️</span> DB Booking
+            <span class="icon">🗃️</span> DB Booking
         </a>
         <a class="nav-item" href="db_payment.php" target="_blank">
-            <span class="icon">️</span> DB Payment
+            <span class="icon">🗃️</span> DB Payment
         </a>
     </nav>
 
@@ -617,7 +617,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
                 </div>
                 <?php if ($hasTransactions): ?>
                 <div class="stat-card purple">
-                    <div class="stat-icon"></div>
+                    <div class="stat-icon">💰</div>
                     <div class="stat-num" style="font-size:1.4rem"><?= formatRupiah($statRevenue) ?></div>
                     <div class="stat-label">Total Pendapatan</div>
                     <div class="stat-sub">Transaksi berhasil</div>
@@ -629,33 +629,113 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <h3 style="margin-bottom:14px; font-size:.95rem; color:var(--text2); text-transform:uppercase; letter-spacing:.07em;">⚡ Akses Cepat</h3>
             <div class="quick-grid">
                 <a class="quick-card" href="?tab=users">
-                    <div class="quick-icon qi-orange"></div>
+                    <div class="quick-icon qi-orange">👥</div>
                     <div class="quick-info">
                         <div class="label">Kelola Users</div>
                         <div class="sub">Atur role & hapus akun</div>
                     </div>
                 </a>
                 <a class="quick-card" href="?tab=bookings">
-                    <div class="quick-icon qi-blue"></div>
+                    <div class="quick-icon qi-blue">📋</div>
                     <div class="quick-info">
                         <div class="label">Update Booking</div>
                         <div class="sub">Konfirmasi & ubah status</div>
                     </div>
                 </a>
                 <a class="quick-card" href="?tab=permissions">
-                    <div class="quick-icon qi-green"></div>
+                    <div class="quick-icon qi-green">🔐</div>
                     <div class="quick-info">
                         <div class="label">Hak Akses</div>
                         <div class="sub">Lihat pembagian fitur</div>
                     </div>
                 </a>
                 <a class="quick-card" href="db_booking.php" target="_blank">
-                    <div class="quick-icon qi-purple">️</div>
+                    <div class="quick-icon qi-purple">🗃️</div>
                     <div class="quick-info">
                         <div class="label">Database Tools</div>
                         <div class="sub">Akses phpMyAdmin tools</div>
                     </div>
                 </a>
+            </div>
+
+            <!-- Manajemen Tersedia -->
+            <div class="card" style="margin-bottom:24px">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">⚙️ Manajemen yang Dapat Dikelola</div>
+                        <div class="section-sub">Semua modul yang bisa dikontrol oleh Administrator</div>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+                    <!-- Users -->
+                    <div style="background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:18px 20px">
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                            <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,107,53,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem">👥</div>
+                            <div>
+                                <div style="font-weight:700;font-size:.92rem">Manajemen User</div>
+                                <div style="font-size:.75rem;color:var(--text2)">Kelola seluruh akun pengguna</div>
+                            </div>
+                        </div>
+                        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Lihat daftar semua user & admin</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Ubah role: user → admin atau sebaliknya</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Hapus akun user yang tidak aktif</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Lihat riwayat login terakhir user</li>
+                        </ul>
+                        <a href="?tab=users" style="display:inline-block;margin-top:12px;font-size:.78rem;color:var(--accent);font-weight:600;text-decoration:none">→ Buka Kelola Users</a>
+                    </div>
+                    <!-- Booking -->
+                    <div style="background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--info);border-radius:12px;padding:18px 20px">
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                            <div style="width:38px;height:38px;border-radius:10px;background:rgba(59,130,246,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📋</div>
+                            <div>
+                                <div style="font-weight:700;font-size:.92rem">Manajemen Booking</div>
+                                <div style="font-size:.75rem;color:var(--text2)">Kelola pemesanan wisata</div>
+                            </div>
+                        </div>
+                        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--info);font-size:.7rem">●</span> Lihat semua booking dari seluruh user</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--info);font-size:.7rem">●</span> Update status: pending → confirmed → paid</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--info);font-size:.7rem">●</span> Tandai booking selesai (completed)</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--info);font-size:.7rem">●</span> Batalkan atau hapus booking manapun</li>
+                        </ul>
+                        <a href="?tab=bookings" style="display:inline-block;margin-top:12px;font-size:.78rem;color:var(--info);font-weight:600;text-decoration:none">→ Buka Kelola Booking</a>
+                    </div>
+                    <!-- Pembayaran -->
+                    <div style="background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--success);border-radius:12px;padding:18px 20px">
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                            <div style="width:38px;height:38px;border-radius:10px;background:rgba(16,185,129,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem">💳</div>
+                            <div>
+                                <div style="font-weight:700;font-size:.92rem">Manajemen Pembayaran</div>
+                                <div style="font-size:.75rem;color:var(--text2)">Monitoring transaksi keuangan</div>
+                            </div>
+                        </div>
+                        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Lihat semua transaksi pembayaran</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Update status: unpaid → dp_paid → lunas</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Input transaksi pembayaran baru</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--success);font-size:.7rem">●</span> Lihat total pendapatan & statistik</li>
+                        </ul>
+                        <a href="db_payment.php" target="_blank" style="display:inline-block;margin-top:12px;font-size:.78rem;color:var(--success);font-weight:600;text-decoration:none">→ Buka DB Pembayaran</a>
+                    </div>
+                    <!-- Database -->
+                    <div style="background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--purple);border-radius:12px;padding:18px 20px">
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                            <div style="width:38px;height:38px;border-radius:10px;background:rgba(139,92,246,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem">🗃️</div>
+                            <div>
+                                <div style="font-weight:700;font-size:.92rem">Database Tools</div>
+                                <div style="font-size:.75rem;color:var(--text2)">Akses langsung ke tabel MySQL</div>
+                            </div>
+                        </div>
+                        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px">
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--purple);font-size:.7rem">●</span> DB Login — tabel akun & sesi user</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--purple);font-size:.7rem">●</span> DB Booking — tabel data pemesanan</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--purple);font-size:.7rem">●</span> DB Payment — tabel transaksi keuangan</li>
+                            <li style="font-size:.82rem;display:flex;align-items:center;gap:8px"><span style="color:var(--purple);font-size:.7rem">●</span> Input, edit, hapus data langsung</li>
+                        </ul>
+                        <a href="db_booking.php" target="_blank" style="display:inline-block;margin-top:12px;font-size:.78rem;color:var(--purple);font-weight:600;text-decoration:none">→ Buka Database Tools</a>
+                    </div>
+                </div>
             </div>
 
             <!-- Booking terbaru -->
@@ -705,8 +785,12 @@ $tab = $_GET['tab'] ?? 'dashboard';
             <div class="card">
                 <div class="section-header">
                     <div>
-                        <div class="section-title"> Daftar Semua Pengguna</div>
+                        <div class="section-title">👥 Daftar Semua Pengguna</div>
                         <div class="section-sub">Kelola role, lihat aktivitas, hapus akun</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <span id="live-status" style="font-size:.75rem;font-weight:600;color:var(--text2)">⟳ Menunggu...</span>
+                        <button onclick="refreshUserTable()" style="padding:5px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-size:.78rem;cursor:pointer;font-weight:600;transition:.2s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">🔄 Refresh</button>
                     </div>
                 </div>
                 <div class="table-wrap">
@@ -724,7 +808,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
                                 <th>Hapus</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="users-tbody">
                         <?php if ($users): foreach ($users as $u): ?>
                             <tr>
                                 <td><?= (int)$u['id'] ?></td>
@@ -994,7 +1078,7 @@ $tab = $_GET['tab'] ?? 'dashboard';
 </main>
 
 <script>
-// Clock
+// ── Clock ────────────────────────────────────────────────
 function updateClock() {
     const now = new Date();
     document.getElementById('clock').textContent =
@@ -1002,6 +1086,108 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+
+// ── Live User Table Auto-Refresh ─────────────────────────
+// Setiap 15 detik, ambil data terbaru dari API dan perbarui
+// kolom last_login di tabel tanpa reload halaman penuh.
+const USER_REFRESH_INTERVAL = 15000; // 15 detik
+let refreshTimer = null;
+
+function formatRole(role) {
+    if (role === 'admin') {
+        return '<span class="badge" style="background:rgba(255,107,53,.15);color:var(--accent);border:1px solid rgba(255,107,53,.3)">admin</span>';
+    }
+    return '<span class="badge" style="background:rgba(59,130,246,.1);color:var(--info);border:1px solid rgba(59,130,246,.25)">user</span>';
+}
+
+function setLiveStatus(text, color) {
+    const el = document.getElementById('live-status');
+    if (el) { el.textContent = text; el.style.color = color; }
+}
+
+async function refreshUserTable() {
+    try {
+        setLiveStatus('⟳ Memperbarui...', 'var(--warn)');
+        const resp = await fetch('api_users_live.php', { cache: 'no-store' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        if (!data.success) throw new Error(data.message || 'Gagal');
+
+        const tbody = document.getElementById('users-tbody');
+        if (!tbody) return;
+
+        const currentAdminId = <?= (int)$_SESSION['user_id'] ?>;
+
+        tbody.innerHTML = data.users.map((u, i) => {
+            const isYou = (parseInt(u.id) === currentAdminId);
+            const youLabel = isYou ? ' <span style="font-size:.7rem;color:var(--accent)">(Anda)</span>' : '';
+            const nama = u.nama || '-';
+            const initial = (nama !== '-' ? nama : u.email).toUpperCase().charAt(0);
+            const canDelete = !isYou;
+
+            return `<tr>
+                <td>${u.id}</td>
+                <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                        <div class="avatar" style="width:30px;height:30px;font-size:.8rem;">${initial}</div>
+                        ${escHtml(nama)}${youLabel}
+                    </div>
+                </td>
+                <td>${escHtml(u.email)}</td>
+                <td>${escHtml(u.telepon || '-')}</td>
+                <td>${formatRole(u.role)}</td>
+                <td style="color:var(--text2);font-size:.8rem">
+                    ${u.last_login_fmt === '-'
+                        ? '<span style="color:var(--text2)">-</span>'
+                        : `<span style="color:var(--info)">${u.last_login_fmt}</span>`
+                    }
+                </td>
+                <td style="color:var(--text2);font-size:.8rem">${u.created_at_fmt}</td>
+                <td>
+                    <form method="POST" style="display:inline">
+                        <input type="hidden" name="user_id" value="${u.id}">
+                        <select name="role" style="padding:4px 8px;border-radius:6px;font-size:.78rem;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);" onchange="this.form.submit()" ${isYou ? 'disabled title="Tidak bisa ubah role sendiri"' : ''}>
+                            <option value="user" ${u.role==='user'?'selected':''}>user</option>
+                            <option value="admin" ${u.role==='admin'?'selected':''}>admin</option>
+                        </select>
+                        <input type="hidden" name="update_role" value="1">
+                    </form>
+                </td>
+                <td>
+                    ${canDelete
+                        ? `<form method="POST" onsubmit="return confirm('Hapus user ${escHtml(u.email)}?')" style="display:inline">
+                                <input type="hidden" name="user_id" value="${u.id}">
+                                <button type="submit" name="hapus_user" class="btn btn-danger" style="padding:4px 10px;font-size:.75rem">Hapus</button>
+                           </form>`
+                        : '<span style="font-size:.75rem;color:var(--text2)">-</span>'
+                    }
+                </td>
+            </tr>`;
+        }).join('');
+
+        setLiveStatus('● Live · diperbarui ' + data.generated_at, 'var(--success)');
+    } catch (err) {
+        setLiveStatus('⚠ Gagal refresh: ' + err.message, 'var(--danger)');
+        console.warn('refreshUserTable error:', err);
+    }
+}
+
+function escHtml(str) {
+    return String(str)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;');
+}
+
+// Jalankan refresh pertama saat halaman tab users aktif
+document.addEventListener('DOMContentLoaded', () => {
+    const currentTab = new URLSearchParams(window.location.search).get('tab') || 'dashboard';
+    if (currentTab === 'users') {
+        refreshUserTable();
+        refreshTimer = setInterval(refreshUserTable, USER_REFRESH_INTERVAL);
+    }
+});
 </script>
 </body>
 </html>

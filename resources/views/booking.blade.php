@@ -551,7 +551,7 @@
             }
         }
 
-        // ── Submit shows success overlay ──
+        // ── Submit shows success overlay & saves to database ──
         document.getElementById('submitBtn').addEventListener('click', function(e) {
             e.preventDefault();
             const required = ['nama','email','telepon','paket','destinasi','tanggal','orang','pesan'];
@@ -567,10 +567,59 @@
                 msg.textContent = '⚠️ Harap lengkapi semua field yang wajib diisi.';
                 return;
             }
-            launchConfetti();
-            const overlay = document.getElementById('bookingSuccessOverlay');
-            overlay.classList.add('show');
-            document.body.style.overflow = 'hidden';
+            
+            const $btn = $(this);
+            const originalText = $btn.html();
+            $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Menyimpan Booking...');
+
+            const reqData = {
+                nama: $('#nama').val().trim(),
+                email: $('#email').val().trim(),
+                telepon: $('#telepon').val().trim(),
+                asal: $('#asal').val().trim(),
+                paket: $('#paket').val(),
+                destinasi: $('#destinasi').val(),
+                tanggal: $('#tanggal').val(),
+                jumlah_orang: $('#orang').val(),
+                durasi: $('#durasi').val() || '-',
+                budget: $('#budget').val() || '-',
+                catatan: $('#pesan').val().trim(),
+                amount: 0, // let backend calculate
+                dp_amount: 0,
+                payment_method: $('.pay-option.selected').data('pay') || 'bank',
+                payment_status: 'unpaid',
+                notes: 'Booking awal dikonfirmasi tanpa langsung bayar.'
+            };
+
+            $.ajax({
+                url: 'api_submit_booking.php',
+                method: 'POST',
+                data: reqData,
+                success: function(resp) {
+                    let res = typeof resp === 'string' ? JSON.parse(resp) : resp;
+                    $btn.prop('disabled', false).html(originalText);
+                    if (res.status === 'success') {
+                        launchConfetti();
+                        // Update text modal dengan kode booking
+                        const $successBox = $('#bookingSuccessOverlay .booking-success-box');
+                        $successBox.find('p').html(`Terima kasih! Booking Anda berhasil disimpan dengan Kode: <strong style="color:var(--primary); font-size:1.1rem; display:block; margin:0.5rem 0;">${res.booking_code}</strong> Tim kami akan menghubungi Anda dalam <strong>1×24 jam</strong> untuk konfirmasi detail perjalanan.`);
+                        
+                        const overlay = document.getElementById('bookingSuccessOverlay');
+                        overlay.classList.add('show');
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        const msg = document.getElementById('formMsg');
+                        msg.className = 'form-message error'; msg.style.display='block';
+                        msg.textContent = '❌ Gagal menyimpan booking: ' + (res.message || 'Terjadi kesalahan server.');
+                    }
+                },
+                error: function() {
+                    $btn.prop('disabled', false).html(originalText);
+                    const msg = document.getElementById('formMsg');
+                    msg.className = 'form-message error'; msg.style.display='block';
+                    msg.textContent = '❌ Terjadi kesalahan jaringan. Gagal terhubung ke server.';
+                }
+            });
         });
 
         // ── Go to payment ──

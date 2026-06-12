@@ -670,26 +670,6 @@
             </div>
         </div>
 
-        <!-- ══════════════════════════════════════════
-             TABEL PERBANDINGAN (tampil untuk semua)
-        ══════════════════════════════════════════ -->
-        <div class="card">
-            <div class="card-title">🔐 Perbandingan Hak Akses</div>
-            <div style="overflow-x:auto">
-                <table class="perm-table">
-                    <thead>
-                        <tr>
-                            <th style="width:55%">Fitur</th>
-                            <th id="colUser" style="text-align:center;width:22.5%">👤 User</th>
-                            <th id="colAdmin" style="text-align:center;width:22.5%">⚙️ Admin</th>
-                        </tr>
-                    </thead>
-                    <tbody id="permTableBody">
-                        <!-- Isi via JS -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
 
         <!-- Logout -->
         <div class="logout-section">
@@ -700,30 +680,6 @@
 </div><!-- /page -->
 
 <script>
-/* ══════════════════════════════════════════════
-   DATA PERBEDAAN FITUR ADMIN vs USER
-══════════════════════════════════════════════ */
-const permissions = [
-    ['Login & Register akun',                          true,  true ],
-    ['Akses website & halaman utama',                  true,  true ],
-    ['Buat / ajukan booking wisata',                   true,  true ],
-    ['Lihat booking & status milik sendiri',           true,  true ],
-    ['Batalkan booking sendiri (pending)',              true,  true ],
-    ['Edit profil (nama, telepon)',                     true,  true ],
-    ['Lihat riwayat pembayaran sendiri',                true,  true ],
-    ['Halaman Profil ini',                             true,  true ],
-    ['Lihat SEMUA booking semua user',                 false, true ],
-    ['Update status booking (confirm/paid/dll)',        false, true ],
-    ['Hapus booking manapun',                          false, true ],
-    ['Lihat semua transaksi pembayaran',               false, true ],
-    ['Kelola daftar user (lihat semua akun)',           false, true ],
-    ['Ubah role user (user ↔ admin)',                   false, true ],
-    ['Hapus akun user lain',                           false, true ],
-    ['Akses Admin Dashboard + Security Gate',          false, true ],
-    ['Akses Database Tools (db_login, dll)',            false, true ],
-    ['Statistik & laporan keseluruhan sistem',         false, true ],
-];
-
 /* ══════════════════════════════════════════════
    CEK STATUS LOGIN via auth.php
 ══════════════════════════════════════════════ */
@@ -794,20 +750,6 @@ function showProfile(user, isAdmin) {
     } else {
         document.getElementById('userSection').style.display = 'block';
     }
-
-    // Highlight current user's column in permission table
-    const colUser  = document.getElementById('colUser');
-    const colAdmin = document.getElementById('colAdmin');
-    if (isAdmin) {
-        colAdmin.style.color = '#ff6b35';
-        colAdmin.style.fontWeight = '700';
-    } else {
-        colUser.style.color = '#3b82f6';
-        colUser.style.fontWeight = '700';
-    }
-
-    // Build permission table
-    buildPermTable(isAdmin);
 }
 
 function buildStats(isAdmin) {
@@ -834,22 +776,6 @@ function buildStats(isAdmin) {
             <div class="stat-label">${s.label}</div>
         </div>`
     ).join('');
-}
-
-function buildPermTable(isAdmin) {
-    const tbody = document.getElementById('permTableBody');
-    tbody.innerHTML = permissions.map(([feat, user, admin]) => {
-        const userCell  = user  ? '<span class="check-yes">✅</span>' : '<span class="check-no">❌</span>';
-        const adminCell = admin ? '<span class="check-yes">✅</span>' : '<span class="check-no">❌</span>';
-        const highlight = isAdmin
-            ? (admin  ? 'background:rgba(255,107,53,.03)' : '')
-            : (user   ? 'background:rgba(59,130,246,.03)' : 'opacity:.65');
-        return `<tr style="${highlight}">
-            <td>${feat}</td>
-            <td style="text-align:center" class="${!isAdmin?'col-mine':''}">${userCell}</td>
-            <td style="text-align:center" class="${isAdmin?'col-mine':''}">${adminCell}</td>
-        </tr>`;
-    }).join('');
 }
 
 /* ══════════════════════════════════════════════
