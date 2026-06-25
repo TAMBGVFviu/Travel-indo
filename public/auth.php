@@ -201,8 +201,10 @@ function syncLoginTable(PDO $pdo): void
     $pdo->exec('ALTER TABLE ' . LOGIN_TABLE . ' MODIFY COLUMN password VARCHAR(255) NOT NULL');
 
     if (!in_array('role', $columns, true)) {
-        $pdo->exec("ALTER TABLE " . LOGIN_TABLE . " ADD COLUMN role ENUM('user', 'admin') NOT NULL DEFAULT 'user' AFTER password");
+        $pdo->exec("ALTER TABLE " . LOGIN_TABLE . " ADD COLUMN role ENUM('user', 'admin', 'tour_guide') NOT NULL DEFAULT 'user' AFTER password");
         $columns = getLoginColumns($pdo);
+    } else {
+        $pdo->exec("ALTER TABLE " . LOGIN_TABLE . " MODIFY COLUMN role ENUM('user', 'admin', 'tour_guide') NOT NULL DEFAULT 'user'");
     }
 
     if (!in_array('last_login', $columns, true)) {
@@ -333,6 +335,7 @@ function handleLogin(): void
 {
     $email = strtolower(trim($_POST['email'] ?? ''));
     $password = $_POST['password'] ?? '';
+    $requestedRole = trim($_POST['role'] ?? '');
 
     if ($email === '' || $password === '') {
         echo json_encode(['success' => false, 'message' => 'Email dan password wajib diisi.']);
@@ -350,13 +353,38 @@ function handleLogin(): void
     $user = $stmt->fetch();
 
     if (!$user) {
-        echo json_encode(['success' => false, 'message' => 'Email tidak ditemukan. Silakan daftar terlebih dahulu.']);
-        return;
+        // Jika requestedRole adalah tour_guide, otomatis daftarkan akun baru agar mempermudah login
+        if ($requestedRole === 'tour_guide') {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $pdo->prepare(
+                'INSERT INTO ' . LOGIN_TABLE . ' (nama, email, password, role, last_login) VALUES (?, ?, ?, ?, NOW())'
+            );
+            $displayName = strstr($email, '@', true) ?: $email;
+            $result = $stmt->execute([$displayName, $email, $hashedPassword, 'tour_guide']);
+            if ($result) {
+                $stmt = $pdo->prepare('SELECT * FROM ' . LOGIN_TABLE . ' WHERE email = ? LIMIT 1');
+                $stmt->execute([$email]);
+                $user = $stmt->fetch();
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Gagal membuat akun Tour Guide baru.']);
+                return;
+            }
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Email tidak ditemukan. Silakan daftar terlebih dahulu.']);
+            return;
+        }
     }
 
     if (!password_verify($password, $user['password'])) {
         echo json_encode(['success' => false, 'message' => 'Password salah. Silakan coba lagi.']);
         return;
+    }
+
+    // Jika masuk lewat form tour guide dan role saat ini masih 'user', upgrade ke 'tour_guide'
+    if ($requestedRole === 'tour_guide' && $user['role'] === 'user') {
+        $upd = $pdo->prepare('UPDATE ' . LOGIN_TABLE . ' SET role = ? WHERE id = ?');
+        $upd->execute(['tour_guide', $user['id']]);
+        $user['role'] = 'tour_guide';
     }
 
     $displayName = buildDisplayName($user);
@@ -371,8 +399,13 @@ function handleLogin(): void
     $stmt->execute([$user['id']]);
 
     // Tentukan redirect berdasarkan role
-    // Admin harus melewati gate verifikasi kunci rahasia dulu
-    $redirectUrl = ($user['role'] === 'admin') ? 'admin_gate.php' : 'user_dashboard.php';
+    if ($user['role'] === 'admin') {
+        $redirectUrl = 'admin_gate.php';
+    } elseif ($user['role'] === 'tour_guide') {
+        $redirectUrl = 'tour_guide_dashboard.php';
+    } else {
+        $redirectUrl = 'user_dashboard.php';
+    }
 
     echo json_encode([
         'success' => true,
@@ -390,6 +423,7 @@ function handleLogin(): void
 function handleGoogleLogin(): void
 {
     $credential = trim($_POST['credential'] ?? '');
+    $requestedRole = trim($_POST['role'] ?? '');
     if ($credential === '') {
         echo json_encode(['success' => false, 'message' => 'Credential Google kosong.']);
         return;
@@ -410,7 +444,13 @@ function handleGoogleLogin(): void
 
     // -- Email Admin yang diizinkan mendapat role admin secara otomatis --
     $ADMIN_EMAILS = ['akbarnice0991@gmail.com'];
-    $assignedRole = in_array($email, $ADMIN_EMAILS, true) ? 'admin' : 'user';
+    
+    $assignedRole = 'user';
+    if (in_array($email, $ADMIN_EMAILS, true)) {
+        $assignedRole = 'admin';
+    } elseif ($requestedRole === 'tour_guide') {
+        $assignedRole = 'tour_guide';
+    }
 
     $pdo = getAuthDB();
     if (!$pdo) {
@@ -444,10 +484,13 @@ function handleGoogleLogin(): void
         $stmt->execute([$email]);
         $user = $stmt->fetch();
     } else {
-        // User sudah ada: sync role jika email termasuk daftar admin
+        // User sudah ada: sync role jika email termasuk daftar admin ATAU jika requestedRole adalah tour_guide dan rolenya masih 'user'
         if (in_array($email, $ADMIN_EMAILS, true) && $user['role'] !== 'admin') {
             $pdo->prepare('UPDATE ' . LOGIN_TABLE . ' SET role = ? WHERE id = ?')
                 ->execute(['admin', $user['id']]);
+        } elseif ($requestedRole === 'tour_guide' && $user['role'] === 'user') {
+            $pdo->prepare('UPDATE ' . LOGIN_TABLE . ' SET role = ? WHERE id = ?')
+                ->execute(['tour_guide', $user['id']]);
         }
 
         // update name if empty, and touch last_login
@@ -475,8 +518,13 @@ function handleGoogleLogin(): void
     $_SESSION['logged_in'] = true;
 
     // Tentukan redirect berdasarkan role
-    // Admin harus melewati gate verifikasi kunci rahasia dulu
-    $redirectUrl = ($user['role'] === 'admin') ? 'admin_gate.php' : 'user_dashboard.php';
+    if ($user['role'] === 'admin') {
+        $redirectUrl = 'admin_gate.php';
+    } elseif ($user['role'] === 'tour_guide') {
+        $redirectUrl = 'tour_guide_dashboard.php';
+    } else {
+        $redirectUrl = 'user_dashboard.php';
+    }
 
     echo json_encode([
         'success' => true,

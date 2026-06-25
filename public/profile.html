@@ -667,6 +667,86 @@
                         </a>
                     </div>
                 </div>
+        </div>
+        
+        <!-- ══════════════════════════════════════════
+             BAGIAN TOUR GUIDE ONLY
+        ══════════════════════════════════════════ -->
+        <div class="user-only" id="guideSection" style="display:none">
+            <div class="two-col">
+                <!-- Fitur guide -->
+                <div class="card">
+                    <div class="card-title">🗺️ Fitur Pemandu Wisata</div>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <div class="feature-icon fi-green">📅</div>
+                            <div class="feature-text">
+                                <div class="f-title">Jadwal Perjalanan Saya</div>
+                                <div class="f-desc">Lihat detail tugas tour yang diberikan</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-blue">👥</div>
+                            <div class="feature-text">
+                                <div class="f-title">Informasi Pelanggan</div>
+                                <div class="f-desc">Nama, kontak, dan catatan khusus peserta tour</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-purple">📋</div>
+                            <div class="feature-text">
+                                <div class="f-title">Pilih / Klaim Tugas Tour</div>
+                                <div class="f-desc">Ambil tugas tour yang belum memiliki pemandu</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon fi-orange">✔</div>
+                            <div class="feature-text">
+                                <div class="f-title">Update Status Selesai</div>
+                                <div class="f-desc">Tandai perjalanan yang sudah selesai dilakukan</div>
+                            </div>
+                            <span class="feature-check">✅</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Aksi cepat guide -->
+                <div class="card">
+                    <div class="card-title">⚡ Akses Cepat</div>
+                    <div class="actions-grid" style="grid-template-columns:1fr 1fr">
+                        <a class="action-card" href="tour_guide_dashboard.php">
+                            <div class="action-icon fi-green">🗺️</div>
+                            <div class="action-text">
+                                <div class="a-title">Dashboard Guide</div>
+                                <div class="a-desc">Halaman utama tugas</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="tour_guide_dashboard.php?tab=schedule">
+                            <div class="action-icon fi-blue">📅</div>
+                            <div class="action-text">
+                                <div class="a-title">Jadwal Tour</div>
+                                <div class="a-desc">Semua agenda perjalanan</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="tour_guide_dashboard.php?tab=available">
+                            <div class="action-icon fi-purple">📋</div>
+                            <div class="action-text">
+                                <div class="a-title">Ambil Tour</div>
+                                <div class="a-desc">Klaim tugas kosong</div>
+                            </div>
+                        </a>
+                        <a class="action-card" href="tour_guide_dashboard.php?tab=profil">
+                            <div class="action-icon fi-orange">✏️</div>
+                            <div class="action-text">
+                                <div class="a-title">Edit Profil</div>
+                                <div class="a-desc">Ubah nama & telepon</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -700,9 +780,8 @@ fetch('auth.php', {
 
     // Sudah login — tampilkan profil
     const user = res.user;
-    const isAdmin = user.role === 'admin';
 
-    showProfile(user, isAdmin);
+    showProfile(user);
 })
 .catch(() => {
     document.getElementById('loadingScreen').style.display = 'none';
@@ -712,11 +791,13 @@ fetch('auth.php', {
 /* ══════════════════════════════════════════════
    RENDER PROFIL
 ══════════════════════════════════════════════ */
-function showProfile(user, isAdmin) {
+function showProfile(user) {
     document.getElementById('profileContent').style.display = 'block';
     document.getElementById('navLogoutBtn').style.display = 'inline-block';
 
     const initial = (user.nama || user.email || 'U')[0].toUpperCase();
+    const isAdmin = user.role === 'admin';
+    const isGuide = user.role === 'tour_guide';
 
     // Hero
     document.getElementById('heroName').textContent  = user.nama  || user.email;
@@ -728,6 +809,11 @@ function showProfile(user, isAdmin) {
     const badge  = document.getElementById('roleBadge');
     const dashBtn = document.getElementById('dashboardBtn');
 
+    // Reset styles/classes
+    banner.className = 'hero-banner';
+    avatar.className = 'avatar-main';
+    badge.style = '';
+
     if (isAdmin) {
         banner.classList.add('admin-banner');
         avatar.classList.add('admin-av');
@@ -736,23 +822,43 @@ function showProfile(user, isAdmin) {
         dashBtn.href = 'admin_gate.php';
         dashBtn.className = 'dashboard-btn admin';
         dashBtn.textContent = '⚙️ Buka Admin Dashboard';
+        dashBtn.style = '';
+    } else if (isGuide) {
+        banner.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%)';
+        avatar.style.background = 'linear-gradient(135deg, #10b981, #047857)';
+        badge.className = 'role-badge admin';
+        badge.style.background = 'rgba(16,185,129,.1)';
+        badge.style.borderColor = 'rgba(16,185,129,.3)';
+        badge.style.color = '#10b981';
+        badge.textContent = '🗺️ Tour Guide';
+        dashBtn.href = 'tour_guide_dashboard.php';
+        dashBtn.className = 'dashboard-btn user';
+        dashBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        dashBtn.style.boxShadow = '0 4px 14px rgba(16,185,129,.25)';
+        dashBtn.textContent = '🗺️ Dashboard Tour Guide';
     } else {
         badge.className = 'role-badge user';
         badge.textContent = '👤 Pelanggan';
+        dashBtn.href = 'user_dashboard.php';
+        dashBtn.className = 'dashboard-btn user';
+        dashBtn.textContent = '👤 Buka Dashboard Saya';
+        dashBtn.style = '';
     }
 
     // Stats
-    buildStats(isAdmin);
+    buildStats(user.role);
 
     // Show/hide sections
     if (isAdmin) {
         document.getElementById('adminSection').style.display = 'block';
+    } else if (isGuide) {
+        document.getElementById('guideSection').style.display = 'block';
     } else {
         document.getElementById('userSection').style.display = 'block';
     }
 }
 
-function buildStats(isAdmin) {
+function buildStats(role) {
     const container = document.getElementById('statsRow');
     const adminStats = [
         { num: '∞', label: 'Akses Fitur',   cls: 'orange' },
@@ -768,8 +874,15 @@ function buildStats(isAdmin) {
         { num: '💳', label: 'Riwayat Bayar',   cls: 'purple'},
         { num: '✏️', label: 'Edit Profil',      cls: 'yellow'},
     ];
+    const guideStats = [
+        { num: '📅', label: 'Tugas Tour',     cls: 'green' },
+        { num: '📋', label: 'Klaim Tour',     cls: 'purple' },
+        { num: '👥', label: 'Kontak Tim',     cls: 'blue' },
+        { num: '✏️', label: 'Edit Profil',     cls: 'orange' },
+        { num: '🏠', label: 'Ke Beranda',     cls: 'yellow' },
+    ];
 
-    const stats = isAdmin ? adminStats : userStats;
+    const stats = role === 'admin' ? adminStats : (role === 'tour_guide' ? guideStats : userStats);
     container.innerHTML = stats.map(s =>
         `<div class="stat-box ${s.cls}">
             <div class="stat-num">${s.num}</div>

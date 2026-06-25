@@ -42,6 +42,33 @@ function getDB(): ?PDO {
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
         ]);
+
+        // Auto-migration & seeding for Tour Guide
+        try {
+            // Update db_login role enum
+            $pdo->exec("ALTER TABLE db_login MODIFY COLUMN role ENUM('user', 'admin', 'tour_guide') NOT NULL DEFAULT 'user'");
+
+            // Update bookings columns
+            $cols = $pdo->query("SHOW COLUMNS FROM bookings")->fetchAll(PDO::FETCH_COLUMN, 0);
+            if (!in_array('guide_id', $cols, true)) {
+                $pdo->exec("ALTER TABLE bookings ADD COLUMN guide_id INT UNSIGNED DEFAULT NULL AFTER status");
+            }
+            if (!in_array('catatan_guide', $cols, true)) {
+                $pdo->exec("ALTER TABLE bookings ADD COLUMN catatan_guide TEXT DEFAULT NULL AFTER guide_id");
+            }
+
+            // Seed demo guide if not exists
+            $checkGuide = $pdo->prepare("SELECT id FROM db_login WHERE email = ?");
+            $checkGuide->execute(['guide@travelindo.id']);
+            if (!$checkGuide->fetch()) {
+                $hash = password_hash('password', PASSWORD_DEFAULT);
+                $stmt = $pdo->prepare("INSERT INTO db_login (nama, email, telepon, password, role) VALUES (?, ?, ?, ?, ?)");
+                $stmt->execute(['Indra Pemandu', 'guide@travelindo.id', '+62 812-0000-0003', $hash, 'tour_guide']);
+            }
+        } catch (Exception $e) {
+            error_log('Tour Guide Migration/Seeding Error: ' . $e->getMessage());
+        }
+
         return $pdo;
     } catch (PDOException $e) {
         error_log('DB Connection Error: ' . $e->getMessage());

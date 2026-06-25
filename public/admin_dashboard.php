@@ -38,7 +38,7 @@ $pesan      = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_role'])) {
     $uid  = (int)($_POST['user_id'] ?? 0);
     $role = $_POST['role'] ?? '';
-    if ($uid > 0 && in_array($role, ['user', 'admin'], true)) {
+    if ($uid > 0 && in_array($role, ['user', 'admin', 'tour_guide'], true)) {
         // Jangan ubah role diri sendiri
         if ($uid === (int)$_SESSION['user_id']) {
             $pesan = '<div class="alert alert-warn"> Anda tidak dapat mengubah role akun Anda sendiri.</div>';
@@ -69,6 +69,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status_booking
     if ($bid > 0 && in_array($status, $allowed, true)) {
         $pdo->prepare('UPDATE bookings SET status = ? WHERE id = ?')->execute([$status, $bid]);
         $pesan = "<div class=\"alert alert-success\">✅ Status booking #{$bid} diubah menjadi <b>{$status}</b>.</div>";
+    }
+}
+
+// -- Aksi: Update Guide Booking -------------------------------
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_guide_booking'])) {
+    $bid = (int)($_POST['booking_id'] ?? 0);
+    $gid = $_POST['guide_id'] !== '' ? (int)$_POST['guide_id'] : null;
+    if ($bid > 0) {
+        $stmt = $pdo->prepare('UPDATE bookings SET guide_id = ? WHERE id = ?');
+        $stmt->execute([$gid, $bid]);
+        if ($gid) {
+            $gName = $pdo->query("SELECT nama FROM db_login WHERE id = $gid")->fetchColumn();
+            $pesan = "<div class=\"alert alert-success\">✅ Tour guide <b>" . htmlspecialchars($gName ?: 'Guide') . "</b> ditugaskan ke booking #{$bid}.</div>";
+        } else {
+            $pesan = "<div class=\"alert alert-success\">✅ Penugasan tour guide untuk booking #{$bid} telah dihapus.</div>";
+        }
     }
 }
 
@@ -120,6 +136,7 @@ if ($hasTransactions) {
 
 // -- Ambil Data Users ------------------------------------------
 $users = $pdo->query('SELECT id, nama, email, telepon, role, last_login, created_at FROM db_login ORDER BY created_at DESC')->fetchAll();
+$tourGuides = $pdo->query("SELECT id, nama, email FROM db_login WHERE role = 'tour_guide' ORDER BY nama ASC")->fetchAll();
 
 // -- Ambil Data Bookings ---------------------------------------
 $bookings = $pdo->query('SELECT * FROM bookings ORDER BY created_at DESC LIMIT 100')->fetchAll();
@@ -836,11 +853,12 @@ $tab = $_GET['tab'] ?? 'dashboard';
                                     <?php if ((int)$u['id'] !== (int)$_SESSION['user_id']): ?>
                                     <form method="POST" class="inline-form">
                                         <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
-                                        <select name="role" class="sm-select">
+                                        <select name="role" class="sm-select" onchange="this.form.submit()">
                                             <option value="user"  <?= $u['role']==='user' ?'selected':'' ?>>user</option>
                                             <option value="admin" <?= $u['role']==='admin'?'selected':'' ?>>admin</option>
+                                            <option value="tour_guide" <?= $u['role']==='tour_guide'?'selected':'' ?>>tour guide</option>
                                         </select>
-                                        <button type="submit" name="update_role" class="btn-update">✔</button>
+                                        <input type="hidden" name="update_role" value="1">
                                     </form>
                                     <?php else: ?>
                                         <span style="font-size:.78rem;color:var(--text2)">-</span>
@@ -881,14 +899,14 @@ $tab = $_GET['tab'] ?? 'dashboard';
                             <tr>
                                 <th>#</th>
                                 <th>Kode</th>
-                                <th>Nama</th>
-                                <th>Email</th>
+                                <th>Nama / Email</th>
                                 <th>Destinasi</th>
                                 <th>Paket</th>
                                 <th>Tgl Berangkat</th>
                                 <th>Orang</th>
                                 <th>Status</th>
                                 <th>Update Status</th>
+                                <th>Pemandu Wisata (Guide)</th>
                                 <th>Hapus</th>
                             </tr>
                         </thead>
@@ -896,9 +914,18 @@ $tab = $_GET['tab'] ?? 'dashboard';
                         <?php if ($bookings): foreach ($bookings as $b): ?>
                             <tr>
                                 <td><?= (int)$b['id'] ?></td>
-                                <td><b style="color:var(--accent)"><?= htmlspecialchars($b['booking_code']) ?></b></td>
-                                <td><?= htmlspecialchars($b['nama']) ?></td>
-                                <td><?= htmlspecialchars($b['email']) ?></td>
+                                <td>
+                                    <b style="color:var(--accent)"><?= htmlspecialchars($b['booking_code']) ?></b>
+                                    <?php if (!empty($b['catatan_guide'])): ?>
+                                        <div style="font-size: 0.72rem; color: #10b981; max-width: 150px; white-space: normal; margin-top: 4px;" title="Laporan Guide">
+                                            📝 <i><?= htmlspecialchars($b['catatan_guide']) ?></i>
+                                        </div>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <?= htmlspecialchars($b['nama']) ?>
+                                    <div style="font-size: 0.72rem; color: var(--text2)"><?= htmlspecialchars($b['email']) ?></div>
+                                </td>
                                 <td><?= htmlspecialchars($b['destinasi']) ?></td>
                                 <td><?= htmlspecialchars($b['paket']) ?></td>
                                 <td><?= htmlspecialchars($b['tanggal']) ?></td>
@@ -907,18 +934,32 @@ $tab = $_GET['tab'] ?? 'dashboard';
                                 <td>
                                     <form method="POST" class="inline-form">
                                         <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
-                                        <select name="status" class="sm-select">
+                                        <select name="status" class="sm-select" onchange="this.form.submit()">
                                             <?php foreach(['pending','confirmed','paid','completed','cancelled'] as $s): ?>
                                             <option value="<?= $s ?>" <?= $b['status']===$s?'selected':'' ?>><?= ucfirst($s) ?></option>
                                             <?php endforeach; ?>
                                         </select>
-                                        <button type="submit" name="update_status_booking" class="btn-update">✔</button>
+                                        <input type="hidden" name="update_status_booking" value="1">
+                                    </form>
+                                </td>
+                                <td>
+                                    <form method="POST" class="inline-form">
+                                        <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
+                                        <select name="guide_id" class="sm-select" onchange="this.form.submit()">
+                                            <option value="">-- Pilih Guide --</option>
+                                            <?php foreach($tourGuides as $tg): ?>
+                                            <option value="<?= $tg['id'] ?>" <?= (int)$b['guide_id'] === (int)$tg['id'] ? 'selected' : '' ?>>
+                                                <?= htmlspecialchars($tg['nama'] ?: strstr($tg['email'], '@', true)) ?>
+                                            </option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                        <input type="hidden" name="update_guide_booking" value="1">
                                     </form>
                                 </td>
                                 <td>
                                     <form method="POST" onsubmit="return confirm('Hapus booking <?= htmlspecialchars($b['booking_code']) ?>?')">
                                         <input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>">
-                                        <button type="submit" name="hapus_booking" class="btn btn-danger btn-sm">️</button>
+                                        <button type="submit" name="hapus_booking" class="btn btn-danger btn-sm">️ Hapus</button>
                                     </form>
                                 </td>
                             </tr>
@@ -1096,6 +1137,8 @@ let refreshTimer = null;
 function formatRole(role) {
     if (role === 'admin') {
         return '<span class="badge" style="background:rgba(255,107,53,.15);color:var(--accent);border:1px solid rgba(255,107,53,.3)">admin</span>';
+    } else if (role === 'tour_guide') {
+        return '<span class="badge" style="background:rgba(16,185,129,.15);color:var(--success);border:1px solid rgba(16,185,129,.3)">tour guide</span>';
     }
     return '<span class="badge" style="background:rgba(59,130,246,.1);color:var(--info);border:1px solid rgba(59,130,246,.25)">user</span>';
 }
@@ -1149,6 +1192,7 @@ async function refreshUserTable() {
                         <select name="role" style="padding:4px 8px;border-radius:6px;font-size:.78rem;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);" onchange="this.form.submit()" ${isYou ? 'disabled title="Tidak bisa ubah role sendiri"' : ''}>
                             <option value="user" ${u.role==='user'?'selected':''}>user</option>
                             <option value="admin" ${u.role==='admin'?'selected':''}>admin</option>
+                            <option value="tour_guide" ${u.role==='tour_guide'?'selected':''}>tour guide</option>
                         </select>
                         <input type="hidden" name="update_role" value="1">
                     </form>

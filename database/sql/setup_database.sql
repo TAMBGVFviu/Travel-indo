@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS db_login (
     email      VARCHAR(150) NOT NULL,
     telepon    VARCHAR(30) DEFAULT NULL,
     password   VARCHAR(255) NOT NULL,
-    role       ENUM('user','admin') NOT NULL DEFAULT 'user',
+    role       ENUM('user','admin','tour_guide') NOT NULL DEFAULT 'user',
     last_login DATETIME DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -34,6 +34,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     budget       VARCHAR(30) DEFAULT NULL,
     catatan      TEXT DEFAULT NULL,
     status       ENUM('pending','confirmed','paid','completed','cancelled') NOT NULL DEFAULT 'pending',
+    guide_id     INT UNSIGNED DEFAULT NULL,
+    catatan_guide TEXT DEFAULT NULL,
     created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

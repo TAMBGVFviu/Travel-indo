@@ -29,11 +29,29 @@ function syncBookingsTable(mysqli $conn): bool
         budget          VARCHAR(30) DEFAULT NULL,
         catatan         TEXT DEFAULT NULL,
         status          ENUM('pending','confirmed','paid','completed','cancelled') NOT NULL DEFAULT 'pending',
+        guide_id        INT UNSIGNED DEFAULT NULL,
+        catatan_guide   TEXT DEFAULT NULL,
         created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
 
-    return (bool) mysqli_query($conn, $sql);
+    $res = mysqli_query($conn, $sql);
+    if ($res) {
+        $cols = [];
+        $check = mysqli_query($conn, "SHOW COLUMNS FROM bookings");
+        if ($check) {
+            while ($row = mysqli_fetch_assoc($check)) {
+                $cols[] = $row['Field'];
+            }
+        }
+        if (!in_array('guide_id', $cols, true)) {
+            mysqli_query($conn, "ALTER TABLE bookings ADD COLUMN guide_id INT UNSIGNED DEFAULT NULL AFTER status");
+        }
+        if (!in_array('catatan_guide', $cols, true)) {
+            mysqli_query($conn, "ALTER TABLE bookings ADD COLUMN catatan_guide TEXT DEFAULT NULL AFTER guide_id");
+        }
+    }
+    return (bool)$res;
 }
 
 if (!syncBookingsTable($conn)) {

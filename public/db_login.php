@@ -43,7 +43,7 @@ function syncLoginTable(mysqli $conn): bool
         email VARCHAR(150) NOT NULL,
         telepon VARCHAR(30) DEFAULT NULL,
         password VARCHAR(255) NOT NULL,
-        role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+        role ENUM('user', 'admin', 'tour_guide') NOT NULL DEFAULT 'user',
         last_login DATETIME DEFAULT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -82,8 +82,10 @@ function syncLoginTable(mysqli $conn): bool
 
     $columns = getLoginColumns($conn);
 
-    if (!in_array('role', $columns, true) && !mysqli_query($conn, "ALTER TABLE db_login ADD COLUMN role ENUM('user', 'admin') NOT NULL DEFAULT 'user' AFTER password")) {
+    if (!in_array('role', $columns, true) && !mysqli_query($conn, "ALTER TABLE db_login ADD COLUMN role ENUM('user', 'admin', 'tour_guide') NOT NULL DEFAULT 'user' AFTER password")) {
         return false;
+    } else {
+        mysqli_query($conn, "ALTER TABLE db_login MODIFY COLUMN role ENUM('user', 'admin', 'tour_guide') NOT NULL DEFAULT 'user'");
     }
 
     $columns = getLoginColumns($conn);
@@ -177,6 +179,8 @@ if (isset($_POST['login'])) {
             // Redirect berdasarkan role
             if ($row['role'] === 'admin') {
                 header('Location: admin_gate.php');
+            } elseif ($row['role'] === 'tour_guide') {
+                header('Location: tour_guide_dashboard.php');
             } else {
                 header('Location: user_dashboard.php');
             }
@@ -244,10 +248,18 @@ if (isset($_GET['logout'])) {
                 <?= $role === 'admin' ? '⚙️ Administrator' : ' Pelanggan (User)' ?>
             </span>
         </div>
-        <?php $dashUrl = ($role === 'admin') ? 'admin_gate.php' : 'user_dashboard.php'; ?>
+        <?php
+        if ($role === 'admin') {
+            $dashUrl = 'admin_gate.php';
+        } elseif ($role === 'tour_guide') {
+            $dashUrl = 'tour_guide_dashboard.php';
+        } else {
+            $dashUrl = 'user_dashboard.php';
+        }
+        ?>
         <a href="<?= $dashUrl ?>">
             <button class="btn-blue" style="margin-bottom:10px">
-                <?= $role === 'admin' ? '⚙️ Buka Admin Dashboard' : ' Buka User Dashboard' ?>
+                <?= $role === 'admin' ? '⚙️ Buka Admin Dashboard' : ($role === 'tour_guide' ? '🗺️ Buka Tour Guide Dashboard' : ' Buka User Dashboard') ?>
             </button>
         </a>
         <a href="index.php"><button style="background:#10b981;color:white;width:100%;padding:12px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;margin-bottom:10px"> Home</button></a>
@@ -285,12 +297,19 @@ if (isset($_GET['logout'])) {
         $dbData = mysqli_query($conn, 'SELECT id, nama, email, role, password FROM db_login ORDER BY role ASC, created_at DESC');
         if ($dbData && mysqli_num_rows($dbData) > 0) {
             while ($row = mysqli_fetch_assoc($dbData)) {
-                $isAdmin   = ($row['role'] === 'admin');
-                $roleStyle = $isAdmin
-                    ? "background:#fff3eb;color:#ff6b35;border:1px solid #ffd0b5"
-                    : "background:#ebf4ff;color:#1877f2;border:1px solid #bee3f8";
-                $roleLabel = $isAdmin ? '⚙️ admin' : ' user';
-                echo "<tr" . ($isAdmin ? " style='background:#fffaf7'" : '') . ">";
+                $isTourGuide = ($row['role'] === 'tour_guide');
+                $isAdmin     = ($row['role'] === 'admin');
+                if ($isAdmin) {
+                    $roleStyle = "background:#fff3eb;color:#ff6b35;border:1px solid #ffd0b5";
+                    $roleLabel = '⚙️ admin';
+                } elseif ($isTourGuide) {
+                    $roleStyle = "background:#ecfdf5;color:#10b981;border:1px solid #a7f3d0";
+                    $roleLabel = '🗺️ guide';
+                } else {
+                    $roleStyle = "background:#ebf4ff;color:#1877f2;border:1px solid #bee3f8";
+                    $roleLabel = '👤 user';
+                }
+                echo "<tr" . ($isAdmin ? " style='background:#fffaf7'" : ($isTourGuide ? " style='background:#f6fdfa'" : '')) . ">";
                 echo '<td>' . htmlspecialchars((string)$row['id']) . '</td>';
                 echo '<td><b>' . htmlspecialchars($row['nama'] ?: '-') . '</b></td>';
                 echo '<td>' . htmlspecialchars($row['email']) . '</td>';
